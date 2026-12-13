@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3e9">
+  <title>Barista Corner | Whiskers' Cafe</title>
+  <link rel="stylesheet" href="barista.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">w.</span>
+        <span>
+          <strong>Whiskers' Cafe</strong>
+          <small>the barista corner</small>
+        </span>
+      </a>
+      <span class="staff-label">STAFF ONLY</span>
+    </header>
+
+    <!-- LOGIN -->
+    <main id="loginView" class="login-wrap">
+      <section class="login-card">
+        <div class="paw-icon">☕</div>
+        <p class="eyebrow">A LITTLE SPACE FOR THE TEAM</p>
+        <h1>Welcome back.</h1>
+        <p class="muted">Sign in to check on the cafe and catch up with our guests.</p>
+
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+            autocomplete="current-password" required>
+
+          <p id="loginError" class="error-message" aria-live="polite"></p>
+          <button class="primary-btn" id="loginButton" type="submit">Sign in</button>
+        </form>
+
+        <p class="login-note">This corner is reserved for cafe staff.</p>
+      </section>
+    </main>
+
+    <!-- DASHBOARD -->
+    <main id="dashboardView" class="dashboard hidden">
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR SHIFT STARTS HERE</p>
+          <h1>Hello, <span id="welcomeName">Barista</span>.</h1>
+          <p class="muted">Here's what's happening around the cafe.</p>
+        </div>
+        <button id="logoutButton" class="outline-btn">Sign out</button>
+      </section>
+
+      <section class="profile-summary">
+        <div class="profile-avatar" id="profileAvatar">W</div>
+        <div class="profile-info">
+          <strong id="profileName">Barista</strong>
+          <span id="profileRole">Barista</span>
+          <span id="profileAvailability">Available</span>
+        </div>
+        <button class="outline-btn" id="editProfileButton">Edit profile</button>
+      </section>
+
+      <!-- PROFILE EDITOR -->
+      <section id="profileEditor" class="panel hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR DETAILS</p>
+            <h2>Profile settings</h2>
+          </div>
+          <button class="icon-btn" id="closeProfileButton" aria-label="Close">×</button>
+        </div>
+
+        <form id="profileForm" class="form-grid">
+          <div>
+            <label for="displayName">Display name</label>
+            <input id="displayName" maxlength="40">
+          </div>
+
+          <div>
+            <label for="photoUrl">Profile photo URL</label>
+            <input id="photoUrl" type="url" placeholder="https://...">
+          </div>
+
+          <div class="full">
+            <label for="bio">Short bio</label>
+            <textarea id="bio" maxlength="250" rows="2"></textarea>
+          </div>
+
+          <div class="full">
+            <label for="greeting">Guest greeting</label>
+            <textarea id="greeting" maxlength="250" rows="2"></textarea>
+          </div>
+
+          <div>
+            <label for="availability">Availability</label>
+            <select id="availability">
+              <option>Available</option>
+              <option>On break</option>
+              <option>Offline</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <button class="primary-btn" type="submit">Save profile</button>
+            <p id="profileMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- CHAT ROOMS -->
+      <section class="chat-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP IN TOUCH</p>
+            <h2>The cafe conversations</h2>
+          </div>
+          <button id="refreshButton" class="outline-btn">Refresh</button>
+        </div>
+
+        <div class="room-tabs">
+          <button class="room-tab active" data-room="catRoom">Cat Room</button>
+          <button class="room-tab" data-room="cafeLounge">Cafe Lounge</button>
+        </div>
+
+        <div class="panel chat-panel">
+          <div class="chat-heading">
+            <div>
+              <h3 id="roomTitle">Cat Room</h3>
+              <p id="roomDescription">Messages from dine-in guests.</p>
+            </div>
+            <span id="messageCount" class="count-label">0 messages</span>
+          </div>
+
+          <div id="messagesList" class="messages-list">
+            <p class="empty-state">Loading conversations...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OWNER CONTROLS -->
+      <section id="ownerPanel" class="panel hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OWNER CORNER</p>
+            <h2>Staff accounts</h2>
+          </div>
+        </div>
+
+        <form id="createStaffForm" class="form-grid">
+          <div>
+            <label for="newUsername">New username</label>
+            <input id="newUsername" required minlength="3" maxlength="40">
+          </div>
+
+          <div>
+            <label for="newDisplayName">Display name</label>
+            <input id="newDisplayName" maxlength="40">
+          </div>
+
+          <div class="full">
+            <label for="newPassword">Temporary password</label>
+            <input id="newPassword" type="password" minlength="12" required>
+          </div>
+
+          <div class="full">
+            <button class="primary-btn" type="submit">Create barista account</button>
+            <p id="staffMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="staff-list-wrap">
+          <h3>Current team</h3>
+          <div id="staffList" class="staff-list">Loading accounts...</div>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        Made with care at Whiskers' Cafe.
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="barista.js"></script>
+</body>
+</html>
