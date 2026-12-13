@@ -38,8 +38,8 @@ const products = [
   {id:11,name: "The Chonky Brownie", category: "Desserts", price: 110, description: "A thick, fudgy chocolate brownie with a chewy center.", tag:"COZY PICK", image: "brownies.jpg"},
   {id:12,name: "Nutty by Nature", category: "Desserts", price: 110, description: "Cookies filled with smooth pistachio cream.", tag:"FAN FAVORITE", image: "pistachiocookies.jpg"},
   {id:13,name: "Brulee Me Away", category: "Desserts", price: 125, description: "Fluffy donuts filled with custard and topped with caramelized sugar shell.", tag:"SWEET TREAT", image: "cremedonuts.jpg"},
-  {id:14,name: "Purrito Chicken Bowl", category: "Meals", price: 195, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"COMFORT PICK",image:"chickenbowl.jpg"},
-  {id:15,name: "Pesto Paws", category: "Meals", price: 215, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"PASTA",image:"pestopasta.jpg"},
+  {id:14,name: "Purrito Chicken Bowl", category: "Meals", price: 195, description:"A hearty rice bowl topped with crispy chicken and a savory sauce.",tag:"COMFORT PICK",image:"chickenbowl.jpg"},
+  {id:15,name: "Pesto Paws", category: "Meals", price: 215, description:"Pasta tossed in fragrant pesto sauce for a simple, savory bite.",tag:"PASTA",image:"pestopasta.jpg"},
   {id:16,name: "Crispy Business", category: "Meals", price: 215, description:"Japanese-style chicken marinated in savory seasonings and served with delicious dipping sauce.",tag:"SAVORY",image:"karaage.jpg"},
 ];
 
