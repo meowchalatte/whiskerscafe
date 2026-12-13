@@ -18,7 +18,7 @@ const TRACKS = [
 const FEATURED_IDS = [1, 2, 3, 8];
 
 const products = [
-  {id:1,name:"Classic Matcha Latte",category:"Matcha",price:130,description:"Smooth, earthy matcha with creamy milk.",tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"},
+  {id:1,name:"Classic Meowcha",category:"Matcha",price:130,description:"Classic ceremonial-style matcha with fresh milk.",tag:"BESTSELLER",image:"matchalatte.jpg"},
   {id:2,name:"Strawberry Matcha",category:"Matcha",price:150,description:"A sweet strawberry layer meets bold matcha.",tag:"A LITTLE SWEET",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"},
   {id:3,name:"Iced Spanish Latte",category:"Coffee",price:145,description:"Espresso with milk and a touch of sweetness.",tag:"COFFEE LOVE",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
   {id:4,name:"Vanilla Cloud",category:"Non-coffee",price:135,description:"A soft, fragrant vanilla milk drink.",tag:"COZY PICK",image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"},
