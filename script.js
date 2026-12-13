@@ -575,26 +575,33 @@ function renderCatChat(list) {
   chatFirstPaint = false;
 }
 
-async function loadCatChat(force) {
-  if (!lastOrder || (chatBusy && !force)) return;
+async function loadCatChat() {
+  if (!lastOrder || chatBusy) return;
   chatBusy = true;
   try {
-    const data = await getFromSheet("action=chat&code=" + encodeURIComponent(lastOrder.code));
+    const data = await getFromSheet(
+      "action=chat&code=" + encodeURIComponent(lastOrder.code)
+    );
     renderCatChat(data.messages || []);
     setCrStatus("");
   } catch (err) {
-    const msg = err instanceof SyntaxError
-      ? "The chat service isn't reachable yet. (Cafe owner: redeploy the Apps Script as a new version.)"
-      : err.message;
-    setCrStatus(msg);
-  } finally { chatBusy = false; }
+    setCrStatus(err.message);
+  } finally {
+    chatBusy = false;
+  }
 }
+
 function startCatChat() {
   stopCatChat();
-  chatSig = ""; chatFirstPaint = true;
+  chatSig = "";
+  chatFirstPaint = true;
   renderCatChat([]);
-  loadCatChat(true);
-  chatPoll = setInterval(() => { if (document.visibilityState === "visible") loadCatChat(); }, 6000);
+  loadCatChat();
+  chatPoll = setInterval(() => {
+    if (document.visibilityState === "visible") {
+      loadCatChat();
+    }
+  }, 4000);
 }
 function stopCatChat() { clearInterval(chatPoll); chatPoll = null; }
 
@@ -626,19 +633,226 @@ document.addEventListener("visibilitychange", () => {
 
 $("crForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const input = $("crMsg"), msg = input.value.trim();
+
+  const input = $("crMsg");
+  const msg = input.value.trim();
+
   if (!msg || !lastOrder) return;
+
   const nick = ($("crNick").value.trim() || "Guest").slice(0, 20);
   const btn = $("crSend");
+  const log = $("crLog");
+
   btn.disabled = true;
+
+  // Display immediately instead of waiting for Google Sheets.
+  const nearBottom =
+    log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+
+  const temp = document.createElement("div");
+  temp.className = "cr-msg mine";
+
+  const name = document.createElement("b");
+  name.textContent = nick;
+
+  const message = document.createElement("span");
+  message.textContent = msg;
+
+  const time = document.createElement("time");
+  time.textContent = fmtTime(new Date());
+
+  temp.append(name, message, time);
+  log.appendChild(temp);
+
+  if (nearBottom) log.scrollTop = log.scrollHeight;
+
+  input.value = "";
+
   try {
-    await sendToSheet({action:"chat", code:lastOrder.code, name:nick, message:msg, clientId});
-    input.value = ""; setCrStatus("");
-    await loadCatChat(true);
+    await sendToSheet({
+      action: "chat",
+      code: lastOrder.code,
+      name: nick,
+      message: msg,
+      clientId
+    });
+
+    setCrStatus("");
+    // Replace the temporary message with the saved server version.
+    await loadCatChat();
   } catch (err) {
+    temp.remove();
+    input.value = msg;
     setCrStatus(err.message);
-  } finally { btn.disabled = false; input.focus(); }
+  } finally {
+    btn.disabled = false;
+    input.focus();
+  }
 });
+
+/* =====================================================
+   General Chat
+   ===================================================== */
+
+/* =====================================
+   FLOATING GENERAL CHAT
+===================================== */
+
+let generalPoll = null;
+let generalBusy = false;
+let generalSig = "";
+let generalMessages = [];
+
+const chatWindow = $("chatWindow");
+const chatToggle = $("chatToggle");
+const chatClose = $("chatClose");
+const gcLog = $("gcLog");
+
+// Open and close
+function openGeneralChat() {
+  chatWindow.classList.add("open");
+  chatWindow.setAttribute("aria-hidden", "false");
+  chatToggle.setAttribute("aria-expanded", "true");
+
+  loadGeneralChat();
+  $("gcMessage").focus();
+}
+
+function closeGeneralChat() {
+  chatWindow.classList.remove("open");
+  chatWindow.setAttribute("aria-hidden", "true");
+  chatToggle.setAttribute("aria-expanded", "false");
+}
+
+chatToggle.addEventListener("click", () => {
+  if (chatWindow.classList.contains("open")) {
+    closeGeneralChat();
+  } else {
+    openGeneralChat();
+  }
+});
+
+chatClose.addEventListener("click", closeGeneralChat);
+
+// Render messages
+function renderGeneralChat(messages) {
+  const sig = JSON.stringify(messages);
+
+  if (sig === generalSig) return;
+
+  const nearBottom =
+    gcLog.scrollHeight - gcLog.scrollTop - gcLog.clientHeight < 70;
+
+  generalSig = sig;
+  generalMessages = messages;
+
+  if (!messages.length) {
+    gcLog.innerHTML =
+      '<p class="gc-empty">It\'s quiet here... be the first to say hello! ♡</p>';
+    return;
+  }
+
+  gcLog.innerHTML = messages.map(m => `
+    <div class="gc-message">
+      <b>${esc(m.name)}</b>
+      <span>${esc(m.message)}</span>
+      <time>${fmtTime(m.time)}</time>
+    </div>
+  `).join("");
+
+  if (nearBottom) gcLog.scrollTop = gcLog.scrollHeight;
+}
+
+// Fetch messages
+async function loadGeneralChat() {
+  if (generalBusy) return;
+
+  generalBusy = true;
+
+  try {
+    const data = await getFromSheet("action=generalChat");
+    renderGeneralChat(data.messages || []);
+    $("gcStatus").textContent = "";
+  } catch (err) {
+    $("gcStatus").textContent = "Couldn't refresh the chat. ♡";
+  } finally {
+    generalBusy = false;
+  }
+}
+
+// Poll only while chat is open
+function startGeneralChat() {
+  stopGeneralChat();
+
+  generalPoll = setInterval(() => {
+    if (
+      chatWindow.classList.contains("open") &&
+      document.visibilityState === "visible"
+    ) {
+      loadGeneralChat();
+    }
+  }, 5000);
+}
+
+function stopGeneralChat() {
+  clearInterval(generalPoll);
+  generalPoll = null;
+}
+
+// Send message
+$("gcForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const name = $("gcName").value.trim() || "Guest";
+  const message = $("gcMessage").value.trim();
+  const btn = $("gcSend");
+
+  if (!message) return;
+
+  btn.disabled = true;
+
+  const temp = {
+    name,
+    message,
+    time: new Date().toISOString()
+  };
+
+  const previousMessages = [...generalMessages];
+
+  generalSig = "";
+  renderGeneralChat([...generalMessages, temp].slice(-50));
+
+  $("gcMessage").value = "";
+
+  try {
+    await sendToSheet({
+      action: "generalChat",
+      name,
+      message,
+      clientId,
+      website: String(
+        form.querySelector('[name="website"]').value || ""
+      )
+    });
+
+    $("gcStatus").textContent = "";
+    await loadGeneralChat();
+
+  } catch (err) {
+    generalSig = "";
+    renderGeneralChat(previousMessages);
+    $("gcMessage").value = message;
+    $("gcStatus").textContent = err.message;
+
+  } finally {
+    btn.disabled = false;
+    $("gcMessage").focus();
+  }
+});
+
+startGeneralChat();
+
 
 /* =====================================================
    Music disc
