@@ -733,8 +733,6 @@ gcToggle.addEventListener("click", () => {
 
 gcClose.addEventListener("click", closeGeneralChat);
 
-chatClose.addEventListener("click", closeGeneralChat);
-
 // Render messages
 function renderGeneralChat(messages) {
   const sig = JSON.stringify(messages);
