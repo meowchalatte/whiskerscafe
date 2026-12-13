@@ -1,3 +1,17 @@
+/* =====================================================
+   WHISKERS' CAFE — settings you can edit
+   ===================================================== */
+const ORDER_URL = "https://script.google.com/macros/s/AKfycbxqMcRoZYDko01ZWfokn5z3fCrHDnPSgBn5IN3pmBJ_BevnLhQ7fLsn0J208Ol1VvcVqw/exec";
+const CONTACT_HANDLE = "@junieeday";
+
+// Music box: paste your own Spotify playlist/album/track ID here.
+// Link format: https://open.spotify.com/playlist/XXXX  ->  type "playlist", id "XXXX"
+const SPOTIFY_TYPE = "playlist";   // playlist | album | track | episode | show
+const SPOTIFY_ID   = "37i9dQZF1DWWQRwui0ExPn"; // Spotify's "Lo-Fi Beats"
+
+// Menu items shown on the landing page (by product id)
+const FEATURED_IDS = [1, 2, 3, 8];
+
 const products = [
   {id:1,name:"Classic Matcha Latte",category:"Matcha",price:130,description:"Smooth, earthy matcha with creamy milk.",tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"},
   {id:2,name:"Strawberry Matcha",category:"Matcha",price:150,description:"A sweet strawberry layer meets bold matcha.",tag:"A LITTLE SWEET",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"},
@@ -9,75 +23,462 @@ const products = [
   {id:8,name:"Strawberry Shortcake",category:"Treats",price:165,description:"Soft cake, cream, and strawberry goodness.",tag:"SOMETHING LOVELY",image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"}
 ];
 
-let cart = JSON.parse(localStorage.getItem("whiskersCart") || "[]");
-const money = n => "₱" + Number(n).toFixed(2);
-const productGrid = document.getElementById("productGrid");
+// "Meet the cats of the cafe" — edit names, roles and bios.
+// Photo: put your image in the repo (e.g. "cats/matcha.jpg") and set photo:"cats/matcha.jpg".
+// Leave photo:"" to show a cute placeholder.
+const cats = [
+  {name:"Matcha",  role:"HEAD GREETER",         bio:"Welcomes every guest at the door and supervises the whisking.", photo:""},
+  {name:"Mochi",   role:"CHIEF CUDDLE OFFICER", bio:"Soft, round, and always asleep in the sunniest spot.",           photo:""},
+  {name:"Biscuit", role:"LAP INSPECTOR",        bio:"Will find your lap within five minutes of you sitting down.",    photo:""}
+];
 
-function renderProducts(category="All"){
-  const shown = category==="All" ? products : products.filter(p=>p.category===category);
-  productGrid.innerHTML = shown.map(p=>`
-    <article class="product-card">
-      <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div>
-      <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p>
-        <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-button" aria-label="Add ${p.name} to cart" onclick="addToCart(${p.id})">+</button></div>
+// "Ask Whiskers" FAQ — edit the questions/answers. "keywords" help match typed questions.
+const FAQ_FALLBACK = "Meow! I'm just a little automated helper, so I couldn't find an answer to that one. Please message " + CONTACT_HANDLE + " directly and they'll help you out ♡";
+const faqs = [
+  {q:"What's on the menu?",
+   a:"We serve matcha, coffee, non-coffee drinks, and sweet treats, from the Classic Matcha Latte to the Strawberry Shortcake. Tap \"Order now\" on the website to see the full menu with prices.",
+   keywords:["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee"]},
+  {q:"How do I place an order?",
+   a:"It's three little steps:\n1) Tap \"Order now\" and pick your drinks.\n2) Go to checkout and fill in your details.\n3) Place your order and get your receipt with a 4-character order code.\nYou can go back at any step before you place the order.",
+   keywords:["how to order","place an order","place order","order","paano","buy","checkout","how do i"]},
+  {q:"What is the order code on my receipt?",
+   a:"Every order gets a short 4-character code. You'll find it on your receipt, so save the receipt image or take a screenshot and keep it handy.",
+   keywords:["order code","code","receipt","ticket","reference","order number"]},
+  {q:"Can I change my order?",
+   a:"Yes, before you place it! At checkout, tap \"← Back\" to return to the menu and add, remove, or change quantities. Once you've placed the order and see your receipt, it can't be edited here, so please message " + CONTACT_HANDLE + " if something needs fixing.",
+   keywords:["change","edit","cancel","mistake","wrong","remove","modify","update my order"]},
+  {q:"Can I order for someone else?",
+   a:"Of course! Fill in the optional Recipient field at checkout with the name of the person the order is for.",
+   keywords:["recipient","someone","gift","friend","for my","treat someone","surprise"]},
+  {q:"Dine-in or takeout?",
+   a:"You can choose Dine-in or Takeout at checkout, and add special instructions like less ice or no sugar.",
+   keywords:["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions"]},
+  {q:"Are there really cats at the cafe?",
+   a:"Yes! Scroll to \"Meet the cats of the cafe\" on the landing page to meet our resident floofs.",
+   keywords:["cat","cats","kitty","kitties","pusa","meet","floof"]},
+  {q:"Is Whiskers' Cafe a real cafe?",
+   a:"Whiskers' Cafe is for roleplay purposes only. It's an imagined cafe, so nothing is actually made, sold, or delivered.",
+   keywords:["real","roleplay","role play","fake","legit","actually","exist","rp","pretend"]},
+  {q:"What happens to my information?",
+   a:"Your name, username, recipient, order type, notes, and items are sent to a private order sheet managed by " + CONTACT_HANDLE + " to process your roleplay order. Nothing is sold or shared. You can ask to have your record deleted anytime. The full data privacy disclosure is at the very bottom of the page.",
+   keywords:["privacy","data","information","safe","personal","details","secure","delete","stored"]},
+  {q:"How do I contact the cafe?",
+   a:"Message " + CONTACT_HANDLE + " directly. They'd love to hear from you ♡",
+   keywords:["contact","message","reach","talk to","owner","help","support","instagram","email","dm"]}
+];
+
+/* =====================================================
+   Helpers
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const money = n => "₱" + Number(n).toFixed(2);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const findProduct = id => products.find(p => p.id === id);
+
+/* =====================================================
+   Cart
+   ===================================================== */
+let cart = [];
+try {
+  cart = JSON.parse(localStorage.getItem("whiskersCart") || "[]").filter(i => findProduct(i.id) && i.qty > 0);
+} catch (e) { cart = []; }
+
+const persist = () => { try { localStorage.setItem("whiskersCart", JSON.stringify(cart)); } catch (e) {} };
+const qtyOf = id => (cart.find(i => i.id === id) || {qty:0}).qty;
+const cartCount = () => cart.reduce((s, i) => s + i.qty, 0);
+const cartTotal = () => cart.reduce((s, i) => s + findProduct(i.id).price * i.qty, 0);
+
+function setQty(id, qty) {
+  qty = Math.max(0, Math.min(50, qty));
+  const item = cart.find(i => i.id === id);
+  if (item && qty === 0) cart = cart.filter(i => i.id !== id);
+  else if (item) item.qty = qty;
+  else if (qty > 0) cart.push({id, qty});
+  cartChanged();
+}
+
+function cartChanged() {
+  persist();
+  const count = cartCount();
+  $("cartCount").textContent = count;
+  $("cartCount").hidden = count === 0;
+  $("barCount").textContent = count + (count === 1 ? " item" : " items");
+  $("barTotal").textContent = money(cartTotal());
+  $("toCheckout").disabled = count === 0;
+  $("checkoutTotal").textContent = money(cartTotal());
+  refreshControls();
+  renderSummary();
+  syncStepper();
+}
+
+/* =====================================================
+   Landing page: featured items + cats
+   ===================================================== */
+$("featuredGrid").innerHTML = FEATURED_IDS.map(findProduct).filter(Boolean).map(p => `
+  <article class="product-card clickable" data-open-order>
+    <div class="product-image"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><span class="product-tag">${esc(p.tag)}</span></div>
+    <div class="product-info"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+      <div class="product-bottom"><span class="price">${money(p.price)}</span><span class="view-link">Order ↗</span></div>
+    </div>
+  </article>`).join("");
+
+$("catGrid").innerHTML = cats.map((c, i) => `
+  <article class="cat-card">
+    <div class="cat-photo tone-${i % 3}">
+      <span class="cat-emoji" aria-hidden="true">🐱</span>
+      ${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}, one of the cafe cats" loading="lazy" onerror="this.remove()">` : ""}
+    </div>
+    <p class="cat-role">${esc(c.role)}</p>
+    <h3>${esc(c.name)}</h3>
+    <p class="cat-bio">${esc(c.bio)}</p>
+  </article>`).join("");
+
+/* =====================================================
+   Order app — Step 1: menu
+   ===================================================== */
+let currentCategory = "All";
+
+function controlsHTML(p) {
+  const q = qtyOf(p.id);
+  return q === 0
+    ? `<button class="add-button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to your order">+</button>`
+    : `<div class="mini-qty"><button data-dec="${p.id}" aria-label="Remove one ${esc(p.name)}">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Add one more ${esc(p.name)}">+</button></div>`;
+}
+
+function renderProducts() {
+  const shown = currentCategory === "All" ? products : products.filter(p => p.category === currentCategory);
+  $("productGrid").innerHTML = shown.map(p => `
+    <article class="product-card" data-pid="${p.id}">
+      <div class="product-image"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><span class="product-tag">${esc(p.tag)}</span></div>
+      <div class="product-info"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+        <div class="product-bottom"><span class="price">${money(p.price)}</span><span class="product-controls">${controlsHTML(p)}</span></div>
       </div>
     </article>`).join("") || '<p class="no-products">No items in this category yet.</p>';
 }
-function saveCart(){localStorage.setItem("whiskersCart",JSON.stringify(cart));renderCart();}
-function addToCart(id){const item=cart.find(i=>i.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();}
-function changeQty(id,delta){const item=cart.find(i=>i.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(i=>i.id!==id);saveCart();}
-function cartTotal(){return cart.reduce((sum,i)=>sum+products.find(p=>p.id===i.id).price*i.qty,0);}
-function renderCart(){
-  const count=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("cartCount").textContent=count;
-  document.getElementById("cartSubtotal").textContent=money(cartTotal());
-  document.getElementById("checkoutTotal").textContent=money(cartTotal());
-  const target=document.getElementById("cartItems");
-  if(!cart.length){target.innerHTML='<div class="empty-cart">Your bag is waiting for something lovely. ♡</div>';return;}
-  target.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="cart-row"><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="quantity-controls"><button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button></div></div><span class="cart-line-price">${money(p.price*i.qty)}</span></div>`;}).join("");
+
+function refreshControls() {
+  document.querySelectorAll("#productGrid .product-card").forEach(card => {
+    const p = findProduct(Number(card.dataset.pid));
+    card.querySelector(".product-controls").innerHTML = controlsHTML(p);
+  });
 }
-function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false");}
-function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","true");}
-document.getElementById("openCart").addEventListener("click",openCart);
-document.getElementById("closeCart").addEventListener("click",closeCart);
-document.getElementById("drawerBackdrop").addEventListener("click",closeCart);
-document.getElementById("checkoutButton").addEventListener("click",()=>{if(!cart.length){alert("Your bag is empty. Add a little treat first!");return;}closeCart();document.getElementById("checkoutBackdrop").classList.add("show");});
-document.getElementById("closeCheckout").addEventListener("click",()=>document.getElementById("checkoutBackdrop").classList.remove("show"));
-document.getElementById("checkoutBackdrop").addEventListener("click",e=>{if(e.target.id==="checkoutBackdrop")e.currentTarget.classList.remove("show");});
-document.querySelectorAll("#categoryTabs button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#categoryTabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts(btn.dataset.category);}));
-const ORDER_URL="https://script.google.com/macros/s/AKfycbxqMcRoZYDko01ZWfokn5z3fCrHDnPSgBn5IN3pmBJ_BevnLhQ7fLsn0J208Ol1VvcVqw/exec";
-document.getElementById("checkoutForm").addEventListener("submit",async e=>{
-  e.preventDefault();if(!cart.length)return;
-  const formEl=e.currentTarget;
-  const form=new FormData(formEl);
-  const submitBtn=formEl.querySelector('button[type="submit"]');
-  const errorBox=document.getElementById("orderError");
-  errorBox.hidden=true;
-  submitBtn.disabled=true;submitBtn.textContent="Sending your order...";
-  const payload={
-    name:String(form.get("customer")||"").trim(),
-    username:String(form.get("username")||"").trim(),
-    recipient:String(form.get("recipient")||"").trim(),
-    orderType:form.get("orderType"),
-    notes:form.get("notes"),
-    items:cart.map(i=>({name:products.find(p=>p.id===i.id).name,quantity:i.qty}))
+
+document.querySelectorAll("#categoryTabs button").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("#categoryTabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentCategory = btn.dataset.category;
+  renderProducts();
+}));
+
+/* =====================================================
+   Order app — Step 2: checkout
+   ===================================================== */
+function renderSummary() {
+  const box = $("summaryItems");
+  if (!cart.length) {
+    box.innerHTML = '<div class="empty-cart">Your order is empty. Tap "Add more drinks" to pick something lovely. ♡</div>';
+    $("placeOrder").disabled = true;
+    return;
+  }
+  $("placeOrder").disabled = false;
+  box.innerHTML = cart.map(i => {
+    const p = findProduct(i.id);
+    return `<div class="cart-row"><div><h4>${esc(p.name)}</h4><small>${money(p.price)} each</small>
+      <div class="quantity-controls"><button type="button" data-dec="${p.id}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button type="button" data-inc="${p.id}" aria-label="Increase quantity">+</button></div></div>
+      <span class="cart-line-price">${money(p.price * i.qty)}</span></div>`;
+  }).join("");
+}
+
+$("checkoutForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!cart.length) return;
+  const formEl = e.currentTarget;
+  const errorBox = $("orderError");
+  errorBox.hidden = true;
+  if (!formEl.reportValidity()) return;
+
+  const f = new FormData(formEl);
+  const payload = {
+    name: String(f.get("customer") || "").trim(),
+    username: String(f.get("username") || "").trim(),
+    recipient: String(f.get("recipient") || "").trim(),
+    orderType: f.get("orderType"),
+    notes: String(f.get("notes") || "").trim(),
+    items: cart.map(i => ({name: findProduct(i.id).name, quantity: i.qty}))
   };
-  try{
+  if (!payload.name || !payload.username) {
+    errorBox.textContent = "Please fill in your name and username.";
+    errorBox.hidden = false;
+    return;
+  }
+
+  const btn = $("placeOrder");
+  btn.disabled = true; btn.textContent = "Sending your order...";
+  try {
     // text/plain avoids a CORS preflight, which Apps Script cannot answer
-    const res=await fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-    const result=await res.json();
-    if(!result.success)throw new Error(result.message||"Something went wrong.");
-    const success=document.getElementById("successMessage");
-    success.hidden=false;
-    success.innerHTML=`<strong>Thank you, ${escapeHTML(payload.name)}! ♡</strong><br>Your order <b>${escapeHTML(result.orderId)}</b> has been received.${payload.recipient?`<br>For: <b>${escapeHTML(payload.recipient)}</b>`:""}<br><br><b>Total: ${money(result.total)}</b>`;
-    formEl.hidden=true;cart=[];saveCart();
-  }catch(err){
-    errorBox.textContent="Sorry, we couldn't send your order: "+err.message+" Please try again.";
-    errorBox.hidden=false;
-    submitBtn.disabled=false;submitBtn.textContent="Place order";
+    const res = await fetch(ORDER_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+    const result = await res.json();
+    if (!result.success) throw new Error(result.message || "Something went wrong.");
+
+    lastOrder = {
+      code: result.orderId, total: result.total, date: new Date(),
+      name: payload.name, username: payload.username, recipient: payload.recipient,
+      orderType: payload.orderType, notes: payload.notes,
+      items: cart.map(i => ({name: findProduct(i.id).name, qty: i.qty, unit: findProduct(i.id).price}))
+    };
+    cart = []; cartChanged();
+    formEl.reset();
+    renderReceipt();
+    showStep(3);
+  } catch (err) {
+    errorBox.textContent = "Sorry, we couldn't send your order: " + err.message + " Please try again.";
+    errorBox.hidden = false;
+  } finally {
+    btn.textContent = "Place order";
+    btn.disabled = cart.length === 0;
   }
 });
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
-document.getElementById("year").textContent=new Date().getFullYear();
-renderProducts();renderCart();
+
+/* =====================================================
+   Order app — Step 3: receipt
+   ===================================================== */
+let lastOrder = null;
+const fmtDate = d => d.toLocaleString("en-PH", {dateStyle:"medium", timeStyle:"short"});
+
+function renderReceipt() {
+  const o = lastOrder; if (!o) return;
+  const rows = [["Date", fmtDate(o.date)], ["Name", o.name], ["Username", o.username]];
+  if (o.recipient) rows.push(["Recipient", o.recipient]);
+  rows.push(["Order type", o.orderType]);
+  if (o.notes) rows.push(["Notes", o.notes]);
+  $("receipt").innerHTML = `
+    <div class="receipt-head"><span class="brand-mark">w<span>✿</span></span><h3>Whiskers' Cafe</h3><p>ORDER RECEIPT</p></div>
+    <div class="receipt-code"><small>ORDER CODE</small><strong>${esc(o.code)}</strong></div>
+    <dl class="receipt-meta">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
+    <ul class="receipt-items">${o.items.map(i => `<li><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.unit * i.qty)}</b></li>`).join("")}</ul>
+    <div class="receipt-total"><span>Total</span><strong>${money(o.total)}</strong></div>
+    <p class="receipt-foot">Thank you for ordering! ♡<br>For roleplay purposes only.</p>`;
+}
+
+function wrapText(ctx, text, maxW) {
+  const lines = []; let line = "";
+  text.split(/\s+/).forEach(word => {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; } else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawReceipt(ctx, W, o) {
+  const pad = 34, sage = "#465844", ink = "#354536", muted = "#788074", rose = "#a7796d";
+  const dash = y => { ctx.save(); ctx.strokeStyle = "#c9cfbf"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); ctx.restore(); };
+  let y = 54;
+  ctx.textAlign = "center"; ctx.fillStyle = sage;
+  ctx.font = '700 28px "Playfair Display", Georgia, serif'; ctx.fillText("Whiskers' Cafe", W / 2, y);
+  y += 24; ctx.fillStyle = muted; ctx.font = '700 10px "DM Sans", sans-serif';
+  ctx.fillText("O R D E R   R E C E I P T", W / 2, y);
+  y += 36; ctx.font = '700 10px "DM Sans", sans-serif'; ctx.fillText("ORDER CODE", W / 2, y);
+  y += 46; ctx.fillStyle = sage; ctx.font = '700 44px "DM Sans", sans-serif';
+  const gap = 12, chars = o.code.split(""), widths = chars.map(c => ctx.measureText(c).width);
+  let x = W / 2 - (widths.reduce((a, b) => a + b, 0) + gap * (chars.length - 1)) / 2;
+  ctx.textAlign = "left"; chars.forEach((c, i) => { ctx.fillText(c, x, y); x += widths[i] + gap; });
+  y += 28; dash(y); y += 28;
+
+  ctx.font = '400 13px "DM Sans", sans-serif';
+  const meta = [["Date", fmtDate(o.date)], ["Name", o.name], ["Username", o.username]];
+  if (o.recipient) meta.push(["Recipient", o.recipient]);
+  meta.push(["Order type", o.orderType]);
+  meta.forEach(r => {
+    ctx.textAlign = "left"; ctx.fillStyle = muted; ctx.fillText(r[0], pad, y);
+    ctx.textAlign = "right"; ctx.fillStyle = ink; ctx.fillText(r[1], W - pad, y); y += 24;
+  });
+  if (o.notes) {
+    ctx.textAlign = "left"; ctx.fillStyle = muted; ctx.fillText("Notes", pad, y); y += 20;
+    ctx.fillStyle = ink; wrapText(ctx, o.notes, W - pad * 2).forEach(l => { ctx.fillText(l, pad, y); y += 18; });
+    y += 4;
+  }
+  y += 2; dash(y); y += 28;
+
+  o.items.forEach(i => {
+    ctx.textAlign = "left"; ctx.fillStyle = ink; ctx.fillText(i.qty + " × " + i.name, pad, y);
+    ctx.textAlign = "right"; ctx.fillText(money(i.unit * i.qty), W - pad, y); y += 26;
+  });
+  y += 2; dash(y); y += 32;
+  ctx.textAlign = "left"; ctx.fillStyle = sage; ctx.font = '700 16px "DM Sans", sans-serif'; ctx.fillText("Total", pad, y);
+  ctx.textAlign = "right"; ctx.fillText(money(o.total), W - pad, y);
+  y += 50; ctx.textAlign = "center"; ctx.fillStyle = rose; ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
+  ctx.fillText("Thank you for ordering! ♡", W / 2, y);
+  y += 24; ctx.fillStyle = muted; ctx.font = '700 10px "DM Sans", sans-serif'; ctx.fillText("FOR ROLEPLAY PURPOSES ONLY.", W / 2, y);
+  return y + 36;
+}
+
+async function saveReceiptImage() {
+  const o = lastOrder; if (!o) return;
+  try { await Promise.all([document.fonts.load('700 28px "Playfair Display"'), document.fonts.load('700 44px "DM Sans"'), document.fonts.load('400 13px "DM Sans"')]); } catch (e) {}
+  const W = 440, S = 2;
+  const probe = document.createElement("canvas").getContext("2d");
+  const H = drawReceipt(probe, W, o);
+  const canvas = document.createElement("canvas");
+  canvas.width = W * S; canvas.height = H * S;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(S, S);
+  ctx.fillStyle = "#fffdf7"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#87977a"; ctx.lineWidth = 2; ctx.strokeRect(8, 8, W - 16, H - 16);
+  drawReceipt(ctx, W, o);
+  canvas.toBlob(blob => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "whiskers-receipt-" + o.code + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, "image/png");
+}
+
+/* =====================================================
+   Order app — navigation between steps
+   ===================================================== */
+let step = 1;
+
+function syncStepper() {
+  document.querySelectorAll("#stepper li").forEach(li => {
+    const s = Number(li.dataset.step);
+    li.classList.toggle("active", s === step);
+    li.classList.toggle("done", s < step);
+    li.querySelector("button").disabled = step === 3 || s === 3 || (s === 2 && cartCount() === 0);
+  });
+}
+
+function showStep(n) {
+  step = n;
+  [1, 2, 3].forEach(i => { $("step" + i).hidden = i !== n; });
+  syncStepper();
+  $("orderBar").hidden = n !== 1;
+  $("orderApp").scrollTop = 0;
+}
+
+function openOrder(n) {
+  const app = $("orderApp");
+  app.classList.add("open"); app.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll", "order-open");
+  $("mainNav").classList.remove("open");
+  if (step === 3 && !n) n = 1;
+  renderProducts();
+  showStep(n || (step === 2 && cartCount() ? 2 : 1));
+}
+function closeOrder() {
+  const app = $("orderApp");
+  app.classList.remove("open"); app.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("no-scroll", "order-open");
+}
+function goStep(n) {
+  if (step === 3) return;
+  if (n === 2 && cartCount() === 0) return;
+  showStep(n);
+}
+
+$("toCheckout").addEventListener("click", () => goStep(2));
+$("closeOrder").addEventListener("click", closeOrder);
+$("saveReceipt").addEventListener("click", saveReceiptImage);
+$("printReceipt").addEventListener("click", () => window.print());
+$("newOrder").addEventListener("click", () => { lastOrder = null; $("orderError").hidden = true; renderProducts(); showStep(1); });
+
+/* One click handler for all the little buttons */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open-order],[data-goto],[data-close-order],[data-faq]");
+  if (!t) return;
+  if (t.dataset.add !== undefined) setQty(Number(t.dataset.add), 1);
+  else if (t.dataset.inc !== undefined) { const id = Number(t.dataset.inc); setQty(id, qtyOf(id) + 1); }
+  else if (t.dataset.dec !== undefined) { const id = Number(t.dataset.dec); setQty(id, qtyOf(id) - 1); }
+  else if (t.dataset.goto !== undefined) goStep(Number(t.dataset.goto));
+  else if (t.dataset.closeOrder !== undefined) closeOrder();
+  else if (t.dataset.faq !== undefined) answerFaq(Number(t.dataset.faq));
+  else if (t.dataset.openOrder !== undefined) openOrder();
+});
+
+/* =====================================================
+   Music box
+   ===================================================== */
+const musicPanel = $("musicPanel");
+function toggleMusic(open) {
+  const willOpen = open === undefined ? !musicPanel.classList.contains("open") : open;
+  musicPanel.classList.toggle("open", willOpen);
+  musicPanel.setAttribute("aria-hidden", String(!willOpen));
+  $("musicToggle").setAttribute("aria-expanded", String(willOpen));
+  const frame = $("spotifyFrame");
+  if (willOpen && !frame.src) frame.src = "https://open.spotify.com/embed/" + SPOTIFY_TYPE + "/" + SPOTIFY_ID + "?utm_source=generator";
+  if (willOpen) toggleChat(false);
+}
+$("spotifyLink").href = "https://open.spotify.com/" + SPOTIFY_TYPE + "/" + SPOTIFY_ID;
+$("musicToggle").addEventListener("click", () => toggleMusic());
+$("musicClose").addEventListener("click", () => toggleMusic(false));
+
+/* =====================================================
+   Ask Whiskers (FAQ chatbot)
+   ===================================================== */
+const chatPanel = $("chatPanel"), chatLog = $("chatLog");
+let chatStarted = false;
+
+function addMsg(text, who) {
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+}
+function botSay(text) { setTimeout(() => addMsg(text, "bot"), 350); }
+function answerFaq(i) { addMsg(faqs[i].q, "user"); botSay(faqs[i].a); }
+
+function matchFaq(text) {
+  const t = text.toLowerCase();
+  let best = -1, bestScore = 0;
+  faqs.forEach((f, i) => {
+    let score = 0;
+    f.keywords.forEach(k => {
+      const re = new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])");
+      if (re.test(t)) score += k.length;
+    });
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return bestScore >= 3 ? best : -1;
+}
+
+function toggleChat(open) {
+  const willOpen = open === undefined ? !chatPanel.classList.contains("open") : open;
+  chatPanel.classList.toggle("open", willOpen);
+  chatPanel.setAttribute("aria-hidden", String(!willOpen));
+  $("chatToggle").setAttribute("aria-expanded", String(willOpen));
+  if (willOpen) {
+    toggleMusic(false);
+    if (!chatStarted) {
+      chatStarted = true;
+      addMsg("Hi, I'm Whiskers! ฅ^•ﻌ•^ฅ I'm an automated helper. Pick a question below, or type your own.", "bot");
+    }
+  }
+}
+$("faqChips").innerHTML = faqs.map((f, i) => `<button type="button" data-faq="${i}">${esc(f.q)}</button>`).join("");
+$("chatToggle").addEventListener("click", () => toggleChat());
+$("chatClose").addEventListener("click", () => toggleChat(false));
+$("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = $("chatInput"), text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  addMsg(text, "user");
+  if (/^(hi|hello|hey|kumusta|hola)\b/i.test(text) && text.split(/\s+/).length <= 3) { botSay("Hi there! Pick a question below, or type what you'd like to know ♡"); return; }
+  const idx = matchFaq(text);
+  botSay(idx >= 0 ? faqs[idx].a : FAQ_FALLBACK);
+});
+
+/* =====================================================
+   General page stuff
+   ===================================================== */
+$("menuToggle").addEventListener("click", () => $("mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => $("mainNav").classList.remove("open")));
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (chatPanel.classList.contains("open")) toggleChat(false);
+  else if (musicPanel.classList.contains("open")) toggleMusic(false);
+  else if ($("orderApp").classList.contains("open")) closeOrder();
+});
+$("year").textContent = new Date().getFullYear();
+renderProducts();
+cartChanged();
