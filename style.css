@@ -2,7 +2,24 @@
 @media(max-width:800px){.hero{gap:15px;min-height:500px}.hero-art{height:350px}.hero-image{width:235px;height:300px}.sun-shape{width:290px;height:290px}.product-grid{grid-template-columns:repeat(2,1fr)}.about-inner{gap:45px}.section-heading h2{font-size:42px}}@media(max-width:600px){.site-header{height:68px}.menu-toggle{display:block}.site-header nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px 6%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.site-header nav.open{display:flex}.cart-nav{align-self:flex-start}.hero{grid-template-columns:1fr;padding-top:55px;gap:10px}.hero h1{font-size:54px}.hero-art{height:330px}.hero-image{width:225px;height:280px}.sun-shape{width:270px;height:270px}.sticker-top{left:4%}.sticker-bottom{right:3%}.welcome-strip{gap:13px;font-size:8px}.menu-section{padding:70px 0}.section-heading{display:block}.section-heading h2{font-size:43px}.section-heading>p{margin-top:17px}.product-grid{gap:12px}.product-image{height:145px}.product-info h3{font-size:14px}.product-info p{font-size:9px}.about-section{padding:60px 0}.about-inner{grid-template-columns:1fr;gap:40px}.about-photo{height:290px;width:90%;margin:auto}.about-copy h2{font-size:37px}.closing-note{padding:70px 15px}.closing-note h2{font-size:42px}.checkout-modal{padding:28px 22px}.form-row{grid-template-columns:1fr}}
 .checkout-modal label .optional{font-weight:400;color:#90968b}
 .error-message{background:#f6e3de;color:#8a4a3d;border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.5;margin:12px 0 0}.button:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
-.hero-image.hero-cat{width:400px;aspect-ratio:452/495;overflow:hidden;border:0;border-radius:0;box-shadow:none;transform:none;background:none;height:auto}
-.hero-image.hero-cat img{width:177%;max-width:none;height:auto;margin-left:-34.5%;margin-top:-11.3%;object-fit:contain;display:block}
-@media(max-width:800px){.hero-image.hero-cat{width:320px}}
-@media(max-width:600px){.hero-image.hero-cat{width:270px}}
+.hero-image.hero-cat{
+  width:min(100%,380px);
+  aspect-ratio:1/1;
+  height:auto;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  overflow:visible;
+  background:none;
+}
+.hero-image.hero-cat img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  margin:0;
+  object-fit:contain;
+  display:block;
+}
+@media(max-width:800px){.hero-image.hero-cat{width:min(100%,320px)}}
+@media(max-width:600px){.hero-image.hero-cat{width:min(100%,270px)}}
