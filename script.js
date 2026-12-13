@@ -5,10 +5,9 @@ const ORDER_URL = "https://script.google.com/macros/s/AKfycbxqMcRoZYDko01ZWfokn5
 const CONTACT_HANDLE = "@junieeday";
 
 // Paste your Canva template link here. It powers the "Share your visit using our template!" button in the cat room.
-const SHARE_TEMPLATE_URL = "";
+const SHARE_TEMPLATE_URL = "https://canva.link/zwkjfb2p2qksi18";
 
 // The barista shown in the cat room. Edit the name, title and intro.
-// Photo: put an image in the repo (e.g. "barista.jpg") and set photo:"barista.jpg". Leave "" for a coffee-cup placeholder.
 const BARISTA = {
   name: "Nari",
   title: "Barista of the day",
@@ -44,17 +43,15 @@ const products = [
   {id:16,name: "Crispy Business", category: "Meals", price: 215, description:"Japanese-style chicken marinated in savory seasonings and served with delicious dipping sauce.",tag:"SAVORY",image:"karaage.jpg"},
 ];
 
-// "Meet the cats of the cafe" — edit names, roles and bios (4 cats).
-// Photo: put your image in the repo (e.g. "marmalade.jpg") and set photo:"marmalade.jpg".
-// Leave photo:"" to show a cute placeholder.
+// "Meet the cats of the cafe"
 const cats = [
   {name:"Marmalade", role:"HEAD GREETER", bio:"The orange tabby that welcomes every guest at the door.", photo:"marmalade.jpg"},
-  {name:"Mochi", role:"CHIEF CUDDLE OFFICER", bio:"The soft and round ragdoll that asks for pets every 2 minutes.", photo:"mochi.jpg"},
+  {name:"Mochi", role:"CHIEF CUDDLE OFFICER", bio:"The soft and round ragdoll that asks for pets every 2 minutes.", photo:"mochii.jpg"},
   {name:"Miso", role:"LAP INSPECTOR", bio:"The russian blue cat that will find your lap within five minutes of you sitting down.", photo:"miso.jpg"},
   {name:"Oreo", role:"SNACK SUPERVISOR", bio:"Pretends not to care about treats. Cares a lot about treats. Typical tuxedos.", photo:"oreo.jpg"}
 ];
 
-// Cat care rules shown next to the cats. Add, remove or reword them.
+// Cat care rules shown next to the cats.
 const catRules = [
   "Wash or sanitize your hands before and after petting the cats.",
   "Let the cats come to you. Never chase, grab, or pick them up.",
