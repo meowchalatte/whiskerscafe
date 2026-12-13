@@ -4,8 +4,17 @@
 const ORDER_URL = "https://script.google.com/macros/s/AKfycbxqMcRoZYDko01ZWfokn5z3fCrHDnPSgBn5IN3pmBJ_BevnLhQ7fLsn0J208Ol1VvcVqw/exec";
 const CONTACT_HANDLE = "@junieeday";
 
-// Paste your Canva link for the "cat room" here. Dine-in customers get a button to it on their receipt.
-const CAT_ROOM_URL = "";
+// Paste your Canva template link here. It powers the "Share your visit using our template!" button in the cat room.
+const SHARE_TEMPLATE_URL = "";
+
+// The barista shown in the cat room. Edit the name, title and intro.
+// Photo: put an image in the repo (e.g. "barista.jpg") and set photo:"barista.jpg". Leave "" for a coffee-cup placeholder.
+const BARISTA = {
+  name: "Your Barista",
+  title: "Barista of the day",
+  photo: "",
+  intro: "Hi, welcome in! I'll be whisking up your order today. Make yourself comfortable, say hi to the cats, and I'll bring your drinks over the moment they're ready."
+};
 
 // Music disc: put your MP3 files in a folder called "music" in your repo, then list them here.
 // Only use music you have the right to use (your own, or royalty-free / licensed).
@@ -32,18 +41,18 @@ const products = [
   {id:12,name: "Nutty by Nature", category: "Desserts", price: 110, description: "Cookies filled with smooth pistachio cream.", tag:"FAN FAVORITE", image: "pistachiocookies.jpg"},
   {id:13,name: "Brulee Me Away", category: "Desserts", price: 125, description: "Fluffy donuts filled with custard and topped with caramelized sugar shell.", tag:"SWEET TREAT", image: "cremedonuts.jpg"},
   {id:14,name: "Purrito Chicken Bowl", category: "Meals", price: 195, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"COMFORT PICK",image:"chickenbowl.jpg"},
-  {id:15,name: "Pesto Paws", category: "Meals", price: 215anotehr, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"PASTA",image:"pestopasta.jpg"},
+  {id:15,name: "Pesto Paws", category: "Meals", price: 215, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"PASTA",image:"pestopasta.jpg"},
   {id:16,name: "Crispy Business", category: "Meals", price: 215, description:"Japanese-style chicken marinated in savory seasonings and served with delicious dipping sauce.",tag:"SAVORY",image:"karaage.jpg"},
 ];
 
 // "Meet the cats of the cafe" — edit names, roles and bios (4 cats).
-// Photo: put your image in the repo (e.g. "cats/matcha.jpg") and set photo:"cats/matcha.jpg".
+// Photo: put your image in the repo (e.g. "marmalade.jpg") and set photo:"marmalade.jpg".
 // Leave photo:"" to show a cute placeholder.
 const cats = [
   {name:"Marmalade", role:"HEAD GREETER", bio:"The orange tabby that welcomes every guest at the door.", photo:"marmalade.jpg"},
   {name:"Mochi", role:"CHIEF CUDDLE OFFICER", bio:"The soft and round ragdoll that asks for pets every 2 minutes.", photo:"mochi.jpg"},
-  {name:"Miso", role:"LAP INSPECTOR", bio:"The russian blue cat that will find your lap within five minutes of you sitting down.",    photo:"miso.jpg"},
-  {name:"Oreo", role:"SNACK SUPERVISOR", bio:"Pretends not to care about treats. Cares a lot about treats. Typical tuxedos.",    photo:"oreo.jpg"}
+  {name:"Miso", role:"LAP INSPECTOR", bio:"The russian blue cat that will find your lap within five minutes of you sitting down.", photo:"miso.jpg"},
+  {name:"Oreo", role:"SNACK SUPERVISOR", bio:"Pretends not to care about treats. Cares a lot about treats. Typical tuxedos.", photo:"oreo.jpg"}
 ];
 
 // Cat care rules shown next to the cats. Add, remove or reword them.
@@ -62,8 +71,8 @@ const catRules = [
 const FAQ_FALLBACK = "Meow! I'm just a little automated helper, so I couldn't find an answer to that one. Please message " + CONTACT_HANDLE + " directly and they'll help you out ♡";
 const faqs = [
   {q:"What's on the menu?",
-   a:"We serve matcha, coffee, non-coffee drinks, sweeet treats, and meals, from the Classic Matcha Latte to the Chicken Karaage. Tap \"Order now\" on the website to see the full menu with prices.",
-   keywords:["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee"]},
+   a:"We serve matcha, coffee, non-coffee drinks, refreshers, desserts, and meals, from the Classic Meowcha to Crispy Business (our chicken karaage). Tap \"Order now\" on the website to see the full menu with prices.",
+   keywords:["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee","dessert","desserts","meal","meals"]},
   {q:"How do I place an order?",
    a:"It's three little steps:\n1) Tap \"Order now\" and pick your drinks.\n2) Go to checkout and fill in your details.\n3) Place your order and get your receipt with a 4-character order code.\nYou can go back at any step before you place the order.",
    keywords:["how to order","place an order","place order","order","paano","buy","checkout","how do i"]},
@@ -77,11 +86,14 @@ const faqs = [
    a:"Of course! Fill in the optional Recipient field at checkout with the name of the person the order is for.",
    keywords:["recipient","someone","gift","friend","for my","treat someone","surprise"]},
   {q:"Dine-in or takeout?",
-   a:"You can choose Dine-in or Takeout at checkout. Dine-in guests also get the cat experience: after you order, your receipt page has a button to enter the cat room and meet the cats 🐾",
+   a:"You can choose Dine-in or Takeout at checkout. Dine-in guests also get the cat experience: after you order, tap \"Enter the cat room\" on your receipt to meet the barista, chat with other guests, and enjoy the fluffy experience while your order is prepared 🐾",
    keywords:["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions","cat room","cat experience","experience"]},
   {q:"Are there really cats at the cafe?",
    a:"Yes! Scroll to \"Meet the cats of the cafe\" to meet our four resident floofs, and to read the cat care rules for visiting them.",
    keywords:["cat","cats","kitty","kitties","pusa","meet","floof","rules","rule","care","pet the cats","touch","feed"]},
+  {q:"How do I leave a review?",
+   a:"Scroll to the Reviews section on the landing page, pick your stars, write a comment, and post it. New reviews may be checked first, so yours might take a little while to appear.",
+   keywords:["review","reviews","rate","rating","feedback","comment","comments","stars"]},
   {q:"Is Whiskers' Cafe a real cafe?",
    a:"Whiskers' Cafe is for roleplay purposes only. It's an imagined cafe, so nothing is actually made, sold, or delivered.",
    keywords:["real","roleplay","role play","fake","legit","actually","exist","rp","pretend"]},
@@ -298,11 +310,7 @@ function renderReceipt() {
     <p class="receipt-foot">Thank you for ordering! ♡<br>For roleplay purposes only.</p>`;
 
   // Dine-in guests get the cat room button
-  const box = $("catRoomBox");
-  box.hidden = o.orderType !== "Dine-in";
-  $("catRoomAction").innerHTML = CAT_ROOM_URL
-    ? `<a class="button button-dark" href="${esc(CAT_ROOM_URL)}" target="_blank" rel="noopener">Enter the cat room ↗</a>`
-    : `<button class="button button-dark" type="button" disabled>Cat room opening soon</button>`;
+  $("catRoomBox").hidden = o.orderType !== "Dine-in";
 }
 
 function wrapText(ctx, text, maxW) {
@@ -412,6 +420,7 @@ function openOrder(n) {
   showStep(n || (step === 2 && cartCount() ? 2 : 1));
 }
 function closeOrder() {
+  closeCatRoom();
   const app = $("orderApp");
   app.classList.remove("open"); app.setAttribute("aria-hidden", "true");
   document.body.classList.remove("no-scroll", "order-open");
@@ -429,7 +438,7 @@ $("newOrder").addEventListener("click", () => { lastOrder = null; $("orderError"
 
 /* One click handler for all the little buttons */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open-order],[data-goto],[data-close-order],[data-faq]");
+  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open-order],[data-open-catroom],[data-goto],[data-close-order],[data-faq]");
   if (!t) return;
   if (t.dataset.add !== undefined) setQty(Number(t.dataset.add), 1);
   else if (t.dataset.inc !== undefined) { const id = Number(t.dataset.inc); setQty(id, qtyOf(id) + 1); }
@@ -437,7 +446,195 @@ document.addEventListener("click", e => {
   else if (t.dataset.goto !== undefined) goStep(Number(t.dataset.goto));
   else if (t.dataset.closeOrder !== undefined) closeOrder();
   else if (t.dataset.faq !== undefined) answerFaq(Number(t.dataset.faq));
+  else if (t.dataset.openCatroom !== undefined) openCatRoom();
   else if (t.dataset.openOrder !== undefined) openOrder();
+});
+
+/* =====================================================
+   Anonymous visitor id (only used to limit spam)
+   ===================================================== */
+let clientId = "";
+try { clientId = localStorage.getItem("whiskersClient") || ""; } catch (e) {}
+if (!clientId) {
+  clientId = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  try { localStorage.setItem("whiskersClient", clientId); } catch (e) {}
+}
+async function sendToSheet(payload) {
+  // text/plain avoids a CORS preflight, which Apps Script cannot answer
+  const res = await fetch(ORDER_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+  const result = await res.json();
+  if (!result.success) throw new Error(result.message || "Something went wrong.");
+  return result;
+}
+async function getFromSheet(params) {
+  const res = await fetch(ORDER_URL + "?" + params + "&_=" + Date.now());
+  const result = await res.json();
+  if (!result.success) throw new Error(result.message || "Something went wrong.");
+  return result;
+}
+
+/* =====================================================
+   Reviews
+   ===================================================== */
+let reviews = [], reviewsShown = 6, reviewsLoaded = false;
+const starText = n => "★".repeat(n) + "☆".repeat(5 - n);
+
+function renderReviews(meta) {
+  const list = $("reviewList");
+  if (!reviews.length) {
+    list.innerHTML = '<p class="review-empty">No reviews yet. Be the first to leave one ♡</p>';
+    $("reviewSummary").hidden = true; $("moreReviews").hidden = true;
+    return;
+  }
+  const avg = meta && meta.average ? meta.average : (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length);
+  const count = meta && meta.count ? meta.count : reviews.length;
+  $("reviewSummary").hidden = false;
+  $("reviewSummary").innerHTML = `<strong>${avg.toFixed(1)}</strong><div><span class="stars" aria-label="${avg.toFixed(1)} out of 5 stars">${starText(Math.round(avg))}</span><small>${count} review${count === 1 ? "" : "s"}</small></div>`;
+  list.innerHTML = reviews.slice(0, reviewsShown).map(r => {
+    const d = new Date(r.date);
+    const when = isNaN(d) ? "" : d.toLocaleDateString("en-PH", {dateStyle:"medium"});
+    return `<article class="review-card"><span class="stars" aria-label="${r.rating} out of 5 stars">${starText(r.rating)}</span><p>${esc(r.comment)}</p><footer><b>${esc(r.name)}</b>${when ? `<small>${when}</small>` : ""}</footer></article>`;
+  }).join("");
+  $("moreReviews").hidden = reviews.length <= reviewsShown;
+}
+async function loadReviews() {
+  try {
+    const data = await getFromSheet("action=reviews");
+    reviews = data.reviews || [];
+    reviewsLoaded = true;
+    renderReviews(data);
+  } catch (err) {
+    $("reviewList").innerHTML = '<p class="review-empty">We couldn\'t load the reviews right now. Please try again later.</p>';
+  }
+}
+$("moreReviews").addEventListener("click", () => { reviewsShown += 6; renderReviews(); });
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(en => en.isIntersecting)) { io.disconnect(); loadReviews(); }
+  }, {rootMargin: "300px"});
+  io.observe($("reviews"));
+} else loadReviews();
+
+$("reviewForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const formEl = e.currentTarget, f = new FormData(formEl);
+  const err = $("reviewError"), done = $("reviewDone");
+  err.hidden = true; done.hidden = true;
+  const rating = Number(f.get("rating")), comment = String(f.get("comment") || "").trim();
+  if (!rating) { err.textContent = "Please choose a star rating."; err.hidden = false; return; }
+  if (comment.length < 3) { err.textContent = "Please write a short comment."; err.hidden = false; return; }
+  const btn = $("reviewSubmit");
+  btn.disabled = true; btn.textContent = "Posting...";
+  try {
+    const result = await sendToSheet({action:"review", name:String(f.get("reviewName") || "").trim(), rating, comment, website:String(f.get("website") || ""), clientId});
+    formEl.reset();
+    done.textContent = result.approved
+      ? "Thank you! Your review is now up ♡"
+      : "Thank you! Your review was received and will show up here once it's been checked ♡";
+    done.hidden = false;
+    if (result.approved) loadReviews();
+  } catch (ex) {
+    err.textContent = "Sorry, we couldn't post your review: " + ex.message;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "Post my review";
+  }
+});
+
+/* =====================================================
+   Cat room (dine-in guests): barista, chat, share
+   ===================================================== */
+const catRoomEl = $("catRoom");
+let chatPoll = null, chatBusy = false, chatSig = "", chatFirstPaint = true;
+const fmtTime = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleTimeString("en-PH", {hour:"numeric", minute:"2-digit"}); };
+const setCrStatus = t => { $("crStatus").textContent = t; };
+
+function renderCatRoomStatic() {
+  const b = BARISTA;
+  $("baristaCard").innerHTML = `
+    <div class="barista-avatar">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" onerror="this.remove()">` : ""}<span aria-hidden="true">☕</span></div>
+    <div><p class="eyebrow">MEET YOUR BARISTA</p><h3>${esc(b.name)}</h3><p class="barista-title">${esc(b.title)}</p><p class="barista-intro">${esc(b.intro)}</p></div>`;
+  $("crCats").innerHTML = cats.map((c, i) => `
+    <div class="cr-cat"><div class="cr-cat-photo tone-${i % 3}"><span aria-hidden="true">🐱</span>${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" onerror="this.remove()">` : ""}</div><b>${esc(c.name)}</b><small>${esc(c.role)}</small></div>`).join("");
+  $("crRules").innerHTML = catRules.map(r => `<li>${esc(r)}</li>`).join("");
+  $("shareAction").innerHTML = SHARE_TEMPLATE_URL
+    ? `<a class="button button-dark" href="${esc(SHARE_TEMPLATE_URL)}" target="_blank" rel="noopener">Open the template ↗</a>`
+    : `<button class="button button-dark" type="button" disabled>Template coming soon</button>`;
+}
+
+function renderCatChat(list) {
+  const log = $("crLog"), sig = JSON.stringify(list);
+  if (sig === chatSig && !chatFirstPaint) return;
+  chatSig = sig;
+  const nearBottom = chatFirstPaint || log.scrollHeight - log.scrollTop - log.clientHeight < 50;
+  const me = $("crNick").value.trim();
+  const welcome = `<div class="cr-msg barista"><b>${esc(BARISTA.name)} ☕</b><span>Welcome to the cat room! Say hi while we prepare your order. I'll reply when I can ♡</span></div>`;
+  log.innerHTML = welcome + list.map(m => `<div class="cr-msg ${m.role === "barista" ? "barista" : (me && m.name === me ? "mine" : "guest")}"><b>${esc(m.name)}${m.role === "barista" ? " ☕" : ""}</b><span>${esc(m.message)}</span><time>${fmtTime(m.time)}</time></div>`).join("");
+  if (nearBottom) log.scrollTop = log.scrollHeight;
+  chatFirstPaint = false;
+}
+
+async function loadCatChat(force) {
+  if (!lastOrder || (chatBusy && !force)) return;
+  chatBusy = true;
+  try {
+    const data = await getFromSheet("action=chat&code=" + encodeURIComponent(lastOrder.code));
+    renderCatChat(data.messages || []);
+    setCrStatus("");
+  } catch (err) {
+    setCrStatus("The chat is taking a little nap. We'll keep trying...");
+  } finally { chatBusy = false; }
+}
+function startCatChat() {
+  stopCatChat();
+  chatSig = ""; chatFirstPaint = true;
+  renderCatChat([]);
+  loadCatChat(true);
+  chatPoll = setInterval(() => { if (document.visibilityState === "visible") loadCatChat(); }, 6000);
+}
+function stopCatChat() { clearInterval(chatPoll); chatPoll = null; }
+
+function openCatRoom() {
+  if (!lastOrder) return;
+  const o = lastOrder;
+  $("crOrder").textContent = "Your order " + o.code + " is being prepared ☕";
+  $("crNick").value = (o.name.split(/\s+/)[0] || "Guest").slice(0, 20);
+  renderCatRoomStatic();
+  toggleChat(false);
+  catRoomEl.classList.add("open"); catRoomEl.setAttribute("aria-hidden", "false");
+  document.body.classList.remove("order-open");
+  document.body.classList.add("catroom-open");
+  catRoomEl.scrollTop = 0;
+  startCatChat();
+}
+function closeCatRoom() {
+  if (!catRoomEl.classList.contains("open")) return;
+  catRoomEl.classList.remove("open"); catRoomEl.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("catroom-open");
+  if ($("orderApp").classList.contains("open")) document.body.classList.add("order-open");
+  stopCatChat();
+}
+$("crBack").addEventListener("click", closeCatRoom);
+$("crHome").addEventListener("click", () => { closeCatRoom(); closeOrder(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && catRoomEl.classList.contains("open")) loadCatChat();
+});
+
+$("crForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = $("crMsg"), msg = input.value.trim();
+  if (!msg || !lastOrder) return;
+  const nick = ($("crNick").value.trim() || "Guest").slice(0, 20);
+  const btn = $("crSend");
+  btn.disabled = true;
+  try {
+    await sendToSheet({action:"chat", code:lastOrder.code, name:nick, message:msg, clientId});
+    input.value = ""; setCrStatus("");
+    await loadCatChat(true);
+  } catch (err) {
+    setCrStatus(err.message);
+  } finally { btn.disabled = false; input.focus(); }
 });
 
 /* =====================================================
@@ -621,6 +818,7 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (chatPanel.classList.contains("open")) toggleChat(false);
   else if (musicPanel.classList.contains("open")) toggleMusic(false);
+  else if ($("catRoom").classList.contains("open")) closeCatRoom();
   else if ($("orderApp").classList.contains("open")) closeOrder();
 });
 $("year").textContent = new Date().getFullYear();
