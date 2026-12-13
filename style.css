@@ -335,7 +335,6 @@ body.catroom-open{overflow:hidden}
 body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
 
 
-
 /* =====================================
    FLOATING CAFE LOUNGE
 ===================================== */
@@ -344,18 +343,14 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   position: fixed;
   bottom: 25px;
   right: 25px;
-  z-index: 60;
+  z-index: 9999;
   font-family: inherit;
 }
 
 /* Floating button */
-.floating-chat .chat-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.gc-toggle {
   width: 62px;
   height: 62px;
-  padding: 0;
   border: none;
   border-radius: 50%;
   background: #465844;
@@ -366,13 +361,11 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   transition: transform .25s, background .25s;
   position: relative;
 }
-
-.floating-chat .chat-toggle:hover {
+.gc-toggle:hover {
   transform: translateY(-4px);
   background: #596d55;
 }
-
-.floating-chat .chat-notification {
+.gc-notification {
   position: absolute;
   top: 5px;
   right: 5px;
@@ -385,7 +378,7 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
 }
 
 /* Chat window */
-.floating-chat .chat-window {
+.gc-window {
   position: absolute;
   bottom: 78px;
   right: 0;
@@ -398,21 +391,21 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   overflow: hidden;
   display: flex;
   flex-direction: column;
+
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px) scale(.97);
   transform-origin: bottom right;
   transition: .2s ease;
 }
-
-.floating-chat .chat-window.open {
+.gc-window.open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
 }
 
 /* Header */
-.floating-chat .chat-window-header {
+.gc-header {
   background: #465844;
   color: #fffdf7;
   padding: 16px;
@@ -420,29 +413,24 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   align-items: center;
   justify-content: space-between;
 }
-
-.floating-chat .chat-title {
+.gc-title {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
-.floating-chat .chat-cat-icon {
+.gc-cat-icon {
   font-size: 28px;
 }
-
-.floating-chat .chat-title h3 {
+.gc-title h3 {
   margin: 0;
   font-size: 15px;
 }
-
-.floating-chat .chat-title p {
+.gc-title p {
   margin: 3px 0 0;
   font-size: 11px;
   color: #d9e5ce;
 }
-
-.floating-chat .chat-close {
+.gc-close {
   background: transparent;
   border: none;
   color: white;
@@ -451,9 +439,8 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
 }
 
 /* Messages */
-.floating-chat .chat-messages {
+.gc-messages {
   flex: 1;
-  min-height: 0;
   overflow-y: auto;
   padding: 16px;
   display: flex;
@@ -461,8 +448,7 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   gap: 12px;
   scroll-behavior: smooth;
 }
-
-.floating-chat .gc-message {
+.gc-message {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -473,41 +459,36 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   border-radius: 5px 14px 14px 14px;
   overflow-wrap: anywhere;
 }
-
-.floating-chat .gc-message b {
+.gc-message b {
   color: #465844;
   font-size: 12px;
 }
-
-.floating-chat .gc-message span {
+.gc-message span {
   color: #354536;
   font-size: 13px;
   line-height: 1.5;
 }
-
-.floating-chat .gc-message time {
+.gc-message time {
   align-self: flex-end;
   color: #858b7e;
   font-size: 10px;
 }
-
-.floating-chat .gc-empty {
+.gc-empty {
   margin: auto;
   color: #858b7e;
   font-size: 13px;
   text-align: center;
 }
 
-/* Input form */
-.floating-chat .chat-form {
+/* Input */
+.gc-form {
   padding: 12px;
   border-top: 1px solid #e5e8df;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
-.floating-chat .chat-form input:not([name="website"]) {
+.gc-form input:not([name="website"]) {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -519,13 +500,11 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   font-size: 12px;
   outline: none;
 }
-
-.floating-chat .chat-input-row {
+.gc-input-row {
   display: flex;
   gap: 8px;
 }
-
-.floating-chat .chat-input-row button {
+.gc-input-row button {
   width: 40px;
   flex-shrink: 0;
   border: none;
@@ -535,20 +514,17 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
   cursor: pointer;
   font-size: 17px;
 }
-
-.floating-chat .chat-input-row button:disabled {
+.gc-input-row button:disabled {
   opacity: .5;
   cursor: wait;
 }
-
-.floating-chat .chat-status {
+.gc-status {
   padding: 0 12px 8px;
   margin: 0;
   color: #a7796d;
   font-size: 11px;
 }
-
-.floating-chat .chat-honeypot {
+.gc-honeypot {
   position: absolute;
   left: -9999px;
 }
@@ -559,8 +535,7 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
     bottom: 16px;
     right: 16px;
   }
-
-  .floating-chat .chat-window {
+  .gc-window {
     position: fixed;
     bottom: 88px;
     right: 12px;
@@ -568,9 +543,19 @@ body.catroom-open .chat-toggle,body.catroom-open .chat-panel{display:none}
     max-width: 350px;
     height: min(460px, 70dvh);
   }
-
-  .floating-chat .chat-toggle {
+  .gc-toggle {
     width: 56px;
     height: 56px;
   }
+}
+
+
+/* Keep the three floating widgets from overlapping */
+.chat-toggle{right:96px}
+.chat-panel{bottom:90px}
+body.order-open .floating-chat{bottom:88px}
+body.catroom-open .floating-chat{display:none}
+@media (max-width:480px){
+  .chat-toggle{right:84px}
+  .chat-panel{right:12px;bottom:84px}
 }
