@@ -698,6 +698,11 @@ $("crForm").addEventListener("submit", async e => {
    FLOATING GENERAL CHAT
 ===================================== */
 
+
+/* =====================================================
+   General Chat
+   ===================================================== */
+
 let generalPoll = null;
 let generalBusy = false;
 let generalSig = "";
@@ -708,7 +713,6 @@ const gcToggle = $("gcToggle");
 const gcClose = $("gcClose");
 const gcLog = $("gcLog");
 
-// Open and close
 function openGeneralChat() {
   gcWindow.classList.add("open");
   gcWindow.setAttribute("aria-hidden", "false");
@@ -732,6 +736,7 @@ gcToggle.addEventListener("click", () => {
 });
 
 gcClose.addEventListener("click", closeGeneralChat);
+
 
 // Render messages
 function renderGeneralChat(messages) {
