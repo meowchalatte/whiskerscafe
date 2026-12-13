@@ -12,8 +12,8 @@ const SHARE_TEMPLATE_URL = "";
 const BARISTA = {
   name: "Nari",
   title: "Barista of the day",
-  photo: "",
-  intro: "Hi, welcome in! I'll be whisking up your order today. Make yourself comfortable, say hi to the cats, and I'll bring your drinks over the moment they're ready."
+  photo: "baristanari.jpg",
+  intro: "Hi, welcome to our haven! I'll be whisking up your order today. Make yourself comfortable, say hi to the cats, and I'll bring your drinks over the moment they're ready."
 };
 
 const TRACKS = [
