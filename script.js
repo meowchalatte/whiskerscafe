@@ -4,10 +4,15 @@
 const ORDER_URL = "https://script.google.com/macros/s/AKfycbxqMcRoZYDko01ZWfokn5z3fCrHDnPSgBn5IN3pmBJ_BevnLhQ7fLsn0J208Ol1VvcVqw/exec";
 const CONTACT_HANDLE = "@junieeday";
 
-// Music box: paste your own Spotify playlist/album/track ID here.
-// Link format: https://open.spotify.com/playlist/XXXX  ->  type "playlist", id "XXXX"
-const SPOTIFY_TYPE = "playlist";   // playlist | album | track | episode | show
-const SPOTIFY_ID   = "37i9dQZF1DWWQRwui0ExPn"; // Spotify's "Lo-Fi Beats"
+// Paste your Canva link for the "cat room" here. Dine-in customers get a button to it on their receipt.
+const CAT_ROOM_URL = "";
+
+// Music disc: put your MP3 files in a folder called "music" in your repo, then list them here.
+// Only use music you have the right to use (your own, or royalty-free / licensed).
+// Example:
+//   {title:"Soft Morning", artist:"Your Name", src:"music/soft-morning.mp3"},
+const TRACKS = [
+];
 
 // Menu items shown on the landing page (by product id)
 const FEATURED_IDS = [1, 2, 3, 8];
@@ -23,13 +28,26 @@ const products = [
   {id:8,name:"Strawberry Shortcake",category:"Treats",price:165,description:"Soft cake, cream, and strawberry goodness.",tag:"SOMETHING LOVELY",image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"}
 ];
 
-// "Meet the cats of the cafe" — edit names, roles and bios.
+// "Meet the cats of the cafe" — edit names, roles and bios (4 cats).
 // Photo: put your image in the repo (e.g. "cats/matcha.jpg") and set photo:"cats/matcha.jpg".
 // Leave photo:"" to show a cute placeholder.
 const cats = [
   {name:"Matcha",  role:"HEAD GREETER",         bio:"Welcomes every guest at the door and supervises the whisking.", photo:""},
   {name:"Mochi",   role:"CHIEF CUDDLE OFFICER", bio:"Soft, round, and always asleep in the sunniest spot.",           photo:""},
-  {name:"Biscuit", role:"LAP INSPECTOR",        bio:"Will find your lap within five minutes of you sitting down.",    photo:""}
+  {name:"Biscuit", role:"LAP INSPECTOR",        bio:"Will find your lap within five minutes of you sitting down.",    photo:""},
+  {name:"Pudding", role:"SNACK SUPERVISOR",     bio:"Pretends not to care about treats. Cares a lot about treats.",    photo:""}
+];
+
+// Cat care rules shown next to the cats. Add, remove or reword them.
+const catRules = [
+  "Wash or sanitize your hands before and after petting the cats.",
+  "Let the cats come to you. Never chase, grab, or pick them up.",
+  "Pet gently on the head and back. Skip the belly, tail, and paws unless they invite you.",
+  "Keep your voice soft and your movements slow. No flash photos, please.",
+  "Never wake a sleeping cat.",
+  "Please don't feed the cats. Only the staff give treats.",
+  "Keep your food, drinks, and bags out of the cats' reach.",
+  "If a cat walks away, let them go. They need their space too."
 ];
 
 // "Ask Whiskers" FAQ — edit the questions/answers. "keywords" help match typed questions.
@@ -41,9 +59,9 @@ const faqs = [
   {q:"How do I place an order?",
    a:"It's three little steps:\n1) Tap \"Order now\" and pick your drinks.\n2) Go to checkout and fill in your details.\n3) Place your order and get your receipt with a 4-character order code.\nYou can go back at any step before you place the order.",
    keywords:["how to order","place an order","place order","order","paano","buy","checkout","how do i"]},
-  {q:"What is the order code on my receipt?",
-   a:"Every order gets a short 4-character code. You'll find it on your receipt, so save the receipt image or take a screenshot and keep it handy.",
-   keywords:["order code","code","receipt","ticket","reference","order number"]},
+  {q:"What do I do after I order?",
+   a:"Take a screenshot of your receipt and send it to " + CONTACT_HANDLE + " to confirm your order. Your receipt has your 4-character order code, so keep it handy.",
+   keywords:["order code","code","receipt","ticket","reference","order number","screenshot","after i order","what now","next step","confirm","send"]},
   {q:"Can I change my order?",
    a:"Yes, before you place it! At checkout, tap \"← Back\" to return to the menu and add, remove, or change quantities. Once you've placed the order and see your receipt, it can't be edited here, so please message " + CONTACT_HANDLE + " if something needs fixing.",
    keywords:["change","edit","cancel","mistake","wrong","remove","modify","update my order"]},
@@ -51,11 +69,11 @@ const faqs = [
    a:"Of course! Fill in the optional Recipient field at checkout with the name of the person the order is for.",
    keywords:["recipient","someone","gift","friend","for my","treat someone","surprise"]},
   {q:"Dine-in or takeout?",
-   a:"You can choose Dine-in or Takeout at checkout, and add special instructions like less ice or no sugar.",
-   keywords:["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions"]},
+   a:"You can choose Dine-in or Takeout at checkout. Dine-in guests also get the cat experience: after you order, your receipt page has a button to enter the cat room and meet the cats 🐾",
+   keywords:["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions","cat room","cat experience","experience"]},
   {q:"Are there really cats at the cafe?",
-   a:"Yes! Scroll to \"Meet the cats of the cafe\" on the landing page to meet our resident floofs.",
-   keywords:["cat","cats","kitty","kitties","pusa","meet","floof"]},
+   a:"Yes! Scroll to \"Meet the cats of the cafe\" to meet our four resident floofs, and to read the cat care rules for visiting them.",
+   keywords:["cat","cats","kitty","kitties","pusa","meet","floof","rules","rule","care","pet the cats","touch","feed"]},
   {q:"Is Whiskers' Cafe a real cafe?",
    a:"Whiskers' Cafe is for roleplay purposes only. It's an imagined cafe, so nothing is actually made, sold, or delivered.",
    keywords:["real","roleplay","role play","fake","legit","actually","exist","rp","pretend"]},
@@ -132,6 +150,8 @@ $("catGrid").innerHTML = cats.map((c, i) => `
     <h3>${esc(c.name)}</h3>
     <p class="cat-bio">${esc(c.bio)}</p>
   </article>`).join("");
+
+$("catRules").innerHTML = catRules.map(r => `<li>${esc(r)}</li>`).join("");
 
 /* =====================================================
    Order app — Step 1: menu
@@ -227,7 +247,7 @@ $("checkoutForm").addEventListener("submit", async e => {
       items: cart.map(i => ({name: findProduct(i.id).name, qty: i.qty, unit: findProduct(i.id).price}))
     };
     cart = []; cartChanged();
-    formEl.reset();
+    formEl.reset(); updateTypeHint();
     renderReceipt();
     showStep(3);
   } catch (err) {
@@ -238,6 +258,16 @@ $("checkoutForm").addEventListener("submit", async e => {
     btn.disabled = cart.length === 0;
   }
 });
+
+function updateTypeHint() {
+  const dine = document.querySelector('#checkoutForm input[name="orderType"]:checked').value === "Dine-in";
+  $("typeHint").textContent = dine
+    ? "🐾 Dine-in guests get the cat experience! After you order, your receipt page will have a button to enter the cat room."
+    : "Tip: choose Dine-in to enjoy the cat experience, too!";
+  $("typeHint").classList.toggle("on", dine);
+}
+document.querySelectorAll('#checkoutForm input[name="orderType"]').forEach(r => r.addEventListener("change", updateTypeHint));
+updateTypeHint();
 
 /* =====================================================
    Order app — Step 3: receipt
@@ -258,6 +288,13 @@ function renderReceipt() {
     <ul class="receipt-items">${o.items.map(i => `<li><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.unit * i.qty)}</b></li>`).join("")}</ul>
     <div class="receipt-total"><span>Total</span><strong>${money(o.total)}</strong></div>
     <p class="receipt-foot">Thank you for ordering! ♡<br>For roleplay purposes only.</p>`;
+
+  // Dine-in guests get the cat room button
+  const box = $("catRoomBox");
+  box.hidden = o.orderType !== "Dine-in";
+  $("catRoomAction").innerHTML = CAT_ROOM_URL
+    ? `<a class="button button-dark" href="${esc(CAT_ROOM_URL)}" target="_blank" rel="noopener">Enter the cat room ↗</a>`
+    : `<button class="button button-dark" type="button" disabled>Cat room opening soon</button>`;
 }
 
 function wrapText(ctx, text, maxW) {
@@ -380,7 +417,6 @@ function goStep(n) {
 $("toCheckout").addEventListener("click", () => goStep(2));
 $("closeOrder").addEventListener("click", closeOrder);
 $("saveReceipt").addEventListener("click", saveReceiptImage);
-$("printReceipt").addEventListener("click", () => window.print());
 $("newOrder").addEventListener("click", () => { lastOrder = null; $("orderError").hidden = true; renderProducts(); showStep(1); });
 
 /* One click handler for all the little buttons */
@@ -397,21 +433,121 @@ document.addEventListener("click", e => {
 });
 
 /* =====================================================
-   Music box
+   Music disc
    ===================================================== */
-const musicPanel = $("musicPanel");
+const musicPanel = $("musicPanel"), disc = $("disc"), noteLayer = $("noteLayer");
+const audio = new Audio();
+audio.preload = "none"; audio.volume = 0.5;
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let trackIndex = 0, noteTimer = null, errorStreak = 0, userPaused = false;
+try { userPaused = localStorage.getItem("whiskersMusic") === "off"; } catch (e) {}
+const saveMusicPref = off => { try { off ? localStorage.setItem("whiskersMusic", "off") : localStorage.removeItem("whiskersMusic"); } catch (e) {} };
+
+function renderTrackList() {
+  $("trackList").innerHTML = TRACKS.length
+    ? TRACKS.map((t, i) => `<button type="button" data-track="${i}" class="${i === trackIndex ? "current" : ""}"><span>${esc(t.title)}</span><small>${esc(t.artist || "")}</small></button>`).join("")
+    : '<p class="no-tracks">No songs yet. Add MP3 files to a "music" folder and list them in script.js (see TRACKS).</p>';
+}
+function setTrack(i) {
+  if (!TRACKS.length) return;
+  trackIndex = (i + TRACKS.length) % TRACKS.length;
+  audio.src = TRACKS[trackIndex].src;
+  $("nowPlaying").textContent = TRACKS[trackIndex].title + (TRACKS[trackIndex].artist ? " · " + TRACKS[trackIndex].artist : "");
+  $("seek").value = 0;
+  renderTrackList();
+}
+function playMusic(fromUser) {
+  if (!TRACKS.length) return;
+  if (!audio.src) setTrack(trackIndex);
+  if (fromUser) { userPaused = false; saveMusicPref(false); }
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => {});   // blocked by the browser; we retry on the first tap
+}
+function pauseMusic(fromUser) {
+  audio.pause();
+  if (fromUser) { userPaused = true; saveMusicPref(true); }
+}
+function changeTrack(delta, keepPlaying) {
+  setTrack(trackIndex + delta);
+  if (keepPlaying) playMusic(false);
+}
+
+/* flying music notes while the disc spins */
+function spawnNote() {
+  if (noteLayer.childElementCount > 10) return;
+  const n = document.createElement("span");
+  n.className = "note";
+  n.textContent = ["♪", "♫", "♬", "♩"][Math.floor(Math.random() * 4)];
+  n.style.left = (6 + Math.random() * 44) + "px";
+  n.style.setProperty("--dx", (Math.random() * 90 - 20) + "px");
+  n.style.setProperty("--rot", (Math.random() * 50 - 25) + "deg");
+  n.style.color = ["#87977a", "#a7796d", "#465844", "#b9a1c4"][Math.floor(Math.random() * 4)];
+  n.style.animationDuration = (2.6 + Math.random() * 1.6) + "s";
+  noteLayer.appendChild(n);
+  n.addEventListener("animationend", () => n.remove());
+}
+function setPlayingUI(on) {
+  disc.classList.toggle("playing", on);
+  $("playPause").classList.toggle("is-playing", on);
+  $("playPause").setAttribute("aria-label", on ? "Pause" : "Play");
+  clearInterval(noteTimer);
+  if (on && !reduceMotion) { spawnNote(); noteTimer = setInterval(spawnNote, 700); }
+}
+
+audio.addEventListener("play", () => setPlayingUI(true));
+audio.addEventListener("pause", () => setPlayingUI(false));
+audio.addEventListener("playing", () => { errorStreak = 0; });
+audio.addEventListener("ended", () => changeTrack(1, true));
+audio.addEventListener("error", () => {
+  setPlayingUI(false);
+  if (++errorStreak >= TRACKS.length) { $("nowPlaying").textContent = "Couldn't load the songs. Check the file names."; return; }
+  changeTrack(1, !userPaused);
+});
+audio.addEventListener("timeupdate", () => {
+  if (audio.duration && !seeking) $("seek").value = (audio.currentTime / audio.duration) * 100;
+});
+let seeking = false;
+$("seek").addEventListener("input", () => { seeking = true; });
+$("seek").addEventListener("change", e => {
+  if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration;
+  seeking = false;
+});
+$("volume").addEventListener("input", e => { audio.volume = Number(e.target.value); });
+$("playPause").addEventListener("click", () => { audio.paused ? playMusic(true) : pauseMusic(true); });
+$("prevBtn").addEventListener("click", () => changeTrack(-1, !audio.paused));
+$("nextBtn").addEventListener("click", () => changeTrack(1, !audio.paused));
+$("trackList").addEventListener("click", e => {
+  const b = e.target.closest("[data-track]"); if (!b) return;
+  setTrack(Number(b.dataset.track)); playMusic(true);
+});
+
 function toggleMusic(open) {
   const willOpen = open === undefined ? !musicPanel.classList.contains("open") : open;
   musicPanel.classList.toggle("open", willOpen);
   musicPanel.setAttribute("aria-hidden", String(!willOpen));
   $("musicToggle").setAttribute("aria-expanded", String(willOpen));
-  const frame = $("spotifyFrame");
-  if (willOpen && !frame.src) frame.src = "https://open.spotify.com/embed/" + SPOTIFY_TYPE + "/" + SPOTIFY_ID + "?utm_source=generator";
   if (willOpen) toggleChat(false);
 }
-$("spotifyLink").href = "https://open.spotify.com/" + SPOTIFY_TYPE + "/" + SPOTIFY_ID;
 $("musicToggle").addEventListener("click", () => toggleMusic());
 $("musicClose").addEventListener("click", () => toggleMusic(false));
+
+/* Autoplay: browsers block sound until the visitor does something on the page,
+   so we try right away, and if blocked, start on the first tap / click / key press. */
+renderTrackList();
+if (TRACKS.length) {
+  setTrack(0);
+  if (!userPaused) {
+    playMusic(false);
+    const kick = e => {
+      if (e.target.closest && e.target.closest("#musicToggle,#musicPanel")) return;
+      if (userPaused) return;
+      if (audio.paused) playMusic(false);
+    };
+    const events = ["pointerdown", "click", "keydown", "touchend"];
+    events.forEach(ev => document.addEventListener(ev, kick, {passive: true}));
+    audio.addEventListener("playing", () => events.forEach(ev => document.removeEventListener(ev, kick)), {once: true});
+  }
+}
 
 /* =====================================================
    Ask Whiskers (FAQ chatbot)
