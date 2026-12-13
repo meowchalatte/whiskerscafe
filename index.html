@@ -30,6 +30,7 @@
       <a href="#home">Home</a>
       <a href="#menu">Our menu</a>
       <a href="#cats">Meet the cats</a>
+      <a href="#reviews">Reviews</a>
       <a href="#about">Our story</a>
       <button class="cart-nav" data-open-order>Order now <span id="cartCount" hidden>0</span></button>
     </nav>
@@ -88,6 +89,42 @@
       </div>
     </section>
 
+    <section class="reviews-section" id="reviews">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">KIND WORDS</p><h2>What our guests<br>are <em>saying.</em></h2></div>
+          <p>Tried something from our menu? Tell us how it went. We read every single one.</p>
+        </div>
+        <div class="reviews-layout">
+          <div class="reviews-main">
+            <div class="review-summary" id="reviewSummary" hidden></div>
+            <div class="review-list" id="reviewList"><p class="review-empty">Loading reviews...</p></div>
+            <div class="menu-cta"><button class="button button-light" type="button" id="moreReviews" hidden>Show more reviews</button></div>
+          </div>
+          <form class="details-card review-form" id="reviewForm" novalidate>
+            <h3>Leave a review</h3>
+            <label>Your name <span class="optional">(shown publicly)</span><input name="reviewName" maxlength="30" placeholder="e.g. Alex or @alexsantos"></label>
+            <fieldset class="star-input">
+              <legend>Your rating</legend>
+              <div class="stars-row">
+                <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars" aria-label="5 stars">★</label>
+                <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars" aria-label="4 stars">★</label>
+                <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars" aria-label="3 stars">★</label>
+                <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars" aria-label="2 stars">★</label>
+                <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star" aria-label="1 star">★</label>
+              </div>
+            </fieldset>
+            <label>Your comment<textarea name="comment" rows="4" maxlength="500" required placeholder="What did you enjoy?"></textarea></label>
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="consent">Your name, rating, and comment will be shown publicly on this site. Reviews may be checked before they appear. Please don't include personal information.</p>
+            <p class="error-message" id="reviewError" hidden></p>
+            <p class="success-note" id="reviewDone" hidden></p>
+            <button class="button button-dark full-width" type="submit" id="reviewSubmit">Post my review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section class="about-section" id="about">
       <div class="about-inner section-wrap">
         <div class="about-photo">
@@ -119,10 +156,10 @@
       <details class="privacy-notice">
         <summary>Data privacy disclosure</summary>
         <div class="privacy-body">
-          <p><b>What we collect.</b> When you place an order: your name, username, the optional recipient, order type (dine-in or takeout), special instructions, and the items you ordered. We do not collect payments, phone numbers, or passwords.</p>
-          <p><b>Why.</b> Only to process and keep track of your roleplay order and to show you your receipt.</p>
-          <p><b>Where it goes.</b> Your order details are sent to a private order sheet (Google Sheets, through Google Apps Script) managed by the cafe owner, @junieeday. They are not sold or shared with anyone else, and they stay in that sheet until the owner deletes them.</p>
-          <p><b>On your device.</b> Your cart and your music on/off choice are saved in your browser's local storage, so your cart isn't lost when you refresh. The cart is cleared when you place an order, and everything can be cleared by clearing your browser data. This site does not use tracking cookies of its own. "Ask Whiskers" runs in your browser, and what you type there is not sent or stored anywhere.</p>
+          <p><b>What we collect.</b> When you place an order: your name, username, the optional recipient, order type (dine-in or takeout), special instructions, and the items you ordered. If you leave a review: the display name, star rating, and comment you type. If you enter the cat room: the nickname and messages you type. We do not collect payments, phone numbers, or passwords.</p>
+          <p><b>Why.</b> Only to process and keep track of your roleplay order, show you your receipt, and run the reviews and the cat room chat.</p>
+          <p><b>Where it goes.</b> Your order details are sent to a private order sheet (Google Sheets, through Google Apps Script) managed by the cafe owner, @junieeday. They are not sold or shared with anyone else, and they stay in that sheet until the owner deletes them. Please note: approved reviews (name, rating, comment) are shown publicly on this site, and cat room messages (nickname, message) are visible to other guests in the cat room.</p>
+          <p><b>On your device.</b> Your cart, your music on/off choice, and a random anonymous ID (used only to limit spam in reviews and chat) are saved in your browser's local storage, so your cart isn't lost when you refresh. The cart is cleared when you place an order, and everything can be cleared by clearing your browser data. This site does not use tracking cookies of its own. "Ask Whiskers" runs in your browser, and what you type there is not sent or stored anywhere.</p>
           <p><b>Third parties.</b> Google Fonts and Unsplash photos load from their own servers and may collect technical information such as your IP address under their own policies.</p>
           <p><b>Your choices.</b> You can ask @junieeday to delete your order record at any time. Please don't enter sensitive personal information (such as your real address, phone number, or ID numbers) in any field.</p>
         </div>
@@ -148,11 +185,13 @@
         <h2 id="orderTitle">What are you sipping today?</h2>
         <p class="order-sub">Tap + to add something to your order. You can change it later.</p>
         <div class="category-tabs" id="categoryTabs">
-          <button class="active" data-category="All">All treats</button>
+          <button class="active" data-category="All">All</button>
           <button data-category="Matcha">Matcha</button>
           <button data-category="Coffee">Coffee</button>
           <button data-category="Non-coffee">Non-coffee</button>
-          <button data-category="Treats">Treats</button>
+          <button data-category="Refreshers">Refreshers</button>
+          <button data-category="Desserts">Desserts</button>
+          <button data-category="Meals">Meals</button>
         </div>
         <div class="product-grid" id="productGrid"></div>
       </div>
@@ -170,8 +209,8 @@
         </div>
         <form class="details-card" id="checkoutForm" novalidate>
           <h3>Your details</h3>
-          <label>Your name<input name="customer" required maxlength="60" placeholder="e.g. Nari June" autocomplete="name"></label>
-          <label>Username<input name="username" required maxlength="40" placeholder="e.g. @junieeday" autocomplete="off"></label>
+          <label>Your name<input name="customer" required maxlength="60" placeholder="e.g. Alex Santos" autocomplete="name"></label>
+          <label>Username<input name="username" required maxlength="40" placeholder="e.g. @alexsantos" autocomplete="off"></label>
           <label>Recipient <span class="optional">(optional)</span><input name="recipient" maxlength="60" placeholder="Who is this order for?"></label>
           <fieldset class="choice-row">
             <legend>Dine-in or takeout?</legend>
@@ -201,7 +240,7 @@
         <div class="cat-room-box" id="catRoomBox" hidden>
           <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
           <div><strong>You chose Dine-in, so the cat experience is yours!</strong><p>Tap the button to walk in and meet the cats.</p></div>
-          <span id="catRoomAction"></span>
+          <button class="button button-dark" type="button" data-open-catroom>Enter the cat room →</button>
         </div>
         <div class="receipt" id="receipt"></div>
                 <div class="receipt-actions">
@@ -215,6 +254,48 @@
     <div class="order-bar" id="orderBar">
       <div class="bar-info"><strong id="barCount">0 items</strong><span id="barTotal">₱0.00</span></div>
       <button class="button button-dark" type="button" id="toCheckout" disabled>Go to checkout →</button>
+    </div>
+  </div>
+
+  <!-- CAT ROOM (dine-in guests) -->
+  <div class="catroom" id="catRoom" role="dialog" aria-modal="true" aria-labelledby="catRoomTitle" aria-hidden="true">
+    <div class="order-topbar">
+      <span class="order-brand">Whiskers' Cat Room</span>
+      <button class="text-btn" type="button" id="crBack">← Back to my receipt</button>
+      <button class="text-btn" type="button" id="crHome">Back to website</button>
+    </div>
+    <div class="catroom-inner">
+      <div class="cr-hero">
+        <p class="eyebrow">WELCOME TO THE CAT ROOM</p>
+        <h2 id="catRoomTitle">Enjoy the fluffy experience while we prepare your order.</h2>
+        <p class="cr-order" id="crOrder"></p>
+      </div>
+      <div class="cr-layout">
+        <div class="cr-col">
+        <article class="barista-card" id="baristaCard"></article>
+
+        <section class="cr-share">
+          <h3>Share your visit using our template!</h3>
+          <p>Made a little memory? Fill in our template and show off your cafe visit.</p>
+          <span id="shareAction"></span>
+        </section>
+
+        <section class="cr-cats"><h3>Say hi to the cats</h3><div class="cr-cat-row" id="crCats"></div></section>
+      </div>
+      <div class="cr-col">
+        <section class="cr-chat" aria-label="Cat room chat">
+          <div class="panel-head"><div class="head-with-icon"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><div><strong>Cat Room Chat</strong><small>Chat with other guests. The barista replies when free.</small></div></div></div>
+          <div class="cr-log" id="crLog" aria-live="polite"></div>
+          <p class="cr-status" id="crStatus"></p>
+          <form class="cr-form" id="crForm">
+            <label class="cr-nick">Your nickname<input id="crNick" maxlength="20" autocomplete="off"></label>
+            <div class="cr-send"><input id="crMsg" maxlength="200" placeholder="Say hi to the cats..." autocomplete="off"><button class="button button-dark" type="submit" id="crSend">Send</button></div>
+            <p class="consent">Your nickname and messages are visible to other guests in the cat room. Please be kind, and don't share personal information.</p>
+          </form>
+        </section>
+
+        <section class="cr-rules"><h3>Cat care rules</h3><ol id="crRules"></ol></section>
+      </div>
     </div>
   </div>
 
@@ -252,6 +333,6 @@
     </form>
   </div>
 
-  <script src="script.js?v=20261214"></script>
+  <script src="script.js"></script>
 </body>
 </html>
