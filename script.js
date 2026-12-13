@@ -583,7 +583,10 @@ async function loadCatChat(force) {
     renderCatChat(data.messages || []);
     setCrStatus("");
   } catch (err) {
-    setCrStatus("The chat is taking a little nap. We'll keep trying...");
+    const msg = err instanceof SyntaxError
+      ? "The chat service isn't reachable yet. (Cafe owner: redeploy the Apps Script as a new version.)"
+      : err.message;
+    setCrStatus(msg);
   } finally { chatBusy = false; }
 }
 function startCatChat() {
