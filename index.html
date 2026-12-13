@@ -334,5 +334,67 @@
   </div>
 
   <script src="script.js"></script>
+
+    
+  <!-- FLOATING GENERAL CHAT -->
+  <div class="floating-chat" id="floatingChat">
+  
+    <button class="chat-toggle" id="chatToggle" aria-label="Open Cafe Lounge">
+      <span>🐾</span>
+      <span class="chat-notification" id="chatNotification"></span>
+    </button>
+  
+    <div class="chat-window" id="chatWindow" aria-label="Cafe Lounge" aria-hidden="true">
+  
+      <div class="chat-window-header">
+        <div class="chat-title">
+          <span class="chat-cat-icon">🐱</span>
+          <div>
+            <h3>The Cafe Lounge</h3>
+            <p>A little corner to chat ♡</p>
+          </div>
+        </div>
+        <button id="chatClose" class="chat-close" aria-label="Close chat">−</button>
+      </div>
+  
+      <div class="chat-messages" id="gcLog" aria-live="polite">
+        <p class="gc-empty">Warming up the cafe... ♡</p>
+      </div>
+  
+      <form class="chat-form" id="gcForm">
+        <input
+          id="gcName"
+          type="text"
+          maxlength="30"
+          placeholder="Your name"
+          aria-label="Your name"
+        >
+  
+        <div class="chat-input-row">
+          <input
+            id="gcMessage"
+            type="text"
+            maxlength="200"
+            placeholder="Say something nice..."
+            required
+            aria-label="Your message"
+          >
+          <button id="gcSend" type="submit" aria-label="Send message">➤</button>
+        </div>
+  
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="chat-honeypot"
+        >
+      </form>
+  
+      <p id="gcStatus" class="chat-status"></p>
+  
+    </div>
+  </div>
 </body>
 </html>
