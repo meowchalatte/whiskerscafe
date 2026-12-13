@@ -18,24 +18,32 @@ const TRACKS = [
 const FEATURED_IDS = [1, 2, 3, 8];
 
 const products = [
-  {id:1,name:"Classic Meowcha",category:"Matcha",price:130,description:"Classic ceremonial-style matcha with fresh milk.",tag:"BESTSELLER",image:"matchalatte.jpg"},
-  {id:2,name:"Strawberry Matcha",category:"Matcha",price:150,description:"A sweet strawberry layer meets bold matcha.",tag:"A LITTLE SWEET",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"},
-  {id:3,name:"Iced Spanish Latte",category:"Coffee",price:145,description:"Espresso with milk and a touch of sweetness.",tag:"COFFEE LOVE",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
-  {id:4,name:"Vanilla Cloud",category:"Non-coffee",price:135,description:"A soft, fragrant vanilla milk drink.",tag:"COZY PICK",image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"},
-  {id:5,name:"Matcha Cream",category:"Matcha",price:155,description:"Extra creamy matcha for a slow afternoon.",tag:"FAN FAVORITE",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80"},
-  {id:6,name:"Chocolate Milk",category:"Non-coffee",price:120,description:"Rich chocolate, chilled and comforting.",tag:"NO COFFEE",image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"},
-  {id:7,name:"Butter Cookies",category:"Treats",price:85,description:"A buttery little bite to go with your drink.",tag:"SWEET TREAT",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"},
-  {id:8,name:"Strawberry Shortcake",category:"Treats",price:165,description:"Soft cake, cream, and strawberry goodness.",tag:"SOMETHING LOVELY",image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"}
+  {id:1,name: "Classic Meowcha",category: "Matcha", price: 180, description: "Classic ceremonial-style matcha with fresh milk.",tag:"BESTSELLER",image:"matchalatte.jpg"},
+  {id:2,name: "Berry Good Matcha", category: "Matcha", price: 190, description: "Sweet strawberry layer meets bold matcha.", tag: "A LITTLE SWEET", image: "strawberrymatcha.jpg"},
+  {id:3,name: "Ubelievably Matcha", category: "Matcha", price: 190, description: "Purple-and-green kind of love.", tag: "FAN FAVORITE", image: "ubematcha.jpg"},
+  {id:4,name: "Pawffee Latte", category: "Coffee", price: 170, description: "Smooth espresso and creamy milk.", tag: "COZY PICK", image: "cafelatte.jpg"},
+  {id:5,name: "Caramel Catastrophe",category:"Coffee", price: 175, description: "Espresso, milk, vanilla, and caramel.", tag: "FAN FAVORITE", image: "carmac.png"},
+  {id:6,name: "Banana-rama", category: "Coffee", price: 180, description: "Coffee with a smooth banana-milk twist.", tag: "COZY PICK", image: "bananalatte.jpg"},
+  {id:7,name: "Strawbeary Fields", category: "Non-coffee", price: 170, description: "Strawberry milk with real fruit bits.", tag: "NON-COFFEE",image:"strawberrymilk.jpg"},
+  {id:8,name: "Hojicha the Limit", category: "Non-coffee", price: 180, description:"Roasted Japanese green tea blended with milk.",tag:"NON-COFFEE",image:"hojichalatte.jpg"},
+  {id:9,name: "Mango No. 5", category: "Refreshers", price: 170, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"SUMMER FAVORITE",image:"mangolime.jpg"},
+  {id:10,name: "Matcha Made in Heaven", category: "Desserts", price: 210, description: "A rich and velvety cheesecake infused with matcha.", tag:"BALANCED SWEETNESS", image: "matchacheesecake.jpg"},
+  {id:11,name: "The Chonky Brownie", category: "Desserts", price: 110, description: "A thick, fudgy chocolate brownie with a chewy center.", tag:"COZY PICK", image: "brownies.jpg"},
+  {id:12,name: "Nutty by Nature", category: "Desserts", price: 110, description: "Cookies filled with smooth pistachio cream.", tag:"FAN FAVORITE", image: "pistachiocookies.jpg"},
+  {id:13,name: "Brulee Me Away", category: "Desserts", price: 125, description: "Fluffy donuts filled with custard and topped with caramelized sugar shell.", tag:"SWEET TREAT", image: "cremedonuts.jpg"},
+  {id:14,name: "Purrito Chicken Bowl", category: "Meals", price: 195, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"COMFORT PICK",image:"chickenbowl.jpg"},
+  {id:15,name: "Pesto Paws", category: "Meals", price: 215anotehr, description:"A refreshing mix of mango, lime, and sparkling soda.",tag:"PASTA",image:"pestopasta.jpg"},
+  {id:16,name: "Crispy Business", category: "Meals", price: 215, description:"Japanese-style chicken marinated in savory seasonings and served with delicious dipping sauce.",tag:"SAVORY",image:"karaage.jpg"},
 ];
 
 // "Meet the cats of the cafe" — edit names, roles and bios (4 cats).
 // Photo: put your image in the repo (e.g. "cats/matcha.jpg") and set photo:"cats/matcha.jpg".
 // Leave photo:"" to show a cute placeholder.
 const cats = [
-  {name:"Matcha",  role:"HEAD GREETER",         bio:"Welcomes every guest at the door and supervises the whisking.", photo:""},
-  {name:"Mochi",   role:"CHIEF CUDDLE OFFICER", bio:"Soft, round, and always asleep in the sunniest spot.",           photo:""},
-  {name:"Biscuit", role:"LAP INSPECTOR",        bio:"Will find your lap within five minutes of you sitting down.",    photo:""},
-  {name:"Pudding", role:"SNACK SUPERVISOR",     bio:"Pretends not to care about treats. Cares a lot about treats.",    photo:""}
+  {name:"Marmalade", role:"HEAD GREETER", bio:"The orange tabby that welcomes every guest at the door.", photo:"marmalade.jpg"},
+  {name:"Mochi", role:"CHIEF CUDDLE OFFICER", bio:"The soft and round ragdoll that asks for pets every 2 minutes.", photo:"mochi.jpg"},
+  {name:"Miso", role:"LAP INSPECTOR", bio:"The russian blue cat that will find your lap within five minutes of you sitting down.",    photo:"miso.jpg"},
+  {name:"Oreo", role:"SNACK SUPERVISOR", bio:"Pretends not to care about treats. Cares a lot about treats. Typical tuxedos.",    photo:"oreo.jpg"}
 ];
 
 // Cat care rules shown next to the cats. Add, remove or reword them.
@@ -45,7 +53,7 @@ const catRules = [
   "Pet gently on the head and back. Skip the belly, tail, and paws unless they invite you.",
   "Keep your voice soft and your movements slow. No flash photos, please.",
   "Never wake a sleeping cat.",
-  "Please don't feed the cats. Only the staff give treats.",
+  "Please don't feed the cats. Ask the staff for treats to give.",
   "Keep your food, drinks, and bags out of the cats' reach.",
   "If a cat walks away, let them go. They need their space too."
 ];
@@ -54,7 +62,7 @@ const catRules = [
 const FAQ_FALLBACK = "Meow! I'm just a little automated helper, so I couldn't find an answer to that one. Please message " + CONTACT_HANDLE + " directly and they'll help you out ♡";
 const faqs = [
   {q:"What's on the menu?",
-   a:"We serve matcha, coffee, non-coffee drinks, and sweet treats, from the Classic Matcha Latte to the Strawberry Shortcake. Tap \"Order now\" on the website to see the full menu with prices.",
+   a:"We serve matcha, coffee, non-coffee drinks, sweeet treats, and meals, from the Classic Matcha Latte to the Chicken Karaage. Tap \"Order now\" on the website to see the full menu with prices.",
    keywords:["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee"]},
   {q:"How do I place an order?",
    a:"It's three little steps:\n1) Tap \"Order now\" and pick your drinks.\n2) Go to checkout and fill in your details.\n3) Place your order and get your receipt with a 4-character order code.\nYou can go back at any step before you place the order.",
