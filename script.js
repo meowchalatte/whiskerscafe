@@ -703,34 +703,35 @@ let generalBusy = false;
 let generalSig = "";
 let generalMessages = [];
 
-const chatWindow = $("chatWindow");
-const chatToggle = $("chatToggle");
-const chatClose = $("chatClose");
+const gcWindow = $("gcWindow");
+const gcToggle = $("gcToggle");
+const gcClose = $("gcClose");
 const gcLog = $("gcLog");
 
 // Open and close
 function openGeneralChat() {
-  chatWindow.classList.add("open");
-  chatWindow.setAttribute("aria-hidden", "false");
-  chatToggle.setAttribute("aria-expanded", "true");
-
+  gcWindow.classList.add("open");
+  gcWindow.setAttribute("aria-hidden", "false");
+  gcToggle.setAttribute("aria-expanded", "true");
   loadGeneralChat();
   $("gcMessage").focus();
 }
 
 function closeGeneralChat() {
-  chatWindow.classList.remove("open");
-  chatWindow.setAttribute("aria-hidden", "true");
-  chatToggle.setAttribute("aria-expanded", "false");
+  gcWindow.classList.remove("open");
+  gcWindow.setAttribute("aria-hidden", "true");
+  gcToggle.setAttribute("aria-expanded", "false");
 }
 
-chatToggle.addEventListener("click", () => {
-  if (chatWindow.classList.contains("open")) {
+gcToggle.addEventListener("click", () => {
+  if (gcWindow.classList.contains("open")) {
     closeGeneralChat();
   } else {
     openGeneralChat();
   }
 });
+
+gcClose.addEventListener("click", closeGeneralChat);
 
 chatClose.addEventListener("click", closeGeneralChat);
 
@@ -786,7 +787,7 @@ function startGeneralChat() {
 
   generalPoll = setInterval(() => {
     if (
-      chatWindow.classList.contains("open") &&
+      gcWindow.classList.contains("open") &&
       document.visibilityState === "visible"
     ) {
       loadGeneralChat();
