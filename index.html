@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="catIcon" viewBox="0 0 48 48">
+      <path d="M7 21 L9 5 L19 12.5 Q24 11 29 12.5 L39 5 L41 21 Q43 24.5 43 29 Q43 41 24 41 Q5 41 5 29 Q5 24.5 7 21Z" fill="currentColor"/>
+      <circle cx="17" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/><circle cx="31" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/>
+      <path d="M21.5 30.5 h5 l-2.5 3z" fill="#c98f82"/>
+      <path d="M4 28.5 L13 30 M4 33 L13 32.5 M44 28.5 L35 30 M44 33 L35 32.5" stroke="var(--cat-feature,#465844)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </svg>
   <div class="announcement">A cozy little corner for matcha lovers & cat people ♡</div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Whiskers' Cafe home">
@@ -42,7 +50,7 @@
       <div class="hero-art">
         <div class="sun-shape"></div>
         <div class="hero-image hero-cat">
-          <img src="hero-cat.gif" alt="A black cat rolling on its back while matcha, coffee and fruity drinks pop up above it">
+          <img src="hero-cat.webp" alt="A black cat rolling on its back while matcha, coffee and fruity drinks pop up above it">
         </div>
         <div class="floating-sticker sticker-top">freshly<br>whisked ♡</div>
         <div class="floating-sticker sticker-bottom">purr-fect<br>little break</div>
@@ -69,7 +77,14 @@
           <div><p class="eyebrow">THE RESIDENT FLOOFS</p><h2>Meet the cats<br>of the <em>cafe.</em></h2></div>
           <p>The real bosses of Whiskers' Cafe. They supervise the whisking and approve every order.</p>
         </div>
-        <div class="cat-grid" id="catGrid"></div>
+        <div class="cats-layout">
+          <div class="cat-grid" id="catGrid"></div>
+          <aside class="cat-rules" aria-labelledby="rulesTitle">
+            <p class="eyebrow">CAT CARE RULES</p>
+            <h3 id="rulesTitle">Be kind to our floofs</h3>
+            <ol id="catRules"></ol>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -107,8 +122,8 @@
           <p><b>What we collect.</b> When you place an order: your name, username, the optional recipient, order type (dine-in or takeout), special instructions, and the items you ordered. We do not collect payments, phone numbers, or passwords.</p>
           <p><b>Why.</b> Only to process and keep track of your roleplay order and to show you your receipt.</p>
           <p><b>Where it goes.</b> Your order details are sent to a private order sheet (Google Sheets, through Google Apps Script) managed by the cafe owner, @junieeday. They are not sold or shared with anyone else, and they stay in that sheet until the owner deletes them.</p>
-          <p><b>On your device.</b> Your cart is saved in your browser's local storage so it isn't lost when you refresh. It is cleared when you place an order or clear your browser data. This site does not use tracking cookies of its own. "Ask Whiskers" runs in your browser, and what you type there is not sent or stored anywhere.</p>
-          <p><b>Third parties.</b> Google Fonts, Unsplash photos, and the Spotify player (only if you open the music box) load from their own servers and may collect technical information such as your IP address under their own policies.</p>
+          <p><b>On your device.</b> Your cart and your music on/off choice are saved in your browser's local storage, so your cart isn't lost when you refresh. The cart is cleared when you place an order, and everything can be cleared by clearing your browser data. This site does not use tracking cookies of its own. "Ask Whiskers" runs in your browser, and what you type there is not sent or stored anywhere.</p>
+          <p><b>Third parties.</b> Google Fonts and Unsplash photos load from their own servers and may collect technical information such as your IP address under their own policies.</p>
           <p><b>Your choices.</b> You can ask @junieeday to delete your order record at any time. Please don't enter sensitive personal information (such as your real address, phone number, or ID numbers) in any field.</p>
         </div>
       </details>
@@ -161,8 +176,9 @@
           <fieldset class="choice-row">
             <legend>Dine-in or takeout?</legend>
             <label class="choice"><input type="radio" name="orderType" value="Takeout" checked><span><b>Takeout</b><small>Ready to go</small></span></label>
-            <label class="choice"><input type="radio" name="orderType" value="Dine-in"><span><b>Dine-in</b><small>Stay and enjoy</small></span></label>
+            <label class="choice"><input type="radio" name="orderType" value="Dine-in"><span><b>Dine-in</b><small>Stay and meet the cats 🐾</small></span></label>
           </fieldset>
+          <p class="type-hint" id="typeHint"></p>
           <label>Special instructions <span class="optional">(optional)</span><textarea name="notes" rows="3" maxlength="300" placeholder="Less ice, no sugar, etc."></textarea></label>
           <p class="consent">By placing this order, you agree that your name, username, recipient, and order details are sent to the cafe's private order sheet, managed by @junieeday, to process this roleplay order. See the data privacy disclosure at the bottom of the page.</p>
           <p class="error-message" id="orderError" hidden></p>
@@ -179,12 +195,17 @@
         <div class="step-head">
           <p class="eyebrow">STEP 3 OF 3</p>
           <h2>Your order is in! ♡</h2>
-          <p class="order-sub">Save your receipt, and keep your 4-character order code handy.</p>
+          <p class="order-sub">Keep your 4-character order code handy.</p>
+        </div>
+        <p class="receipt-note"><b>📸 One last step:</b> take a screenshot of this receipt and send it to <b>@junieeday</b> to confirm your order.</p>
+        <div class="cat-room-box" id="catRoomBox" hidden>
+          <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
+          <div><strong>You chose Dine-in, so the cat experience is yours!</strong><p>Tap the button to walk in and meet the cats.</p></div>
+          <span id="catRoomAction"></span>
         </div>
         <div class="receipt" id="receipt"></div>
-        <div class="receipt-actions">
-          <button class="button button-dark" type="button" id="saveReceipt">Save receipt as image</button>
-          <button class="button button-light" type="button" id="printReceipt">Print / save as PDF</button>
+                <div class="receipt-actions">
+          <button class="button button-light" type="button" id="saveReceipt">Save receipt as image</button>
           <button class="button button-light" type="button" id="newOrder">Start a new order</button>
           <button class="text-btn" type="button" data-close-order>Back to website</button>
         </div>
@@ -197,18 +218,32 @@
     </div>
   </div>
 
-  <!-- MUSIC BOX -->
-  <button class="float-btn music-toggle" id="musicToggle" aria-expanded="false" aria-controls="musicPanel">♫ Music box</button>
+  <!-- MUSIC DISC -->
+  <div class="note-layer" id="noteLayer" aria-hidden="true"></div>
+  <button class="disc-btn" id="musicToggle" aria-expanded="false" aria-controls="musicPanel" aria-label="Open the music player">
+    <span class="disc" id="disc"><i class="disc-label"></i></span>
+  </button>
   <div class="float-panel music-panel" id="musicPanel" aria-hidden="true">
-    <div class="panel-head"><div><strong>A little melody</strong><small>for your little moments</small></div><button class="close-drawer" id="musicClose" aria-label="Close music box">×</button></div>
-    <iframe id="spotifyFrame" title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <p class="panel-note">Log in to Spotify in this browser to hear full songs. Otherwise Spotify plays short previews. <a id="spotifyLink" href="#" target="_blank" rel="noopener">Open in Spotify ↗</a></p>
+    <div class="panel-head"><div><strong>Whiskers' Jukebox</strong><small id="nowPlaying">Nothing playing</small></div><button class="close-drawer" id="musicClose" aria-label="Close music player">×</button></div>
+    <div class="player-body">
+      <div class="player-controls">
+        <button type="button" id="prevBtn" aria-label="Previous song"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor"/></svg></button>
+        <button type="button" id="playPause" class="play-main" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" id="nextBtn" aria-label="Next song"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z" fill="currentColor"/></svg></button>
+      </div>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Song progress">
+      <label class="vol">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5"></label>
+      <div class="track-list" id="trackList"></div>
+    </div>
   </div>
 
   <!-- ASK WHISKERS -->
-  <button class="float-btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">🐾 Ask Whiskers</button>
+  <button class="float-btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><span>Ask Whiskers</span></button>
   <div class="float-panel chat-panel" id="chatPanel" aria-hidden="true">
-    <div class="panel-head"><div><strong>Ask Whiskers</strong><small>Automated helper, not a person</small></div><button class="close-drawer" id="chatClose" aria-label="Close chat">×</button></div>
+    <div class="panel-head"><div class="head-with-icon"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><div><strong>Ask Whiskers</strong><small>Automated helper, not a person</small></div></div><button class="close-drawer" id="chatClose" aria-label="Close chat">×</button></div>
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
     <div class="faq-chips" id="faqChips"></div>
     <form class="chat-form" id="chatForm">
