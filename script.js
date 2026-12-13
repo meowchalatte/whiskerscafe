@@ -12,7 +12,7 @@ const BARISTA = {
   name: "Nari",
   title: "Barista of the day",
   photo: "baristanari.jpg",
-  intro: "Hi, welcome to our haven! I'll be whisking up your order today. Make yourself comfortable, say hi to the cats, and I'll bring your drinks over the moment they're ready."
+  intro: "Hi! I'm Nari, and I'll be looking after your order today. Feel free to look around, get comfortable, and say hello to the cats while you wait."
 };
 
 const TRACKS = [
@@ -65,40 +65,63 @@ const catRules = [
 
 // "Ask Whiskers" FAQ — edit the questions/answers. "keywords" help match typed questions.
 const FAQ_FALLBACK = "Meow! I'm just a little automated helper, so I couldn't find an answer to that one. Please message " + CONTACT_HANDLE + " directly and they'll help you out ♡";
+
 const faqs = [
-  {q:"What's on the menu?",
-   a:"We serve matcha, coffee, non-coffee drinks, refreshers, desserts, and meals, from the Classic Meowcha to Crispy Business (our chicken karaage). Tap \"Order now\" on the website to see the full menu with prices.",
-   keywords:["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee","dessert","desserts","meal","meals"]},
-  {q:"How do I place an order?",
-   a:"It's three little steps:\n1) Tap \"Order now\" and pick your drinks.\n2) Go to checkout and fill in your details.\n3) Place your order and get your receipt with a 4-character order code.\nYou can go back at any step before you place the order.",
-   keywords:["how to order","place an order","place order","order","paano","buy","checkout","how do i"]},
-  {q:"What do I do after I order?",
-   a:"Take a screenshot of your receipt and send it to " + CONTACT_HANDLE + " to confirm your order. Your receipt has your 4-character order code, so keep it handy.",
-   keywords:["order code","code","receipt","ticket","reference","order number","screenshot","after i order","what now","next step","confirm","send"]},
-  {q:"Can I change my order?",
-   a:"Yes, before you place it! At checkout, tap \"← Back\" to return to the menu and add, remove, or change quantities. Once you've placed the order and see your receipt, it can't be edited here, so please message " + CONTACT_HANDLE + " if something needs fixing.",
-   keywords:["change","edit","cancel","mistake","wrong","remove","modify","update my order"]},
-  {q:"Can I order for someone else?",
-   a:"Of course! Fill in the optional Recipient field at checkout with the name of the person the order is for.",
-   keywords:["recipient","someone","gift","friend","for my","treat someone","surprise"]},
-  {q:"Dine-in or takeout?",
-   a:"You can choose Dine-in or Takeout at checkout. Dine-in guests also get the cat experience: after you order, tap \"Enter the cat room\" on your receipt to meet the barista, chat with other guests, and enjoy the fluffy experience while your order is prepared 🐾",
-   keywords:["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions","cat room","cat experience","experience"]},
-  {q:"Are there really cats at the cafe?",
-   a:"Yes! Scroll to \"Meet the cats of the cafe\" to meet our four resident floofs, and to read the cat care rules for visiting them.",
-   keywords:["cat","cats","kitty","kitties","pusa","meet","floof","rules","rule","care","pet the cats","touch","feed"]},
-  {q:"How do I leave a review?",
-   a:"Scroll to the Reviews section on the landing page, pick your stars, write a comment, and post it. New reviews may be checked first, so yours might take a little while to appear.",
-   keywords:["review","reviews","rate","rating","feedback","comment","comments","stars"]},
-  {q:"Is Whiskers' Cafe a real cafe?",
-   a:"Whiskers' Cafe is for roleplay purposes only. It's an imagined cafe, so nothing is actually made, sold, or delivered.",
-   keywords:["real","roleplay","role play","fake","legit","actually","exist","rp","pretend"]},
-  {q:"What happens to my information?",
-   a:"Your name, username, recipient, order type, notes, and items are sent to a private order sheet managed by " + CONTACT_HANDLE + " to process your roleplay order. Nothing is sold or shared. You can ask to have your record deleted anytime. The full data privacy disclosure is at the very bottom of the page.",
-   keywords:["privacy","data","information","safe","personal","details","secure","delete","stored"]},
-  {q:"How do I contact the cafe?",
-   a:"Message " + CONTACT_HANDLE + " directly. They'd love to hear from you ♡",
-   keywords:["contact","message","reach","talk to","owner","help","support","instagram","email","dm"]}
+  {
+    q: "What's on the menu?",
+    a: "We have matcha, coffee, non-coffee drinks, refreshers, desserts, and meals. You can find the full menu and prices under Order Now.",
+    keywords: ["menu","drink","drinks","food","treat","treats","price","prices","how much","cost","magkano","presyo","matcha","coffee","dessert","desserts","meal","meals"]
+  },
+  {
+    q: "How do I place an order?",
+    a: "Just open Order Now, choose what you'd like, and head to checkout. Fill in your details and place your order. You'll receive a receipt with a four-character order code afterward.",
+    keywords: ["how to order","place an order","place order","order","paano","buy","checkout","how do i"]
+  },
+  {
+    q: "What do I do after I order?",
+    a: "Once your receipt appears, save a screenshot and send it to " + CONTACT_HANDLE + " for confirmation. Don't forget to include your order code.",
+    keywords: ["order code","code","receipt","ticket","reference","order number","screenshot","after i order","what now","next step","confirm","send"]
+  },
+  {
+    q: "Can I change my order?",
+    a: "You can still make changes before placing your order. Just go back to the menu and adjust your items. If you've already submitted it, message " + CONTACT_HANDLE + " so they can help you.",
+    keywords: ["change","edit","cancel","mistake","wrong","remove","modify","update my order"]
+  },
+  {
+    q: "Can I order for someone else?",
+    a: "Yes! There's a Recipient field at checkout where you can enter the name of the person you're ordering for. You can leave it blank if the order is for you.",
+    keywords: ["recipient","someone","gift","friend","for my","treat someone","surprise"]
+  },
+  {
+    q: "Dine-in or takeout?",
+    a: "You can choose between Dine-in and Takeout at checkout. Dine-in guests can also enter the Cat Room after ordering, where you can meet the cats and chat with other guests while you wait.",
+    keywords: ["dine","dine-in","takeout","take out","take-out","pickup","pick up","to go","special instructions","cat room","cat experience","experience"]
+  },
+  {
+    q: "Are there really cats at the cafe?",
+    a: "Of course! We have four resident cats: Marmalade, Mochi, Miso, and Oreo. You can meet them in the Meet the Cats section. Just remember to check the cat care rules before visiting.",
+    keywords: ["cat","cats","kitty","kitties","pusa","meet","floof","rules","rule","care","pet the cats","touch","feed"]
+  },
+  {
+    q: "How do I leave a review?",
+    a: "Head to the Reviews section, choose your star rating, and leave a comment. Your review will appear once it's approved.",
+    keywords: ["review","reviews","rate","rating","feedback","comment","comments","stars"]
+  },
+  {
+    q: "Is Whiskers' Cafe a real cafe?",
+    a: "Whiskers' Cafe is a fictional cafe made for roleplay. The orders, menu, and cafe experience are all part of the project, so no actual food or drinks are sold or delivered.",
+    keywords: ["real","roleplay","role play","fake","legit","actually","exist","rp","pretend"]
+  },
+  {
+    q: "What happens to my information?",
+    a: "The details you provide when ordering or chatting are stored in our cafe's Google Sheets records, managed by " + CONTACT_HANDLE + ". They're used to manage orders and keep the cafe running. You can contact the owner if you'd like to request the removal of your records. You can also read the full privacy notice at the bottom of this page.",
+    keywords: ["privacy","data","information","safe","personal","details","secure","delete","stored"]
+  },
+  {
+    q: "How do I contact the cafe?",
+    a: "You can send a message directly to " + CONTACT_HANDLE + " if you have a question or need help with something.",
+    keywords: ["contact","message","reach","talk to","owner","help","support","instagram","email","dm"]
+  }
 ];
 
 /* =====================================================
