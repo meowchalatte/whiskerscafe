@@ -17,10 +17,9 @@ const BARISTA = {
 };
 
 const TRACKS = [
-     {title:"Fallingforyou", artist:"The 1975", src:"music/fallingforyou __ the 1975 lyrics.mp3"}
-     {title:"Na Para Bang", artist:"Mariah Deborah", src:"music/Mariah Deborah - Na Para Bang _ Lyrics.mp3"}
-     {title:"Bags", artist:"Clairo", src:"music/Clairo - Bags (Lyrics).mp3"}
-
+  {title:"Fallingforyou", artist:"The 1975", src:"music/fallingforyou __ the 1975 lyrics.mp3"},
+  {title:"Na Para Bang", artist:"Mariah Deborah", src:"music/Mariah Deborah - Na Para Bang _ Lyrics.mp3"},
+  {title:"Bags", artist:"Clairo", src:"music/Clairo - Bags (Lyrics).mp3"}
 ];
 
 // Menu items shown on the landing page (by product id)
