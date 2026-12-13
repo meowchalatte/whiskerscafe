@@ -10,17 +10,17 @@ const SHARE_TEMPLATE_URL = "";
 // The barista shown in the cat room. Edit the name, title and intro.
 // Photo: put an image in the repo (e.g. "barista.jpg") and set photo:"barista.jpg". Leave "" for a coffee-cup placeholder.
 const BARISTA = {
-  name: "Your Barista",
+  name: "Nari",
   title: "Barista of the day",
   photo: "",
   intro: "Hi, welcome in! I'll be whisking up your order today. Make yourself comfortable, say hi to the cats, and I'll bring your drinks over the moment they're ready."
 };
 
-// Music disc: put your MP3 files in a folder called "music" in your repo, then list them here.
-// Only use music you have the right to use (your own, or royalty-free / licensed).
-// Example:
-//   {title:"Soft Morning", artist:"Your Name", src:"music/soft-morning.mp3"},
 const TRACKS = [
+     {title:"Fallingforyou", artist:"The 1975", src:"music/fallingforyou __ the 1975 lyrics.mp3"}
+     {title:"Na Para Bang", artist:"Mariah Deborah", src:"music/Mariah Deborah - Na Para Bang _ Lyrics.mp3"}
+     {title:"Bags", artist:"Clairo", src:"music/Clairo - Bags (Lyrics).mp3"}
+
 ];
 
 // Menu items shown on the landing page (by product id)
