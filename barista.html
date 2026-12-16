@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,6 +114,44 @@
           <div class="full">
             <button class="primary-btn" type="submit">Save profile</button>
             <p id="profileMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- CHANGE PASSWORD -->
+      <section id="passwordEditor" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT SECURITY</p>
+            <h2>Change password</h2>
+          </div>
+        </div>
+
+        <form id="passwordForm" class="form-grid">
+          <div class="full">
+            <label for="currentPassword">Current password</label>
+            <input id="currentPassword" type="password"
+              autocomplete="current-password" required>
+          </div>
+
+          <div>
+            <label for="newStaffPassword">New password</label>
+            <input id="newStaffPassword" type="password"
+              autocomplete="new-password" minlength="12" required>
+          </div>
+
+          <div>
+            <label for="confirmStaffPassword">Confirm new password</label>
+            <input id="confirmStaffPassword" type="password"
+              autocomplete="new-password" minlength="12" required>
+          </div>
+
+          <div class="full">
+            <p class="muted">Use at least 12 characters. Your current password is required to make this change.</p>
+            <button class="primary-btn" id="changePasswordButton" type="submit">
+              Update password
+            </button>
+            <p id="passwordMessage" class="form-message" aria-live="polite"></p>
           </div>
         </form>
       </section>
