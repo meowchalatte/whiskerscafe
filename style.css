@@ -300,14 +300,42 @@ h2 em {
   transform: rotate(8deg);
 }
 
+.sparkle {
+  position: absolute;
+  z-index: 2;              /* above the cat gif */
+  pointer-events: none;    /* never blocks clicks */
+  line-height: 0;
+}
+
 .sparkle img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.sparkle-one { width: 40px; }
-.sparkle-two { width: 28px; }
+/* big one: top right, beside the cat's head */
+.sparkle-one {
+  width: 56px;
+  top: 28px;
+  right: 8%;
+}
+
+/* small one: bottom left, near the cat's tail */
+.sparkle-two {
+  width: 38px;
+  bottom: 70px;
+  left: 7%;
+}
+
+@media (max-width: 800px) {
+  .sparkle-one { width: 46px; }
+  .sparkle-two { width: 32px; }
+}
+
+@media (max-width: 600px) {
+  .sparkle-one { width: 38px; top: 18px; right: 6%; }
+  .sparkle-two { width: 26px; bottom: 50px; left: 5%; }
+}
 
 .welcome-strip {
   background: var(--sage-light);
