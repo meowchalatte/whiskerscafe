@@ -1,3 +1,4 @@
+
 /* =====================================================
    WHISKERS' CAFE — BARISTA PORTAL
    ===================================================== */
@@ -247,47 +248,6 @@ function renderProfile() {
   $("availability").value = profile.availability || "Available";
 }
 
-function previewProfilePhoto(url) {
-  const avatar = $("profileAvatar");
-  const fallback = (
-    $("displayName").value.trim() ||
-    currentProfile?.displayName ||
-    currentProfile?.username ||
-    "W"
-  ).charAt(0).toUpperCase();
-
-  const cleanUrl = url.trim();
-
-  if (!cleanUrl) {
-    avatar.textContent = fallback;
-    return;
-  }
-
-  try {
-    const parsedUrl = new URL(cleanUrl);
-    if (parsedUrl.protocol !== "https:") throw new Error("Use HTTPS");
-  } catch (error) {
-    avatar.textContent = fallback;
-    return;
-  }
-
-  avatar.innerHTML =
-    `<img src="${escapeHTML(cleanUrl)}" alt="Profile photo preview">`;
-
-  avatar.querySelector("img").addEventListener("error", () => {
-    avatar.textContent = fallback;
-    $("profileMessage").textContent =
-      "Image couldn't load. Check your image URL.";
-  }, { once: true });
-
-  $("profileMessage").textContent =
-    "Photo preview — save your profile to publish it.";
-}
-
-$("photoUrl").addEventListener("input", (event) => {
-  previewProfilePhoto(event.target.value);
-});
-
 
 /* =====================================================
    PROFILE EDITOR
@@ -490,7 +450,49 @@ function renderMessages() {
       </article>
     `;
   }).join("");
-}
+});
+
+
+/* =====================================================
+   INDEPENDENT STAFF MESSAGES
+   ===================================================== */
+
+$("staffComposeForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const input = $("staffChatMessage");
+  const button = $("staffComposeButton");
+  const message = input.value.trim();
+  const originalText = "Send message";
+
+  $("staffComposeMessage").textContent = "";
+
+  if (!message) {
+    $("staffComposeMessage").textContent = "Write a message first.";
+    return;
+  }
+
+  setButtonLoading(button, true, originalText);
+
+  try {
+    await staffRequest("staffReply", {
+      room: currentRoom,
+      message
+    });
+
+    input.value = "";
+    $("staffComposeMessage").textContent = "Your message has been posted.";
+    showToast(currentRoom === "catRoom"
+      ? "Posted in Cat Room."
+      : "Posted in Cafe Lounge.");
+
+    await refreshDashboard();
+  } catch (error) {
+    $("staffComposeMessage").textContent = error.message;
+  } finally {
+    setButtonLoading(button, false, originalText);
+  }
+});
 
 
 /* =====================================================
