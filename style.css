@@ -302,8 +302,8 @@ h2 em {
 
 .sparkle {
   position: absolute;
-  z-index: 2;              /* above the cat gif */
-  pointer-events: none;    /* never blocks clicks */
+  z-index: 2;
+  pointer-events: none;
   line-height: 0;
 }
 
@@ -313,28 +313,30 @@ h2 em {
   display: block;
 }
 
-/* big one: top right, beside the cat's head */
+/* both match the 94px "meow" circles */
 .sparkle-one {
-  width: 56px;
-  top: 28px;
-  right: 8%;
+  width: 94px;
+  top: 8px;
+  right: 1%;
 }
 
-/* small one: bottom left, near the cat's tail */
 .sparkle-two {
-  width: 38px;
-  bottom: 70px;
-  left: 7%;
+  width: 94px;
+  bottom: 40px;
+  left: 1%;
 }
 
 @media (max-width: 800px) {
-  .sparkle-one { width: 46px; }
-  .sparkle-two { width: 32px; }
+  .sparkle-one,
+  .sparkle-two { width: 84px; }
 }
 
 @media (max-width: 600px) {
-  .sparkle-one { width: 38px; top: 18px; right: 6%; }
-  .sparkle-two { width: 26px; bottom: 50px; left: 5%; }
+  .sparkle-one,
+  .sparkle-two { width: 72px; }
+
+  .sparkle-one { top: 0; right: 2%; }
+  .sparkle-two { bottom: 30px; left: 2%; }
 }
 
 .welcome-strip {
