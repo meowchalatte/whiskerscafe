@@ -14,7 +14,8 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="catIcon" viewBox="0 0 48 48">
       <path d="M7 21 L9 5 L19 12.5 Q24 11 29 12.5 L39 5 L41 21 Q43 24.5 43 29 Q43 41 24 41 Q5 41 5 29 Q5 24.5 7 21Z" fill="currentColor"/>
-      <circle cx="17" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/><circle cx="31" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/>
+      <circle cx="17" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/>
+      <circle cx="31" cy="26" r="2.3" fill="var(--cat-feature,#465844)"/>
       <path d="M21.5 30.5 h5 l-2.5 3z" fill="#c98f82"/>
       <path d="M4 28.5 L13 30 M4 33 L13 32.5 M44 28.5 L35 30 M44 33 L35 32.5" stroke="var(--cat-feature,#465844)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
     </symbol>
@@ -54,17 +55,24 @@
         </div>
         <div class="floating-sticker sticker-top">meow?</div>
         <div class="floating-sticker sticker-bottom">meow!</div>
-        <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+        <span class="sparkle sparkle-one">✳</span>
+        <span class="sparkle sparkle-two">✦</span>
       </div>
     </section>
 
     <section class="welcome-strip">
-      <span>GOOD DRINKS</span><b>✳</b><span>SOFT MOMENTS</span><b>✳</b><span>HAPPY PAWS</span><b>✳</b><span>GOOD DRINKS</span>
+      <span>GOOD DRINKS</span><b>✳</b>
+      <span>SOFT MOMENTS</span><b>✳</b>
+      <span>HAPPY PAWS</span><b>✳</b>
+      <span>GOOD DRINKS</span>
     </section>
 
     <section class="menu-section section-wrap" id="menu">
       <div class="section-heading">
-        <div><p class="eyebrow">A LITTLE SOMETHING FOR YOU</p><h2>Made to make<br>you <em>smile.</em></h2></div>
+        <div>
+          <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+          <h2>Made to make<br>you <em>smile.</em></h2>
+        </div>
         <p>A little taste of what's brewing. Open the full menu to see everything and place your order.</p>
       </div>
       <div class="product-grid featured-grid" id="featuredGrid"></div>
@@ -74,7 +82,10 @@
     <section class="cats-section" id="cats">
       <div class="section-wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">THE RESIDENT FLOOFS</p><h2>Meet the cats<br>of the <em>cafe.</em></h2></div>
+          <div>
+            <p class="eyebrow">THE RESIDENT FLOOFS</p>
+            <h2>Meet the cats<br>of the <em>cafe.</em></h2>
+          </div>
           <p>The real bosses of Whiskers' Cafe. They supervise the whisking and approve every order.</p>
         </div>
         <div class="cats-layout">
@@ -91,13 +102,18 @@
     <section class="reviews-section" id="reviews">
       <div class="section-wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">KIND WORDS</p><h2>What our guests<br>are <em>saying.</em></h2></div>
+          <div>
+            <p class="eyebrow">KIND WORDS</p>
+            <h2>What our guests<br>are <em>saying.</em></h2>
+          </div>
           <p>Tried something from our menu? Tell us how it went. We read every single one.</p>
         </div>
         <div class="reviews-layout">
           <div class="reviews-main">
             <div class="review-summary" id="reviewSummary" hidden></div>
-            <div class="review-list" id="reviewList"><p class="review-empty">Loading reviews...</p></div>
+            <div class="review-list" id="reviewList">
+              <p class="review-empty">Loading reviews...</p>
+            </div>
             <div class="menu-cta"><button class="button button-light" type="button" id="moreReviews" hidden>Show more reviews</button></div>
           </div>
           <form class="details-card review-form" id="reviewForm" novalidate>
@@ -106,15 +122,20 @@
             <fieldset class="star-input">
               <legend>Your rating</legend>
               <div class="stars-row">
-                <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars" aria-label="5 stars">★</label>
-                <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars" aria-label="4 stars">★</label>
-                <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars" aria-label="3 stars">★</label>
-                <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars" aria-label="2 stars">★</label>
-                <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star" aria-label="1 star">★</label>
+                <input type="radio" name="rating" id="star5" value="5">
+                <label for="star5" title="5 stars" aria-label="5 stars">★</label>
+                <input type="radio" name="rating" id="star4" value="4">
+                <label for="star4" title="4 stars" aria-label="4 stars">★</label>
+                <input type="radio" name="rating" id="star3" value="3">
+                <label for="star3" title="3 stars" aria-label="3 stars">★</label>
+                <input type="radio" name="rating" id="star2" value="2">
+                <label for="star2" title="2 stars" aria-label="2 stars">★</label>
+                <input type="radio" name="rating" id="star1" value="1">
+                <label for="star1" title="1 star" aria-label="1 star">★</label>
               </div>
             </fieldset>
             <label>Your comment<textarea name="comment" rows="4" maxlength="500" required placeholder="What did you enjoy?"></textarea></label>
-            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <p class="consent">Your name, rating, and comment will be shown publicly on this site. Reviews may be checked before they appear. Please don't include personal information.</p>
             <p class="error-message" id="reviewError" hidden></p>
             <p class="success-note" id="reviewDone" hidden></p>
@@ -238,11 +259,14 @@
         <p class="receipt-note"><b>📸 One last step:</b> take a screenshot of this receipt and send it to <b>@junieeday</b> to confirm your order.</p>
         <div class="cat-room-box" id="catRoomBox" hidden>
           <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
-          <div><strong>You chose Dine-in, so the cat experience is yours!</strong><p>Tap the button to walk in and meet the cats.</p></div>
-          <button class="button button-dark" type="button" data-open-catroom>Enter the cat room →</button>
+          <div>
+            <strong>You chose Dine-in, so the cat experience is yours!</strong>
+            <p>Tap the button to walk in and meet the cats.</p>
+          </div>
+          <button class="button button-dark" type="button" data-open-cat-room>Enter the cat room →</button>
         </div>
         <div class="receipt" id="receipt"></div>
-                <div class="receipt-actions">
+        <div class="receipt-actions">
           <button class="button button-light" type="button" id="saveReceipt">Save receipt as image</button>
           <button class="button button-light" type="button" id="newOrder">Start a new order</button>
           <button class="text-btn" type="button" data-close-order>Back to website</button>
@@ -257,43 +281,64 @@
   </div>
 
   <!-- CAT ROOM (dine-in guests) -->
-  <div class="catroom" id="catRoom" role="dialog" aria-modal="true" aria-labelledby="catRoomTitle" aria-hidden="true">
+  <div class="cat-room" id="catRoom" role="dialog" aria-modal="true" aria-labelledby="catRoomTitle" aria-hidden="true">
     <div class="order-topbar">
       <span class="order-brand">Whiskers' Cat Room</span>
-      <button class="text-btn" type="button" id="crBack">← Back to my receipt</button>
-      <button class="text-btn" type="button" id="crHome">Back to website</button>
+      <button class="text-btn" type="button" id="catRoomBack">← Back to my receipt</button>
+      <button class="text-btn" type="button" id="catRoomHome">Back to website</button>
     </div>
-    <div class="catroom-inner">
-      <div class="cr-hero">
+
+    <div class="cat-room-inner">
+      <div class="cat-room-hero">
         <p class="eyebrow">WELCOME TO THE CAT ROOM</p>
         <h2 id="catRoomTitle">Enjoy the fluffy experience while we prepare your order.</h2>
-        <p class="cr-order" id="crOrder"></p>
+        <p class="cat-room-order" id="catRoomOrder"></p>
       </div>
-      <div class="cr-layout">
-        <div class="cr-col">
-        <article class="barista-card" id="baristaCard"></article>
 
-        <section class="cr-share">
-          <h3>Share your visit using our template!</h3>
-          <p>Made a little memory? Fill in our template and show off your cafe visit.</p>
-          <span id="shareAction"></span>
-        </section>
-        <section class="cr-cats"><h3>Say hi to the cats</h3><div class="cr-cat-row" id="crCats"></div></section>
-      </div>
-      <div class="cr-col">
-        <section class="cr-chat" aria-label="Cat room chat">
-          <div class="panel-head"><div class="head-with-icon"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><div><strong>Cat Room Chat</strong><small>Chat with other guests. The barista replies when free.</small></div></div></div>
-          <div class="cr-log" id="crLog" aria-live="polite"></div>
-          <p class="cr-status" id="crStatus"></p>
-          <form class="cr-form" id="crForm">
-            <label class="cr-nick">Your nickname<input id="crNick" maxlength="20" autocomplete="off"></label>
-            <div class="cr-send"><input id="crMsg" maxlength="200" placeholder="Say hi to the cats..." autocomplete="off"><button class="button button-dark" type="submit" id="crSend">Send</button></div>
-            <p class="consent">Your nickname and messages are visible to other guests in the cat room. Please be kind, and don't share personal information.</p>
-          </form>
-        </section>
+      <div class="cat-room-layout">
+        <div class="cat-room-col">
+          <article class="barista-card" id="baristaCard"></article>
 
-        <section class="cr-rules"><h3>Cat care rules</h3><ol id="crRules"></ol></section>
-      </div>
+          <section class="cat-room-share">
+            <h3>Share your visit using our template!</h3>
+            <p>Made a little memory? Fill in our template and show off your cafe visit.</p>
+            <span id="shareAction"></span>
+          </section>
+
+          <section class="cat-room-cats">
+            <h3>Say hi to the cats</h3>
+            <div class="cat-room-cat-row" id="catRoomCats"></div>
+          </section>
+        </div>
+
+        <div class="cat-room-col">
+          <section class="cat-room-chat" aria-label="Cat room chat">
+            <div class="panel-head">
+              <div class="head-with-icon">
+                <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
+                <div>
+                  <strong>Cat Room Chat</strong>
+                  <small>Chat with other guests. The barista replies when free.</small>
+                </div>
+              </div>
+            </div>
+            <div class="cat-room-log" id="catRoomLog" aria-live="polite"></div>
+            <p class="cat-room-status" id="catRoomStatus"></p>
+            <form class="cat-room-form" id="catRoomForm">
+              <label class="cat-room-nick">Your nickname<input id="catRoomNickname" maxlength="20" autocomplete="off"></label>
+              <div class="cat-room-send">
+                <input id="catRoomMessage" maxlength="200" placeholder="Say hi to the cats..." autocomplete="off">
+                <button class="button button-dark" type="submit" id="catRoomSend">Send</button>
+              </div>
+              <p class="consent">Your nickname and messages are visible to other guests in the cat room. Please be kind, and don't share personal information.</p>
+            </form>
+          </section>
+
+          <section class="cat-room-rules">
+            <h3>Cat care rules</h3>
+            <ol id="catRoomRules"></ol>
+          </section>
+        </div>
       </div>
     </div>
   </div>
@@ -303,27 +348,51 @@
   <button class="disc-btn" id="musicToggle" aria-expanded="false" aria-controls="musicPanel" aria-label="Open the music player">
     <span class="disc" id="disc"><i class="disc-label"></i></span>
   </button>
+
   <div class="float-panel music-panel" id="musicPanel" aria-hidden="true">
-    <div class="panel-head"><div><strong>Whiskers' Jukebox</strong><small id="nowPlaying">Nothing playing</small></div><button class="close-drawer" id="musicClose" aria-label="Close music player">×</button></div>
+    <div class="panel-head">
+      <div>
+        <strong>Whiskers' Jukebox</strong>
+        <small id="nowPlaying">Nothing playing</small>
+      </div>
+      <button class="close-drawer" id="musicClose" aria-label="Close music player">×</button>
+    </div>
     <div class="player-body">
       <div class="player-controls">
-        <button type="button" id="prevBtn" aria-label="Previous song"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor"/></svg></button>
+        <button type="button" id="prevBtn" aria-label="Previous song">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor"/></svg>
+        </button>
         <button type="button" id="playPause" class="play-main" aria-label="Play">
           <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
           <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
         </button>
-        <button type="button" id="nextBtn" aria-label="Next song"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z" fill="currentColor"/></svg></button>
+        <button type="button" id="nextBtn" aria-label="Next song">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z" fill="currentColor"/></svg>
+        </button>
       </div>
       <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Song progress">
-      <label class="vol">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5"></label>
+      <label class="volume-control">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5"></label>
       <div class="track-list" id="trackList"></div>
     </div>
   </div>
 
-  <!-- ASK WHISKERS -->
-  <button class="float-btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><span>Ask Whiskers</span></button>
+  <!-- ASK WHISKERS (FAQ helper) -->
+  <button class="float-btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+    <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
+    <span>Ask Whiskers</span>
+  </button>
+
   <div class="float-panel chat-panel" id="chatPanel" aria-hidden="true">
-    <div class="panel-head"><div class="head-with-icon"><svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg><div><strong>Ask Whiskers</strong><small>Automated helper, not a person</small></div></div><button class="close-drawer" id="chatClose" aria-label="Close chat">×</button></div>
+    <div class="panel-head">
+      <div class="head-with-icon">
+        <svg class="cat-icon" aria-hidden="true"><use href="#catIcon"/></svg>
+        <div>
+          <strong>Ask Whiskers</strong>
+          <small>Automated helper, not a person</small>
+        </div>
+      </div>
+      <button class="close-drawer" id="chatClose" aria-label="Close chat">×</button>
+    </div>
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
     <div class="faq-chips" id="faqChips"></div>
     <form class="chat-form" id="chatForm">
@@ -332,64 +401,43 @@
     </form>
   </div>
 
-  <!-- FLOATING GENERAL CHAT -->
-  <div class="floating-chat" id="floatingChat">
-  
-    <button class="gc-toggle" id="gcToggle" aria-label="Open Cafe Lounge">
+  <!-- THE CAFE LOUNGE (floating general chat) -->
+  <div class="lounge" id="lounge">
+    <button class="lounge-toggle" id="loungeToggle" aria-label="Open Cafe Lounge">
       <span>🐾</span>
-      <span class="gc-notification" id="chatNotification"></span>
+      <span class="lounge-notification" id="loungeNotification"></span>
     </button>
-  
-    <div class="gc-window" id="gcWindow" aria-label="Cafe Lounge" aria-hidden="true">
-  
-      <div class="gc-header">
-        <div class="gc-title">
-          <span class="gc-cat-icon">🐱</span>
+
+    <div class="lounge-window" id="loungeWindow" aria-label="Cafe Lounge" aria-hidden="true">
+      <div class="lounge-header">
+        <div class="lounge-title">
+          <span class="lounge-cat-icon">🐱</span>
           <div>
             <h3>The Cafe Lounge</h3>
             <p>A little corner to chat ♡</p>
           </div>
         </div>
-        <button id="gcClose" class="gc-close" aria-label="Close chat">−</button>
+        <button id="loungeClose" class="lounge-close" aria-label="Close chat">−</button>
       </div>
-  
-      <div class="gc-messages" id="gcLog" aria-live="polite">
-        <p class="gc-empty">Warming up the cafe... ♡</p>
+
+      <div class="lounge-messages" id="loungeLog" aria-live="polite">
+        <p class="lounge-empty">Warming up the cafe... ♡</p>
       </div>
-  
-      <form class="gc-form" id="gcForm">
-        <input
-          id="gcName"
-          type="text"
-          maxlength="30"
-          placeholder="Your name"
-          aria-label="Your name"
-        >
-  
-        <div class="gc-input-row">
-          <input
-            id="gcMessage"
-            type="text"
-            maxlength="200"
-            placeholder="Say something nice..."
-            required
-            aria-label="Your message"
-          >
-          <button id="gcSend" type="submit" aria-label="Send message">➤</button>
+
+      <form class="lounge-form" id="loungeForm">
+        <input id="loungeName" type="text" maxlength="30" placeholder="Your name" aria-label="Your name">
+
+        <div class="lounge-input-row">
+          <input id="loungeMessage" type="text" maxlength="200" placeholder="Say something nice..." required aria-label="Your message">
+          <button id="loungeSend" type="submit" aria-label="Send message">➤</button>
         </div>
-  
-        <input
-          type="text"
-          name="website"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-          class="gc-honeypot"
-        >
+
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="lounge-honeypot">
       </form>
-      <p id="gcStatus" class="gc-status"></p>
+      <p id="loungeStatus" class="lounge-status"></p>
     </div>
   </div>
-<script src="script.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
