@@ -300,22 +300,14 @@ h2 em {
   transform: rotate(8deg);
 }
 
-.sparkle {
-  position: absolute;
-  color: #b17d70;
-  font-size: 30px;
+.sparkle img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.sparkle-one {
-  top: 24px;
-  right: 13%;
-}
-
-.sparkle-two {
-  bottom: 40px;
-  left: 9%;
-  font-size: 21px;
-}
+.sparkle-one { width: 40px; }
+.sparkle-two { width: 28px; }
 
 .welcome-strip {
   background: var(--sage-light);
