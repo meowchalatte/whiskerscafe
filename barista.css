@@ -1,19 +1,40 @@
+/* =====================================================
+   WHISKERS' CAFE — BARISTA PORTAL STYLES
+   ===================================================== */
+
+/* ---------- Design tokens ---------- */
 
 :root {
   --cream: #f7f3e9;
   --paper: #fffdf7;
+  --field: #fffefa;
   --sage: #87977a;
   --sage-dark: #465844;
+  --sage-darker: #344432;
   --sage-light: #e4e9dc;
   --ink: #354536;
   --muted: #788074;
-  --pink: #e8c9c3;
   --line: #e8e5d9;
   --danger: #a64f4f;
+  --barista-bg: #f4e6df;
+  --barista-ink: #895e4e;
+  --hidden-bg: #f3f0e9;
+
+  --radius-sm: 7px;
+  --radius: 9px;
+  --radius-lg: 14px;
   --shadow: 0 12px 35px rgba(53, 69, 54, .07);
+  --focus-ring: 0 0 0 3px rgba(135, 151, 122, .18);
+
+  --section-gap: 28px;
 }
 
-* {
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -21,10 +42,14 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -32,9 +57,34 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+}
+
+h1 { margin: 8px 0; font-size: clamp(29px, 5vw, 39px); line-height: 1.15; }
+h2 { margin: 4px 0; font-size: 27px; line-height: 1.2; }
+h3 { margin: 0; font-size: 19px; }
+
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Layout ---------- */
+
 .page-shell {
   width: min(1100px, 92%);
-  margin: auto;
+  margin: 0 auto;
 }
 
 .topbar {
@@ -42,6 +92,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -60,8 +111,8 @@ button {
   height: 43px;
   border-radius: 50%;
   background: var(--sage-dark);
-  color: white;
-  font-family: "Playfair Display", serif;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 23px;
 }
 
@@ -71,7 +122,7 @@ button {
 }
 
 .brand strong {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 17px;
 }
 
@@ -83,11 +134,150 @@ button {
 
 .staff-label,
 .eyebrow {
+  margin: 0;
   color: var(--sage-dark);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.7px;
 }
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+
+/* ---------- Forms and buttons ---------- */
+
+form {
+  margin-top: 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a5aa9f;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--sage);
+  box-shadow: var(--focus-ring);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary-btn,
+.outline-btn,
+.icon-btn {
+  border-radius: var(--radius);
+  transition: background .2s ease, opacity .2s ease;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 13px 17px;
+  border: 0;
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--sage-darker);
+}
+
+.outline-btn {
+  padding: 10px 15px;
+  border: 1px solid var(--sage);
+  background: transparent;
+  color: var(--sage-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.outline-btn:hover:not(:disabled) {
+  background: var(--sage-light);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  background: var(--sage-light);
+}
+
+.primary-btn:disabled,
+.outline-btn:disabled,
+.message-actions button:disabled,
+.reply-box button:disabled {
+  opacity: .6;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-grid .primary-btn {
+  margin-top: 8px;
+}
+
+.form-message,
+.error-message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.form-message { color: var(--sage-dark); }
+.error-message { color: var(--danger); }
+
+
+/* ---------- Login ---------- */
 
 .login-wrap {
   min-height: calc(100vh - 85px);
@@ -116,110 +306,12 @@ button {
   font-size: 24px;
 }
 
-h1, h2, h3 {
-  font-family: "Playfair Display", serif;
-  font-weight: 600;
+.login-card form {
+  margin-top: 22px;
 }
 
-h1 {
-  margin: 8px 0;
-  font-size: clamp(29px, 5vw, 39px);
-}
-
-h2 {
-  margin: 4px 0;
-  font-size: 27px;
-}
-
-h3 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.muted {
-  color: var(--muted);
-  line-height: 1.65;
-  font-size: 13px;
-}
-
-form {
-  margin-top: 25px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  outline: none;
-  background: #fffefa;
-  color: var(--ink);
-  font-size: 13px;
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--sage);
-  box-shadow: 0 0 0 3px rgba(135, 151, 122, .13);
-}
-
-textarea {
-  resize: vertical;
-}
-
-.primary-btn,
-.outline-btn,
-.icon-btn {
-  border-radius: 9px;
-  transition: .2s ease;
-}
-
-.primary-btn {
-  width: 100%;
-  padding: 13px 17px;
-  border: 0;
-  background: var(--sage-dark);
-  color: white;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.primary-btn:hover {
-  background: #344432;
-}
-
-.primary-btn:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.outline-btn {
-  padding: 10px 15px;
-  border: 1px solid var(--sage);
-  background: transparent;
-  color: var(--sage-dark);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.outline-btn:hover {
-  background: var(--sage-light);
-}
-
-.icon-btn {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  font-size: 22px;
+.login-card .primary-btn {
+  margin-top: 4px;
 }
 
 .login-note {
@@ -229,17 +321,8 @@ textarea {
   font-size: 11px;
 }
 
-.error-message {
-  min-height: 18px;
-  color: var(--danger);
-  font-size: 12px;
-}
 
-.hidden {
-  display: none !important;
-}
-
-/* DASHBOARD */
+/* ---------- Dashboard ---------- */
 
 .dashboard {
   padding: 40px 0 25px;
@@ -254,7 +337,16 @@ textarea {
 }
 
 .welcome-row {
-  margin-bottom: 28px;
+  margin-bottom: var(--section-gap);
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading + form,
+.section-heading + .room-tabs {
+  margin-top: 0;
 }
 
 .profile-summary {
@@ -262,23 +354,23 @@ textarea {
   align-items: center;
   gap: 15px;
   padding: 18px;
-  margin-bottom: 38px;
+  margin-bottom: var(--section-gap);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--paper);
 }
 
 .profile-avatar {
-  width: 55px;
-  height: 55px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
   overflow: hidden;
   background: var(--sage-light);
   color: var(--sage-dark);
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 23px;
 }
 
@@ -292,6 +384,7 @@ textarea {
   display: grid;
   flex: 1;
   gap: 4px;
+  min-width: 0;
 }
 
 .profile-info strong {
@@ -306,37 +399,23 @@ textarea {
 .panel {
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--paper);
   box-shadow: var(--shadow);
 }
 
-.section-heading {
-  margin-bottom: 20px;
+/* Even spacing between stacked sections */
+.dashboard > .panel,
+.dashboard > .chat-section {
+  margin-bottom: var(--section-gap);
 }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 16px;
-}
 
-.form-grid .full {
-  grid-column: 1 / -1;
-}
-
-.form-message {
-  min-height: 16px;
-  color: var(--sage-dark);
-  font-size: 12px;
-}
-
-.chat-section {
-  margin-bottom: 35px;
-}
+/* ---------- Chat rooms ---------- */
 
 .room-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 20px 0 12px;
 }
@@ -349,12 +428,17 @@ textarea {
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+
+.room-tab:hover:not(.active) {
+  background: var(--sage-light);
 }
 
 .room-tab.active {
   border-color: var(--sage-dark);
   background: var(--sage-dark);
-  color: white;
+  color: #fff;
 }
 
 .chat-panel {
@@ -378,8 +462,16 @@ textarea {
 }
 
 .count-label {
+  flex-shrink: 0;
   color: var(--muted);
   font-size: 11px;
+}
+
+/* The composer sits inside the chat panel, so it needs its own padding */
+.chat-panel > form {
+  margin: 0;
+  padding: 4px 20px 20px;
+  border-bottom: 1px solid var(--line);
 }
 
 .messages-list {
@@ -392,12 +484,12 @@ textarea {
   padding: 15px;
   border: 1px solid var(--line);
   border-radius: 11px;
-  background: #fffefa;
+  background: var(--field);
 }
 
 .message-card.hidden-message {
   opacity: .65;
-  background: #f3f0e9;
+  background: var(--hidden-bg);
 }
 
 .message-top {
@@ -410,12 +502,14 @@ textarea {
 .message-author {
   font-size: 12px;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .message-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 7px;
   color: var(--muted);
   font-size: 10px;
@@ -431,13 +525,12 @@ textarea {
 }
 
 .role-tag.barista {
-  background: #f4e6df;
-  color: #895e4e;
+  background: var(--barista-bg);
+  color: var(--barista-ink);
 }
 
 .message-text {
   margin: 12px 0;
-  color: var(--ink);
   font-size: 13px;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -446,24 +539,26 @@ textarea {
 .message-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
+  gap: 8px;
 }
 
 .message-actions button {
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--sage-dark);
   font-size: 10px;
   font-weight: 700;
+  transition: background .2s ease;
 }
 
-.message-actions button:hover {
+.message-actions button:hover:not(:disabled) {
   background: var(--sage-light);
 }
 
+/* Reply boxes are forms too, so cancel the default form spacing */
 .reply-box {
   display: flex;
   gap: 8px;
@@ -476,28 +571,41 @@ textarea {
 }
 
 .reply-box button {
-  padding: 0 14px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--sage-dark);
-  color: white;
+  color: #fff;
   font-size: 11px;
   font-weight: 700;
 }
 
+.reply-box button:hover:not(:disabled) {
+  background: var(--sage-darker);
+}
+
 .empty-state {
+  margin: 0;
   padding: 25px;
   color: var(--muted);
   text-align: center;
   font-size: 12px;
 }
 
+
+/* ---------- Owner: staff list ---------- */
+
 .staff-list-wrap {
-  margin-top: 28px;
+  margin-top: var(--section-gap);
 }
 
 .staff-list-wrap h3 {
   margin-bottom: 12px;
+}
+
+.staff-list {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .staff-item {
@@ -511,6 +619,7 @@ textarea {
 
 .staff-item strong {
   display: block;
+  color: var(--ink);
   font-size: 12px;
 }
 
@@ -518,6 +627,14 @@ textarea {
   color: var(--muted);
   font-size: 10px;
 }
+
+.staff-item .outline-btn,
+.staff-item .role-tag {
+  flex-shrink: 0;
+}
+
+
+/* ---------- Footer and toast ---------- */
 
 .dashboard-footer {
   padding: 30px 0 10px;
@@ -530,22 +647,26 @@ textarea {
   position: fixed;
   right: 20px;
   bottom: 20px;
+  z-index: 100;
   max-width: calc(100% - 40px);
   padding: 12px 17px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   background: var(--sage-dark);
-  color: white;
+  color: #fff;
   font-size: 12px;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: .2s ease;
+  transition: opacity .2s ease, transform .2s ease;
 }
 
 .toast.show {
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* ---------- Mobile ---------- */
 
 @media (max-width: 650px) {
   .login-card {
@@ -557,6 +678,7 @@ textarea {
   }
 
   .welcome-row {
+    flex-wrap: wrap;
     align-items: flex-start;
   }
 
@@ -582,9 +704,36 @@ textarea {
 
   .chat-heading {
     align-items: flex-start;
+    padding: 16px;
+  }
+
+  .chat-panel > form {
+    padding: 4px 16px 16px;
+  }
+
+  .messages-list {
+    padding: 14px;
   }
 
   .message-top {
+    flex-direction: column;
     align-items: flex-start;
+  }
+
+  .message-meta {
+    justify-content: flex-start;
+  }
+
+  .toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
