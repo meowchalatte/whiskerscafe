@@ -1,4 +1,3 @@
-
 /* =====================================================
    WHISKERS' CAFE — BARISTA PORTAL
    ===================================================== */
@@ -290,6 +289,60 @@ $("profileForm").addEventListener("submit", async (event) => {
 
   } catch (error) {
     $("profileMessage").textContent = error.message;
+  } finally {
+    setButtonLoading(button, false, originalText);
+  }
+});
+
+
+/* =====================================================
+   CHANGE PASSWORD
+   ===================================================== */
+
+$("passwordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = $("changePasswordButton");
+  const originalText = "Update password";
+  const currentPassword = $("currentPassword").value;
+  const newPassword = $("newStaffPassword").value;
+  const confirmPassword = $("confirmStaffPassword").value;
+
+  $("passwordMessage").textContent = "";
+
+  if (newPassword.length < 12) {
+    $("passwordMessage").textContent =
+      "Your new password must be at least 12 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    $("passwordMessage").textContent =
+      "The new passwords do not match.";
+    $("confirmStaffPassword").focus();
+    return;
+  }
+
+  if (currentPassword === newPassword) {
+    $("passwordMessage").textContent =
+      "Your new password must be different from your current password.";
+    return;
+  }
+
+  setButtonLoading(button, true, originalText);
+
+  try {
+    await staffRequest("staffChangePassword", {
+      currentPassword,
+      newPassword
+    });
+
+    $("passwordForm").reset();
+    $("passwordMessage").textContent =
+      "Your password has been changed successfully.";
+    showToast("Password updated.");
+  } catch (error) {
+    $("passwordMessage").textContent = error.message;
   } finally {
     setButtonLoading(button, false, originalText);
   }
