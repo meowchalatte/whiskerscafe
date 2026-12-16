@@ -254,16 +254,6 @@ h2 em {
   place-items: center;
 }
 
-.sun-shape {
-  position: absolute;
-  width: 355px;
-  height: 355px;
-  border-radius: 50%;
-  background: var(--blue);
-  right: 5%;
-  top: 6%;
-}
-
 .hero-image {
   width: 290px;
   height: 360px;
@@ -690,11 +680,6 @@ footer small {
     height: 300px;
   }
 
-  .sun-shape {
-    width: 290px;
-    height: 290px;
-  }
-
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -756,11 +741,6 @@ footer small {
   .hero-image {
     width: 225px;
     height: 280px;
-  }
-
-  .sun-shape {
-    width: 270px;
-    height: 270px;
   }
 
   .sticker-top {
