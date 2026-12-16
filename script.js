@@ -12,8 +12,12 @@ const BARISTA = {
   name: "Nari",
   title: "Barista of the day",
   photo: "baristanari.jpg",
-  intro: "Hi! I'm Nari, and I'll be looking after your order today. Feel free to look around, get comfortable, and say hello to the cats while you wait."
+  intro: "Hi! I'm Nari, and I'll be looking after your order today. Feel free to look around, get comfortable, and say hello to the cats while you wait.",
+  greeting: "Welcome to the cat room! Say hi while we prepare your order. I'll reply when I can ♡"
 };
+// These are the fallback values above. If a barista is on shift, their profile
+// from the barista portal (name, photo, bio, greeting) replaces them.
+const BARISTA_DEFAULTS = { ...BARISTA };
 
 const TRACKS = [
   {
@@ -1127,6 +1131,7 @@ let catChatTimer = null;
 let catChatLoading = false;
 let catChatSignature = "";
 let catChatFirstPaint = true;
+let lastCatMessages = [];
 
 const setCatRoomStatus = text => {
   byId("catRoomStatus").textContent = text;
@@ -1172,7 +1177,8 @@ function catRoomMessageClass(message, myNickname) {
 
 function renderCatChat(messages) {
   const log = byId("catRoomLog");
-  const signature = JSON.stringify(messages);
+  lastCatMessages = messages;
+  const signature = JSON.stringify([BARISTA.name, BARISTA.greeting, messages]);
   if (signature === catChatSignature && !catChatFirstPaint) return;
   catChatSignature = signature;
 
@@ -1182,7 +1188,7 @@ function renderCatChat(messages) {
   const welcome = `
     <div class="cat-room-message barista">
       <b>${escapeHtml(BARISTA.name)} ☕</b>
-      <span>Welcome to the cat room! Say hi while we prepare your order. I'll reply when I can ♡</span>
+      <span>${escapeHtml(BARISTA.greeting)}</span>
     </div>`;
 
   log.innerHTML = welcome + messages.map(message => `
@@ -1228,12 +1234,44 @@ function stopCatChat() {
   catChatTimer = null;
 }
 
+/* Barista of the day: pulled live from the barista portal profile */
+function safeImageUrl(url) {
+  try {
+    const parsed = new URL(url, location.href);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+async function loadBarista() {
+  try {
+    const data = await getFromSheet("action=barista");
+    const profile = data.barista;
+    if (!profile) throw new Error("No barista on shift");
+
+    Object.assign(BARISTA, {
+      name: profile.displayName || BARISTA_DEFAULTS.name,
+      photo: safeImageUrl(profile.photoUrl) || BARISTA_DEFAULTS.photo,
+      intro: profile.bio || BARISTA_DEFAULTS.intro,
+      greeting: profile.greeting || BARISTA_DEFAULTS.greeting
+    });
+  } catch (error) {
+    // Keep whatever is already showing (the defaults at the top of this file).
+    return;
+  }
+
+  renderCatRoomStatic();
+  renderCatChat(lastCatMessages);
+}
+
 function openCatRoom() {
   if (!lastOrder) return;
 
   byId("catRoomOrder").textContent = "Your order " + lastOrder.code + " is being prepared ☕";
   byId("catRoomNickname").value = (lastOrder.name.split(/\s+/)[0] || "Guest").slice(0, 20);
   renderCatRoomStatic();
+  loadBarista();
   toggleChat(false);
 
   catRoomEl.classList.add("open");
