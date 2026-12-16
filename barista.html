@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,6 +180,26 @@
             </div>
             <span id="messageCount" class="count-label">0 messages</span>
           </div>
+
+          <!-- STAFF MESSAGE COMPOSER -->
+          <form id="staffComposeForm" class="form-grid">
+            <div class="full">
+              <label for="staffChatMessage">Post a message as a barista</label>
+              <textarea
+                id="staffChatMessage"
+                name="message"
+                rows="3"
+                maxlength="500"
+                placeholder="Write a message to the cafe community..."
+                required
+              ></textarea>
+            </div>
+            <div class="full">
+              <p class="muted">Your message will appear in the selected room.</p>
+              <button class="primary-btn" id="staffComposeButton" type="submit">Send message</button>
+              <p id="staffComposeMessage" class="form-message" aria-live="polite"></p>
+            </div>
+          </form>
 
           <div id="messagesList" class="messages-list">
             <p class="empty-state">Loading conversations...</p>
