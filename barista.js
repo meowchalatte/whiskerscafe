@@ -13,6 +13,7 @@ const PHOTO_QUALITY = 0.75;
 
 let staffToken = sessionStorage.getItem(SESSION_KEY) || "";
 let currentProfile = null;
+let currentShifts = [];
 let currentRoom = "catRoom";
 let currentMessages = {
   catRoom: [],
@@ -168,6 +169,7 @@ $("logoutButton").addEventListener("click", async () => {
 
 function storeDashboard(result) {
   currentProfile = result.profile;
+  currentShifts = result.shifts || [];
   currentMessages.catRoom = result.chats.catRoom || [];
   currentMessages.cafeLounge = result.chats.cafeLounge || [];
 }
@@ -177,15 +179,23 @@ async function loadDashboard() {
     storeDashboard(await staffRequest("staffDashboard"));
 
     renderProfile();
+    renderShifts();
     renderMessages();
 
     showDashboard();
+    $("shiftDate").min = todayText();
 
     if (currentProfile.role === "owner") {
       $("ownerPanel").classList.remove("hidden");
+      $("shiftBaristaField").classList.remove("hidden");
       await loadStaffAccounts();
     } else {
       $("ownerPanel").classList.add("hidden");
+      $("shiftBaristaField").classList.add("hidden");
+
+      // Baristas can only add shifts for themselves
+      $("shiftUsername").innerHTML =
+        `<option value="${escapeHTML(currentProfile.username)}"></option>`;
     }
 
   } catch (error) {
@@ -376,6 +386,130 @@ $("passwordForm").addEventListener("submit", async (event) => {
     $("passwordMessage").textContent = error.message;
   } finally {
     setButtonLoading(button, false, originalText);
+  }
+});
+
+
+// ===== Shifts =====
+
+// Today's date as YYYY-MM-DD in the device's own time zone
+function todayText() {
+  return new Date().toLocaleDateString("en-CA");
+}
+
+function formatShiftDate(date) {
+  return new Date(date + "T00:00:00").toLocaleDateString([], {
+    weekday: "short",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+function formatShiftTime(time) {
+  return new Date("1970-01-01T" + time).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+}
+
+function renderShifts() {
+  const list = $("shiftsList");
+
+  if (!currentShifts.length) {
+    list.innerHTML = `<p class="empty-state">No shifts scheduled yet.</p>`;
+    return;
+  }
+
+  const isOwner = currentProfile.role === "owner";
+  const today = todayText();
+  const shiftsByDate = {};
+
+  currentShifts.forEach(shift => {
+    shiftsByDate[shift.date] = shiftsByDate[shift.date] || [];
+    shiftsByDate[shift.date].push(shift);
+  });
+
+  list.innerHTML = Object.keys(shiftsByDate).map(date => `
+    <div class="shift-day">
+      <h3>
+        ${escapeHTML(formatShiftDate(date))}
+        ${date === today ? `<span class="role-tag">Today</span>` : ""}
+      </h3>
+
+      ${shiftsByDate[date].map(shift => `
+        <div class="shift-item ${shift.mine ? "mine" : ""}">
+          <span>
+            <strong>${escapeHTML(shift.displayName)}</strong>
+            ${shift.mine ? "(you)" : ""}
+          </span>
+
+          <span>
+            ${escapeHTML(formatShiftTime(shift.start))} –
+            ${escapeHTML(formatShiftTime(shift.end))}
+          </span>
+
+          ${isOwner || shift.mine ? `
+            <button
+              class="outline-btn"
+              type="button"
+              data-shift-delete="${escapeHTML(shift.id)}"
+            >Remove</button>
+          ` : ""}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+$("shiftForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = event.submitter || event.target.querySelector("button[type=submit]");
+  const originalText = "Add shift";
+
+  setButtonLoading(button, true, originalText);
+  $("shiftMessage").textContent = "";
+
+  try {
+    await staffRequest("staffAddShift", {
+      username: $("shiftUsername").value,
+      date: $("shiftDate").value,
+      start: $("shiftStart").value,
+      end: $("shiftEnd").value
+    });
+
+    $("shiftMessage").textContent = "Shift added.";
+    showToast("Shift added.");
+
+    await refreshDashboard({ force: false });
+
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+  } finally {
+    setButtonLoading(button, false, originalText);
+  }
+});
+
+$("shiftsList").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-shift-delete]");
+
+  if (!button) return;
+
+  if (!confirm("Remove this shift?")) return;
+
+  button.disabled = true;
+
+  try {
+    await staffRequest("staffDeleteShift", {
+      shiftId: button.dataset.shiftDelete
+    });
+
+    showToast("Shift removed.");
+    await refreshDashboard({ force: false });
+
+  } catch (error) {
+    showToast(error.message);
+    button.disabled = false;
   }
 });
 
@@ -622,6 +756,7 @@ async function refreshDashboard({ silent = false, force = true } = {}) {
 
     // Don't overwrite the profile form while the barista may be editing it.
     renderProfile(false);
+    renderShifts();
 
     // Don't wipe a half-written reply during background refreshes.
     const typing = [...document.querySelectorAll(".reply-box input")]
@@ -698,6 +833,14 @@ async function loadStaffAccounts() {
       list.textContent = "No staff accounts yet.";
       return;
     }
+
+    $("shiftUsername").innerHTML = result.accounts
+      .filter(account => account.active)
+      .map(account => `
+        <option value="${escapeHTML(account.username)}">
+          ${escapeHTML(account.displayName || account.username)}
+        </option>
+      `).join("");
 
     list.innerHTML = result.accounts.map(account => {
       const isOwner = account.role === "owner";
