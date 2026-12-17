@@ -993,3 +993,91 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Staff handbook and order template card.
+   Add this file next to barista.css. */
+
+.staff-corner {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.template-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.template-card h2 {
+  margin: 4px 0;
+}
+
+a.primary-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.handbook summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 32px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.handbook summary::-webkit-details-marker {
+  display: none;
+}
+
+.handbook summary::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.handbook[open] summary::after {
+  content: "−";
+}
+
+.handbook-hint {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.handbook-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.handbook-section h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.handbook-section ol {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+.handbook-reminder {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(127, 162, 99, 0.14);
+}
+
+.handbook-reminder strong {
+  display: block;
+  margin-bottom: 4px;
+}
