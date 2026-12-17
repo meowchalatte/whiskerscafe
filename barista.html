@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +116,49 @@
             <p id="profileMessage" class="form-message" aria-live="polite"></p>
           </div>
         </form>
+      </section>
+
+      <!-- MY SHIFTS -->
+      <section id="shiftSection" class="panel shift-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR SCHEDULE</p>
+            <h2>Weekly shifts</h2>
+            <p class="muted">Pick the days you're working, Monday to Saturday. Use the arrows to plan the following weeks.</p>
+          </div>
+
+          <div class="week-nav">
+            <button type="button" class="icon-btn" id="prevWeekButton" aria-label="Previous week">‹</button>
+            <span id="weekLabel" class="week-label" aria-live="polite">Loading...</span>
+            <button type="button" class="icon-btn" id="nextWeekButton" aria-label="Next week">›</button>
+            <button type="button" class="outline-btn" id="thisWeekButton">This week</button>
+          </div>
+        </div>
+
+        <form id="shiftForm">
+          <div id="shiftRows" class="shift-rows">
+            <p class="empty-state">Loading your shifts...</p>
+          </div>
+
+          <div class="shift-actions">
+            <div class="shift-repeat">
+              <label for="repeatWeeks">Repeat this week for the next</label>
+              <select id="repeatWeeks"></select>
+              <button type="button" class="outline-btn" id="repeatShiftsButton">Repeat</button>
+            </div>
+
+            <button class="primary-btn" id="saveShiftsButton" type="submit">Save this week</button>
+          </div>
+
+          <p id="shiftMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <div class="team-schedule">
+          <h3>Team this week</h3>
+          <div id="teamSchedule" class="team-table-wrap">
+            <p class="empty-state">Loading team schedule...</p>
+          </div>
+        </div>
       </section>
 
       <!-- CHANGE PASSWORD -->
