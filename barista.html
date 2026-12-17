@@ -165,45 +165,41 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">WHO'S ON</p>
-            <h2>Shift schedule</h2>
+            <h2>Weekly schedule</h2>
           </div>
         </div>
 
-        <div id="shiftsList" class="shifts-list">
-          <p class="empty-state">Loading shifts...</p>
+        <div class="week-nav">
+          <button id="prevWeek" class="outline-btn" type="button">← Previous</button>
+          <strong id="weekLabel">This week</strong>
+          <button id="nextWeek" class="outline-btn" type="button">Next →</button>
         </div>
 
-        <!-- Add a shift (the barista picker is only shown to the owner) -->
-        <form id="shiftForm" class="form-grid shift-form">
-          <div class="full">
-            <h3>Add a shift</h3>
-          </div>
+        <form id="myShiftsForm">
+          <h3>My shifts</h3>
+          <p class="muted">Tick the days you're working and set your hours. Days left unticked are days off.</p>
 
-          <div id="shiftBaristaField" class="hidden">
-            <label for="shiftUsername">Barista</label>
-            <select id="shiftUsername" required></select>
-          </div>
+          <div id="myShiftDays" class="shift-days"></div>
 
-          <div>
-            <label for="shiftDate">Date</label>
-            <input id="shiftDate" type="date" required>
-          </div>
-
-          <div>
-            <label for="shiftStart">Start</label>
-            <input id="shiftStart" type="time" required>
-          </div>
-
-          <div>
-            <label for="shiftEnd">End</label>
-            <input id="shiftEnd" type="time" required>
-          </div>
-
-          <div class="full">
-            <button class="primary-btn" type="submit">Add shift</button>
-            <p id="shiftMessage" class="form-message" aria-live="polite"></p>
-          </div>
+          <button class="primary-btn" type="submit">Save my week</button>
+          <p id="shiftMessage" class="form-message" aria-live="polite"></p>
         </form>
+
+        <div class="repeat-row">
+          <label for="repeatWeeks">Same hours for the next</label>
+          <select id="repeatWeeks">
+            <option value="1">1 week</option>
+            <option value="2">2 weeks</option>
+            <option value="3">3 weeks</option>
+            <option value="4" selected>4 weeks</option>
+            <option value="6">6 weeks</option>
+            <option value="8">8 weeks</option>
+          </select>
+          <button id="repeatButton" class="outline-btn" type="button">Repeat</button>
+        </div>
+
+        <h3>The team this week</h3>
+        <div id="teamShifts" class="team-shifts"></div>
       </section>
 
       <!-- STAFF CORNER -->
@@ -384,6 +380,10 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   </div>
+
+  <script src="barista.js"></script>
+</body>
+</html>
 
   <script src="barista.js"></script>
 </body>
