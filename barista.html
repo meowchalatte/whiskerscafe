@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f7f3e9">
   <title>Barista Corner | Whiskers' Cafe</title>
   <link rel="stylesheet" href="barista.css">
+  <link rel="stylesheet" href="handbook.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -90,6 +91,8 @@
           <div>
             <label for="photoUrl">Profile photo URL</label>
             <input id="photoUrl" type="url" placeholder="https://...">
+            <label for="photoFile">Or upload a photo</label>
+            <input id="photoFile" type="file" accept="image/*">
           </div>
 
           <div class="full">
@@ -116,49 +119,6 @@
             <p id="profileMessage" class="form-message" aria-live="polite"></p>
           </div>
         </form>
-      </section>
-
-      <!-- MY SHIFTS -->
-      <section id="shiftSection" class="panel shift-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">YOUR SCHEDULE</p>
-            <h2>Weekly shifts</h2>
-            <p class="muted">Pick the days you're working, Monday to Saturday. Use the arrows to plan the following weeks.</p>
-          </div>
-
-          <div class="week-nav">
-            <button type="button" class="icon-btn" id="prevWeekButton" aria-label="Previous week">‹</button>
-            <span id="weekLabel" class="week-label" aria-live="polite">Loading...</span>
-            <button type="button" class="icon-btn" id="nextWeekButton" aria-label="Next week">›</button>
-            <button type="button" class="outline-btn" id="thisWeekButton">This week</button>
-          </div>
-        </div>
-
-        <form id="shiftForm">
-          <div id="shiftRows" class="shift-rows">
-            <p class="empty-state">Loading your shifts...</p>
-          </div>
-
-          <div class="shift-actions">
-            <div class="shift-repeat">
-              <label for="repeatWeeks">Repeat this week for the next</label>
-              <select id="repeatWeeks"></select>
-              <button type="button" class="outline-btn" id="repeatShiftsButton">Repeat</button>
-            </div>
-
-            <button class="primary-btn" id="saveShiftsButton" type="submit">Save this week</button>
-          </div>
-
-          <p id="shiftMessage" class="form-message" aria-live="polite"></p>
-        </form>
-
-        <div class="team-schedule">
-          <h3>Team this week</h3>
-          <div id="teamSchedule" class="team-table-wrap">
-            <p class="empty-state">Loading team schedule...</p>
-          </div>
-        </div>
       </section>
 
       <!-- CHANGE PASSWORD -->
@@ -197,6 +157,89 @@
             <p id="passwordMessage" class="form-message" aria-live="polite"></p>
           </div>
         </form>
+      </section>
+
+      <!-- STAFF CORNER -->
+      <section class="staff-corner">
+        <article class="panel template-card">
+          <div>
+            <p class="eyebrow">ORDER TEMPLATE</p>
+            <h2>Sending out an order?</h2>
+            <p class="muted">Use our Canva template so every order looks the same.</p>
+          </div>
+          <a class="primary-btn" href="https://canva.link/rn1shrkz9kuifgk"
+            target="_blank" rel="noopener noreferrer">Open Canva template</a>
+        </article>
+
+        <details class="panel handbook">
+          <summary>
+            <strong>WHISKERS' CAFE</strong>
+            <span class="eyebrow">STAFF HANDBOOK · DECEMBER 2026</span>
+            <span class="handbook-hint">Tap to open or close</span>
+          </summary>
+
+          <div class="handbook-body">
+          <section class="handbook-section">
+            <h3>01 — Professionalism &amp; Conduct</h3>
+            <ol>
+              <li>Be respectful, friendly, and welcoming to all customers and fellow staff.</li>
+              <li>Avoid arguments, unnecessary drama, or inappropriate behavior while representing the café.</li>
+              <li>Keep conversations comfortable and inclusive.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>02 — Shifts &amp; Attendance</h3>
+            <ol>
+              <li>Follow your assigned shift schedule.</li>
+              <li>Arrive on time and be active throughout your shift.</li>
+              <li>If you're unavailable, inform the owner as early as possible.</li>
+              <li>Don't abandon an ongoing shift without notifying.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>03 — Customer Interaction</h3>
+            <ol>
+              <li>Be attentive when taking orders and responding to messages.</li>
+              <li>Never make customers feel pressured to order or interact.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>04 — Staff Login &amp; Accounts</h3>
+            <ol>
+              <li>Keep your login credentials private.</li>
+              <li>Do not share your account or allow unauthorized access.</li>
+              <li>Do not modify orders, reviews, or other staff information without permission.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>05 — Café Representation</h3>
+            <ol>
+              <li>Use the café's designated templates when representing Whiskers' Cafe.</li>
+              <li>Avoid posting announcements or making decisions on behalf of the café without approval.</li>
+              <li>Keep internal staff matters private.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>06 — Teamwork</h3>
+            <ol>
+              <li>Communicate with fellow team members.</li>
+              <li>Help one another during busy shifts.</li>
+              <li>Treat everyone's ideas and contributions with respect.</li>
+              <li>Questions and concerns can always be brought to the owner.</li>
+            </ol>
+          </section>
+
+            <p class="handbook-reminder">
+              <strong>A little reminder ♡</strong>
+              We're here to create a fun, welcoming space for everyone. Be responsible, be kind, and most importantly, enjoy your time at Whiskers' Cafe!
+            </p>
+          </div>
+        </details>
       </section>
 
       <!-- CHAT ROOMS -->
