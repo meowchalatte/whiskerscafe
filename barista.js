@@ -13,7 +13,7 @@ const PHOTO_QUALITY = 0.75;
 
 let staffToken = sessionStorage.getItem(SESSION_KEY) || "";
 let currentProfile = null;
-let currentShifts = [];
+let shiftWeek = null;
 let currentRoom = "catRoom";
 let currentMessages = {
   catRoom: [],
@@ -169,7 +169,6 @@ $("logoutButton").addEventListener("click", async () => {
 
 function storeDashboard(result) {
   currentProfile = result.profile;
-  currentShifts = result.shifts || [];
   currentMessages.catRoom = result.chats.catRoom || [];
   currentMessages.cafeLounge = result.chats.cafeLounge || [];
 }
@@ -179,24 +178,18 @@ async function loadDashboard() {
     storeDashboard(await staffRequest("staffDashboard"));
 
     renderProfile();
-    renderShifts();
     renderMessages();
 
     showDashboard();
-    $("shiftDate").min = todayText();
 
     if (currentProfile.role === "owner") {
       $("ownerPanel").classList.remove("hidden");
-      $("shiftBaristaField").classList.remove("hidden");
       await loadStaffAccounts();
     } else {
       $("ownerPanel").classList.add("hidden");
-      $("shiftBaristaField").classList.add("hidden");
-
-      // Baristas can only add shifts for themselves
-      $("shiftUsername").innerHTML =
-        `<option value="${escapeHTML(currentProfile.username)}"></option>`;
     }
+
+    await loadShifts();
 
   } catch (error) {
     if (
@@ -391,14 +384,21 @@ $("passwordForm").addEventListener("submit", async (event) => {
 
 
 // ===== Shifts =====
+// Baristas plan their own week (Monday to Saturday). A day that isn't
+// ticked is a day off. The server decides which weeks can be edited.
 
-// Today's date as YYYY-MM-DD in the device's own time zone
-function todayText() {
-  return new Date().toLocaleDateString("en-CA");
+const DEFAULT_SHIFT_START = "09:00";
+const DEFAULT_SHIFT_END = "17:00";
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+function addDaysToDate(isoDate, days) {
+  return new Date(Date.parse(isoDate + "T00:00:00Z") + days * MS_PER_DAY)
+    .toISOString()
+    .slice(0, 10);
 }
 
-function formatShiftDate(date) {
-  return new Date(date + "T00:00:00").toLocaleDateString([], {
+function formatShiftDate(isoDate) {
+  return new Date(isoDate + "T00:00:00").toLocaleDateString([], {
     weekday: "short",
     month: "short",
     day: "numeric"
@@ -412,76 +412,185 @@ function formatShiftTime(time) {
   });
 }
 
-function renderShifts() {
-  const list = $("shiftsList");
-
-  if (!currentShifts.length) {
-    list.innerHTML = `<p class="empty-state">No shifts scheduled yet.</p>`;
-    return;
-  }
-
-  const isOwner = currentProfile.role === "owner";
-  const today = todayText();
-  const shiftsByDate = {};
-
-  currentShifts.forEach(shift => {
-    shiftsByDate[shift.date] = shiftsByDate[shift.date] || [];
-    shiftsByDate[shift.date].push(shift);
-  });
-
-  list.innerHTML = Object.keys(shiftsByDate).map(date => `
-    <div class="shift-day">
-      <h3>
-        ${escapeHTML(formatShiftDate(date))}
-        ${date === today ? `<span class="role-tag">Today</span>` : ""}
-      </h3>
-
-      ${shiftsByDate[date].map(shift => `
-        <div class="shift-item ${shift.mine ? "mine" : ""}">
-          <span>
-            <strong>${escapeHTML(shift.displayName)}</strong>
-            ${shift.mine ? "(you)" : ""}
-          </span>
-
-          <span>
-            ${escapeHTML(formatShiftTime(shift.start))} –
-            ${escapeHTML(formatShiftTime(shift.end))}
-          </span>
-
-          ${isOwner || shift.mine ? `
-            <button
-              class="outline-btn"
-              type="button"
-              data-shift-delete="${escapeHTML(shift.id)}"
-            >Remove</button>
-          ` : ""}
-        </div>
-      `).join("")}
-    </div>
-  `).join("");
+function formatShiftRange(shift) {
+  return `${formatShiftTime(shift.start)} – ${formatShiftTime(shift.end)}`;
 }
 
-$("shiftForm").addEventListener("submit", async (event) => {
+async function loadShifts(weekStart = "") {
+  try {
+    shiftWeek = await staffRequest("staffGetShifts", { weekStart });
+    renderShifts();
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function renderShifts() {
+  const week = shiftWeek;
+  const lastDay = week.dates[week.dates.length - 1];
+
+  $("weekLabel").textContent =
+    `${formatShiftDate(week.weekStart)} – ${formatShiftDate(lastDay)}` +
+    (week.weekStart === week.currentWeek ? " (this week)" : "");
+
+  $("prevWeek").disabled = week.weekStart <= week.minWeek;
+  $("nextWeek").disabled = week.weekStart >= week.maxWeek;
+  $("shiftMessage").textContent = "";
+
+  renderMyShifts();
+  renderTeamShifts();
+}
+
+function renderMyShifts() {
+  const week = shiftWeek;
+  const myShifts = {};
+
+  week.mine.forEach(shift => {
+    myShifts[shift.date] = shift;
+  });
+
+  $("myShiftDays").innerHTML = week.dates.map(date => {
+    const shift = myShifts[date];
+    const dateLabel = escapeHTML(formatShiftDate(date));
+
+    // Days that have passed can't be changed
+    if (date < week.today) {
+      return `
+        <div class="shift-row past">
+          <span>${dateLabel}</span>
+          <span>${shift ? escapeHTML(formatShiftRange(shift)) : "Day off"}</span>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="shift-row" data-date="${escapeHTML(date)}">
+        <label class="shift-working">
+          <input type="checkbox" ${shift ? "checked" : ""}>
+          ${dateLabel}
+          ${date === week.today ? `<span class="role-tag">Today</span>` : ""}
+        </label>
+
+        <input
+          class="shift-start"
+          type="time"
+          aria-label="Start time"
+          value="${shift ? shift.start : DEFAULT_SHIFT_START}"
+          ${shift ? "" : "disabled"}
+        >
+
+        <input
+          class="shift-end"
+          type="time"
+          aria-label="End time"
+          value="${shift ? shift.end : DEFAULT_SHIFT_END}"
+          ${shift ? "" : "disabled"}
+        >
+      </div>
+    `;
+  }).join("");
+}
+
+function renderTeamShifts() {
+  const week = shiftWeek;
+  const me = String(currentProfile.username).toLowerCase();
+
+  $("teamShifts").innerHTML = week.dates.map(date => {
+    const working = [];
+
+    week.team.forEach(person => {
+      const shift = person.shifts.find(item => item.date === date);
+
+      if (shift) {
+        working.push({
+          name: person.displayName,
+          isMe: person.username.toLowerCase() === me,
+          shift
+        });
+      }
+    });
+
+    working.sort((a, b) => a.shift.start.localeCompare(b.shift.start));
+
+    return `
+      <div class="shift-day">
+        <h3>
+          ${escapeHTML(formatShiftDate(date))}
+          ${date === week.today ? `<span class="role-tag">Today</span>` : ""}
+        </h3>
+
+        ${working.length ? working.map(item => `
+          <div class="shift-item ${item.isMe ? "mine" : ""}">
+            <span>
+              <strong>${escapeHTML(item.name)}</strong>
+              ${item.isMe ? "(you)" : ""}
+            </span>
+            <span>${escapeHTML(formatShiftRange(item.shift))}</span>
+          </div>
+        `).join("") : `<p class="muted">No one yet.</p>`}
+      </div>
+    `;
+  }).join("");
+}
+
+// Reads the ticked days from the form. Unticked days are days off.
+function collectMyShifts() {
+  const shifts = [];
+
+  document.querySelectorAll("#myShiftDays .shift-row[data-date]").forEach(row => {
+    if (!row.querySelector("input[type=checkbox]").checked) return;
+
+    shifts.push({
+      date: row.dataset.date,
+      start: row.querySelector(".shift-start").value,
+      end: row.querySelector(".shift-end").value
+    });
+  });
+
+  return shifts;
+}
+
+function saveMyShifts() {
+  return staffRequest("staffSaveShifts", {
+    weekStart: shiftWeek.weekStart,
+    shifts: collectMyShifts()
+  });
+}
+
+// Tick a day to set times for it, untick it for a day off
+$("myShiftDays").addEventListener("change", (event) => {
+  if (event.target.type !== "checkbox") return;
+
+  event.target.closest(".shift-row")
+    .querySelectorAll("input[type=time]")
+    .forEach(input => {
+      input.disabled = !event.target.checked;
+    });
+});
+
+$("prevWeek").addEventListener("click", () => {
+  loadShifts(addDaysToDate(shiftWeek.weekStart, -7));
+});
+
+$("nextWeek").addEventListener("click", () => {
+  loadShifts(addDaysToDate(shiftWeek.weekStart, 7));
+});
+
+$("myShiftsForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const button = event.submitter || event.target.querySelector("button[type=submit]");
-  const originalText = "Add shift";
+  const originalText = "Save my week";
 
   setButtonLoading(button, true, originalText);
   $("shiftMessage").textContent = "";
 
   try {
-    await staffRequest("staffAddShift", {
-      username: $("shiftUsername").value,
-      date: $("shiftDate").value,
-      start: $("shiftStart").value,
-      end: $("shiftEnd").value
-    });
+    await saveMyShifts();
+    await loadShifts(shiftWeek.weekStart);
 
-    $("shiftMessage").textContent = "Shift added.";
-    showToast("Shift added.");
-
-    await refreshDashboard({ force: false });
+    $("shiftMessage").textContent = "Your shifts have been saved.";
+    showToast("Shifts saved.");
 
   } catch (error) {
     $("shiftMessage").textContent = error.message;
@@ -490,25 +599,39 @@ $("shiftForm").addEventListener("submit", async (event) => {
   }
 });
 
-$("shiftsList").addEventListener("click", async (event) => {
-  const button = event.target.closest("[data-shift-delete]");
+$("repeatButton").addEventListener("click", async () => {
+  const button = $("repeatButton");
+  const weeks = Number($("repeatWeeks").value);
+  const plural = weeks === 1 ? "" : "s";
 
-  if (!button) return;
+  const confirmed = confirm(
+    `Copy this week into the next ${weeks} week${plural}? ` +
+    "Those weeks will be replaced, including days off."
+  );
 
-  if (!confirm("Remove this shift?")) return;
+  if (!confirmed) return;
 
   button.disabled = true;
+  $("shiftMessage").textContent = "";
 
   try {
-    await staffRequest("staffDeleteShift", {
-      shiftId: button.dataset.shiftDelete
+    // Save what's on screen first, so the copy matches it
+    await saveMyShifts();
+
+    await staffRequest("staffCopyShifts", {
+      weekStart: shiftWeek.weekStart,
+      weeks
     });
 
-    showToast("Shift removed.");
-    await refreshDashboard({ force: false });
+    await loadShifts(shiftWeek.weekStart);
+
+    $("shiftMessage").textContent =
+      `Copied into the next ${weeks} week${plural}.`;
+    showToast("Schedule repeated.");
 
   } catch (error) {
-    showToast(error.message);
+    $("shiftMessage").textContent = error.message;
+  } finally {
     button.disabled = false;
   }
 });
@@ -756,7 +879,6 @@ async function refreshDashboard({ silent = false, force = true } = {}) {
 
     // Don't overwrite the profile form while the barista may be editing it.
     renderProfile(false);
-    renderShifts();
 
     // Don't wipe a half-written reply during background refreshes.
     const typing = [...document.querySelectorAll(".reply-box input")]
@@ -833,14 +955,6 @@ async function loadStaffAccounts() {
       list.textContent = "No staff accounts yet.";
       return;
     }
-
-    $("shiftUsername").innerHTML = result.accounts
-      .filter(account => account.active)
-      .map(account => `
-        <option value="${escapeHTML(account.username)}">
-          ${escapeHTML(account.displayName || account.username)}
-        </option>
-      `).join("");
 
     list.innerHTML = result.accounts.map(account => {
       const isOwner = account.role === "owner";
