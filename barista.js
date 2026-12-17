@@ -210,6 +210,9 @@ $("logoutButton").addEventListener("click", async () => {
   staffToken = "";
   currentProfile = null;
   sessionStorage.removeItem(SESSION_KEY);
+  shiftsLoaded = false;
+  shiftState = null;
+  shiftDirty = false;
 
   showLogin();
   showToast("You've signed out.");
@@ -240,6 +243,11 @@ function applyDashboardData(result) {
     loadStaffAccounts();
   } else {
     $("ownerPanel").classList.add("hidden");
+  }
+
+  if (!shiftsLoaded) {
+    shiftsLoaded = true;
+    loadShifts();
   }
 
   showDashboard();
@@ -748,6 +756,355 @@ $("staffList").addEventListener("click", async (event) => {
   } catch (error) {
     showToast(error.message);
     button.disabled = false;
+  }
+});
+
+
+/* =====================================================
+   WEEKLY SHIFTS (Monday to Saturday)
+   ===================================================== */
+
+const SHIFT_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const SHIFT_DEFAULT_START = "09:00";
+const SHIFT_DEFAULT_END = "17:00";
+const SHIFT_REPEAT_OPTIONS_MAX = 8;
+
+let shiftState = null;      // the week currently on screen, from the server
+let shiftsLoaded = false;   // true once the first load has been started
+let shiftDirty = false;     // true when there are unsaved edits
+let shiftBusy = false;
+
+/* Dates are "yyyy-mm-dd" text; math is done in UTC so time zones can't shift a day. */
+
+function isoToUtcMs(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
+function addDaysISO(iso, days) {
+  return new Date(isoToUtcMs(iso) + days * 86400000).toISOString().slice(0, 10);
+}
+
+function formatShiftDate(iso, options) {
+  return new Date(isoToUtcMs(iso)).toLocaleDateString([], { timeZone: "UTC", ...options });
+}
+
+function formatShiftTime(value) {
+  const [hours, minutes] = value.split(":").map(Number);
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const hour = hours % 12 || 12;
+
+  return hour + ":" + String(minutes).padStart(2, "0") + " " + suffix;
+}
+
+function formatWeekRange(weekStart) {
+  const first = formatShiftDate(weekStart, { month: "short", day: "numeric" });
+  const last = formatShiftDate(addDaysISO(weekStart, 5), {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  return first + " – " + last;
+}
+
+function setShiftBusy(busy) {
+  shiftBusy = busy;
+  updateShiftControls();
+}
+
+function updateShiftControls() {
+  const state = shiftState;
+  const hasEditableDay = !!state && state.dates.some((date) => date >= state.today);
+  const hasRepeatOptions = $("repeatWeeks").options.length > 0 && !$("repeatWeeks").options[0].disabled;
+
+  $("prevWeekButton").disabled = shiftBusy || !state || state.weekStart <= state.minWeek;
+  $("nextWeekButton").disabled = shiftBusy || !state || state.weekStart >= state.maxWeek;
+  $("thisWeekButton").disabled = shiftBusy || (!!state && state.weekStart === state.currentWeek);
+  $("saveShiftsButton").disabled = shiftBusy || !hasEditableDay;
+  $("repeatShiftsButton").disabled = shiftBusy || !hasRepeatOptions;
+  $("repeatWeeks").disabled = shiftBusy || !hasRepeatOptions;
+}
+
+async function loadShifts(weekStart) {
+  setShiftBusy(true);
+
+  try {
+    shiftState = await staffRequest("staffGetShifts", weekStart ? { weekStart } : {});
+    shiftDirty = false;
+    $("shiftMessage").textContent = "";
+    renderShifts();
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+  } finally {
+    setShiftBusy(false);
+  }
+}
+
+function renderShifts() {
+  const state = shiftState;
+  const mine = {};
+
+  state.mine.forEach((shift) => { mine[shift.date] = shift; });
+
+  $("weekLabel").textContent = formatWeekRange(state.weekStart);
+
+  $("shiftRows").innerHTML = state.dates.map((date, index) => {
+    const shift = mine[date];
+    const dayName = SHIFT_DAYS[index];
+    const isPast = date < state.today;
+    const isToday = date === state.today;
+    const dateText = formatShiftDate(date, { month: "short", day: "numeric" });
+
+    const classes = ["shift-row"];
+    if (!shift) classes.push("is-off");
+    if (isPast) classes.push("is-past");
+    if (isToday) classes.push("is-today");
+
+    return `
+      <div class="${classes.join(" ")}" data-date="${date}" data-label="${dayName}">
+        <div class="shift-day">
+          <strong>${dayName}</strong>
+          <small>${escapeHTML(dateText)}${isToday ? " · Today" : ""}</small>
+        </div>
+
+        <label class="shift-toggle">
+          <input type="checkbox" class="shift-working"
+            ${shift ? "checked" : ""} ${isPast ? "disabled" : ""}>
+          <span>Working</span>
+        </label>
+
+        <div class="shift-times">
+          <input type="time" class="shift-start" step="900"
+            value="${shift ? shift.start : SHIFT_DEFAULT_START}"
+            ${isPast ? "disabled" : ""} aria-label="${dayName} start time">
+          <span>to</span>
+          <input type="time" class="shift-end" step="900"
+            value="${shift ? shift.end : SHIFT_DEFAULT_END}"
+            ${isPast ? "disabled" : ""} aria-label="${dayName} end time">
+        </div>
+
+        <span class="shift-off-label">Day off</span>
+      </div>
+    `;
+  }).join("");
+
+  renderRepeatOptions();
+  renderTeamSchedule();
+  updateShiftControls();
+}
+
+function renderRepeatOptions() {
+  const state = shiftState;
+  const select = $("repeatWeeks");
+  const previous = select.value;
+  const weeksLeft = Math.floor(
+    (isoToUtcMs(state.maxWeek) - isoToUtcMs(state.weekStart)) / (7 * 86400000)
+  );
+  const count = Math.min(SHIFT_REPEAT_OPTIONS_MAX, weeksLeft);
+
+  if (count < 1) {
+    select.innerHTML = '<option disabled>No weeks left</option>';
+    return;
+  }
+
+  let options = "";
+
+  for (let weeks = 1; weeks <= count; weeks++) {
+    options += `<option value="${weeks}">${weeks} week${weeks === 1 ? "" : "s"}</option>`;
+  }
+
+  select.innerHTML = options;
+
+  if (previous && Number(previous) <= count) select.value = previous;
+}
+
+function renderTeamSchedule() {
+  const state = shiftState;
+
+  if (!state.team.length) {
+    $("teamSchedule").innerHTML = '<p class="empty-state">No staff to show yet.</p>';
+    return;
+  }
+
+  const head = state.dates.map((date, index) => `
+    <th scope="col">
+      ${SHIFT_DAYS[index].slice(0, 3)}
+      <small>${escapeHTML(formatShiftDate(date, { month: "short", day: "numeric" }))}</small>
+    </th>
+  `).join("");
+
+  const body = state.team.map((person) => {
+    const byDate = {};
+    person.shifts.forEach((shift) => { byDate[shift.date] = shift; });
+
+    const isMe = !!currentProfile &&
+      person.username.toLowerCase() === String(currentProfile.username).toLowerCase();
+
+    const cells = state.dates.map((date) => {
+      const shift = byDate[date];
+
+      return shift
+        ? `<td><span class="team-shift">${formatShiftTime(shift.start)} –<br>${formatShiftTime(shift.end)}</span></td>`
+        : '<td><span class="shift-none">–</span></td>';
+    }).join("");
+
+    return `
+      <tr class="${isMe ? "is-me" : ""}">
+        <th scope="row">
+          ${escapeHTML(person.displayName || person.username)}${isMe ? " <small>(you)</small>" : ""}
+        </th>
+        ${cells}
+      </tr>
+    `;
+  }).join("");
+
+  $("teamSchedule").innerHTML = `
+    <table class="team-table">
+      <thead><tr><th scope="col">Team</th>${head}</tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+  `;
+}
+
+/* Reads the form and returns the shifts for days that haven't passed.
+   Throws a friendly error if a time is missing or the end is before the start. */
+function collectShifts() {
+  const shifts = [];
+
+  document.querySelectorAll("#shiftRows .shift-row").forEach((row) => {
+    const date = row.dataset.date;
+
+    if (date < shiftState.today) return;
+    if (!row.querySelector(".shift-working").checked) return;
+
+    const start = row.querySelector(".shift-start").value;
+    const end = row.querySelector(".shift-end").value;
+    const label = row.dataset.label;
+
+    if (!start || !end) {
+      throw new Error("Set a start and end time for " + label + ".");
+    }
+
+    if (end <= start) {
+      throw new Error(label + ": the end time must be after the start time.");
+    }
+
+    shifts.push({ date, start, end });
+  });
+
+  return shifts;
+}
+
+async function goToWeek(weekStart) {
+  if (shiftDirty && !confirm("You have unsaved changes to this week. Discard them?")) {
+    return;
+  }
+
+  await loadShifts(weekStart);
+}
+
+$("prevWeekButton").addEventListener("click", () => {
+  if (shiftState) goToWeek(addDaysISO(shiftState.weekStart, -7));
+});
+
+$("nextWeekButton").addEventListener("click", () => {
+  if (shiftState) goToWeek(addDaysISO(shiftState.weekStart, 7));
+});
+
+$("thisWeekButton").addEventListener("click", () => {
+  goToWeek(shiftState ? shiftState.currentWeek : undefined);
+});
+
+$("shiftRows").addEventListener("change", (event) => {
+  const row = event.target.closest(".shift-row");
+
+  if (!row) return;
+
+  shiftDirty = true;
+
+  if (event.target.classList.contains("shift-working")) {
+    row.classList.toggle("is-off", !event.target.checked);
+  }
+});
+
+$("shiftForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!shiftState) return;
+
+  const button = $("saveShiftsButton");
+  const originalText = "Save this week";
+  let shifts;
+
+  $("shiftMessage").textContent = "";
+
+  try {
+    shifts = collectShifts();
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+    return;
+  }
+
+  setShiftBusy(true);
+  setButtonLoading(button, true, originalText);
+
+  try {
+    await staffRequest("staffSaveShifts", { weekStart: shiftState.weekStart, shifts });
+    await loadShifts(shiftState.weekStart);
+    $("shiftMessage").textContent = "Your shifts for this week are saved.";
+    showToast("Shifts saved.");
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+  } finally {
+    setButtonLoading(button, false, originalText);
+    setShiftBusy(false);
+  }
+});
+
+$("repeatShiftsButton").addEventListener("click", async () => {
+  if (!shiftState) return;
+
+  const weeks = Number($("repeatWeeks").value);
+
+  if (!weeks) return;
+
+  const confirmed = confirm(
+    "Copy this week's schedule to the next " + weeks + " week" + (weeks === 1 ? "" : "s") +
+    "? Any shifts already set for those weeks will be replaced."
+  );
+
+  if (!confirmed) return;
+
+  const button = $("repeatShiftsButton");
+  const originalText = "Repeat";
+  let shifts;
+
+  $("shiftMessage").textContent = "";
+
+  try {
+    shifts = collectShifts();
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+    return;
+  }
+
+  setShiftBusy(true);
+  setButtonLoading(button, true, originalText);
+
+  try {
+    // Save this week first so the copy uses exactly what's on screen
+    await staffRequest("staffSaveShifts", { weekStart: shiftState.weekStart, shifts });
+    await staffRequest("staffCopyShifts", { weekStart: shiftState.weekStart, weeks });
+    await loadShifts(shiftState.weekStart);
+    $("shiftMessage").textContent =
+      "Saved, and copied to the next " + weeks + " week" + (weeks === 1 ? "" : "s") + ".";
+    showToast("Schedule repeated.");
+  } catch (error) {
+    $("shiftMessage").textContent = error.message;
+  } finally {
+    setButtonLoading(button, false, originalText);
+    setShiftBusy(false);
   }
 });
 
