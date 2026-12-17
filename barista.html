@@ -7,6 +7,7 @@
   <title>Barista Corner | Whiskers' Cafe</title>
   <link rel="stylesheet" href="barista.css">
   <link rel="stylesheet" href="handbook.css">
+  <link rel="stylesheet" href="shifts.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -155,6 +156,52 @@
               Update password
             </button>
             <p id="passwordMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- SHIFTS -->
+      <section class="panel shifts-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHO'S ON</p>
+            <h2>Shift schedule</h2>
+          </div>
+        </div>
+
+        <div id="shiftsList" class="shifts-list">
+          <p class="empty-state">Loading shifts...</p>
+        </div>
+
+        <!-- Add a shift (the barista picker is only shown to the owner) -->
+        <form id="shiftForm" class="form-grid shift-form">
+          <div class="full">
+            <h3>Add a shift</h3>
+          </div>
+
+          <div id="shiftBaristaField" class="hidden">
+            <label for="shiftUsername">Barista</label>
+            <select id="shiftUsername" required></select>
+          </div>
+
+          <div>
+            <label for="shiftDate">Date</label>
+            <input id="shiftDate" type="date" required>
+          </div>
+
+          <div>
+            <label for="shiftStart">Start</label>
+            <input id="shiftStart" type="time" required>
+          </div>
+
+          <div>
+            <label for="shiftEnd">End</label>
+            <input id="shiftEnd" type="time" required>
+          </div>
+
+          <div class="full">
+            <button class="primary-btn" type="submit">Add shift</button>
+            <p id="shiftMessage" class="form-message" aria-live="polite"></p>
           </div>
         </form>
       </section>
