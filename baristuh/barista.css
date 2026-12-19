@@ -1,0 +1,1004 @@
+/* =====================================================
+   WHISKERS' CAFE — BARISTA PORTAL STYLES
+   ===================================================== */
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  --cream: #f7f3e9;
+  --paper: #fffdf7;
+  --field: #fffefa;
+  --sage: #87977a;
+  --sage-dark: #465844;
+  --sage-darker: #344432;
+  --sage-light: #e4e9dc;
+  --ink: #354536;
+  --muted: #788074;
+  --line: #e8e5d9;
+  --danger: #a64f4f;
+  --barista-bg: #f4e6df;
+  --barista-ink: #895e4e;
+  --hidden-bg: #f3f0e9;
+
+  --radius-sm: 7px;
+  --radius: 9px;
+  --radius-lg: 14px;
+  --shadow: 0 12px 35px rgba(53, 69, 54, .07);
+  --focus-ring: 0 0 0 3px rgba(135, 151, 122, .18);
+
+  --section-gap: 28px;
+}
+
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+}
+
+h1 { margin: 8px 0; font-size: clamp(29px, 5vw, 39px); line-height: 1.15; }
+h2 { margin: 4px 0; font-size: 27px; line-height: 1.2; }
+h3 { margin: 0; font-size: 19px; }
+
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Layout ---------- */
+
+.page-shell {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.topbar {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--sage-dark);
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+}
+
+.brand small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.staff-label,
+.eyebrow {
+  margin: 0;
+  color: var(--sage-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+
+/* ---------- Forms and buttons ---------- */
+
+form {
+  margin-top: 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a5aa9f;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--sage);
+  box-shadow: var(--focus-ring);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary-btn,
+.outline-btn,
+.icon-btn {
+  border-radius: var(--radius);
+  transition: background .2s ease, opacity .2s ease;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 13px 17px;
+  border: 0;
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--sage-darker);
+}
+
+/* Links that look like buttons (the Canva template button) */
+a.primary-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.outline-btn {
+  padding: 10px 15px;
+  border: 1px solid var(--sage);
+  background: transparent;
+  color: var(--sage-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.outline-btn:hover:not(:disabled) {
+  background: var(--sage-light);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  background: var(--sage-light);
+}
+
+.primary-btn:disabled,
+.outline-btn:disabled,
+.message-actions button:disabled,
+.reply-box button:disabled {
+  opacity: .6;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-grid .primary-btn {
+  margin-top: 8px;
+}
+
+.form-message,
+.error-message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.form-message { color: var(--sage-dark); }
+.error-message { color: var(--danger); }
+
+
+/* ---------- Login ---------- */
+
+.login-wrap {
+  min-height: calc(100vh - 85px);
+  display: grid;
+  place-items: center;
+  padding: 50px 0;
+}
+
+.login-card {
+  width: min(430px, 100%);
+  padding: 42px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.paw-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--sage-light);
+  font-size: 24px;
+}
+
+.login-card form {
+  margin-top: 22px;
+}
+
+.login-card .primary-btn {
+  margin-top: 4px;
+}
+
+.login-note {
+  margin: 22px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+
+/* ---------- Dashboard ---------- */
+
+.dashboard {
+  padding: 40px 0 25px;
+}
+
+.welcome-row,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.welcome-row {
+  margin-bottom: var(--section-gap);
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading + form,
+.section-heading + .room-tabs {
+  margin-top: 0;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: var(--section-gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-info strong {
+  font-size: 14px;
+}
+
+.profile-info span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+/* Even spacing between stacked sections */
+.dashboard > .panel,
+.dashboard > .chat-section,
+.dashboard > .staff-corner {
+  margin-bottom: var(--section-gap);
+}
+
+
+/* ---------- Weekly shifts ---------- */
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.week-nav strong {
+  font-size: 13px;
+  text-align: center;
+}
+
+.shifts-panel form {
+  margin-top: 0;
+}
+
+.shifts-panel h3 {
+  margin-bottom: 6px;
+}
+
+.shift-days {
+  margin: 14px 0 18px;
+}
+
+.shift-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.shift-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.shift-row.past {
+  opacity: .55;
+  font-size: 13px;
+}
+
+.shift-working {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shift-working input {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  accent-color: var(--sage-dark);
+}
+
+.shift-row input[type="time"] {
+  width: auto;
+  padding: 9px 10px;
+}
+
+.shift-row input[type="time"]:disabled {
+  opacity: .45;
+}
+
+.shifts-panel form .primary-btn {
+  width: auto;
+  min-width: 150px;
+}
+
+.repeat-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 30px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--sage-light);
+  font-size: 12px;
+}
+
+.repeat-row label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.repeat-row select {
+  width: auto;
+  padding: 9px 10px;
+}
+
+.team-shifts {
+  margin-top: 14px;
+}
+
+.shift-day {
+  margin-bottom: 14px;
+}
+
+.shift-day h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.shift-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  font-size: 12px;
+}
+
+.shift-item.mine {
+  border-color: var(--sage);
+  background: var(--sage-light);
+}
+
+
+/* ---------- Order template and staff handbook ---------- */
+
+.staff-corner {
+  display: grid;
+  gap: 16px;
+}
+
+.template-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.template-card .primary-btn {
+  width: auto;
+}
+
+.handbook summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 32px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.handbook summary::-webkit-details-marker {
+  display: none;
+}
+
+.handbook summary strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+}
+
+.handbook summary::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--sage-dark);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.handbook[open] summary::after {
+  content: "−";
+}
+
+.handbook-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.handbook-body {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.handbook-section h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.handbook-section ol {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.handbook-reminder {
+  margin: 0;
+  padding: 15px 17px;
+  border-radius: var(--radius);
+  background: var(--sage-light);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.handbook-reminder strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+
+/* ---------- Chat rooms ---------- */
+
+.room-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 12px;
+}
+
+.room-tab {
+  padding: 10px 17px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+
+.room-tab:hover:not(.active) {
+  background: var(--sage-light);
+}
+
+.room-tab.active {
+  border-color: var(--sage-dark);
+  background: var(--sage-dark);
+  color: #fff;
+}
+
+.chat-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.count-label {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* The composer sits inside the chat panel, so it needs its own padding */
+.chat-panel > form {
+  margin: 0;
+  padding: 4px 20px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.messages-list {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.message-card {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--field);
+}
+
+.message-card.hidden-message {
+  opacity: .65;
+  background: var(--hidden-bg);
+}
+
+.message-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.message-author {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.message-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.role-tag {
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.role-tag.barista {
+  background: var(--barista-bg);
+  color: var(--barista-ink);
+}
+
+.message-text {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.message-actions button {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--sage-dark);
+  font-size: 10px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.message-actions button:hover:not(:disabled) {
+  background: var(--sage-light);
+}
+
+/* Reply boxes are forms too, so cancel the default form spacing */
+.reply-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reply-box input {
+  flex: 1;
+  min-width: 0;
+}
+
+.reply-box button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reply-box button:hover:not(:disabled) {
+  background: var(--sage-darker);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 25px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+
+/* ---------- Owner: staff list ---------- */
+
+.staff-list-wrap {
+  margin-top: var(--section-gap);
+}
+
+.staff-list-wrap h3 {
+  margin-bottom: 12px;
+}
+
+.staff-list {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.staff-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.staff-item strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.staff-item small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.staff-item .outline-btn,
+.staff-item .role-tag {
+  flex-shrink: 0;
+}
+
+
+/* ---------- Footer and toast ---------- */
+
+.dashboard-footer {
+  padding: 30px 0 10px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  max-width: calc(100% - 40px);
+  padding: 12px 17px;
+  border-radius: var(--radius);
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 650px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .dashboard {
+    padding-top: 28px;
+  }
+
+  .welcome-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .profile-summary {
+    flex-wrap: wrap;
+  }
+
+  .profile-summary .outline-btn {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .full {
+    grid-column: auto;
+  }
+
+  .week-nav strong {
+    order: -1;
+    width: 100%;
+  }
+
+  .week-nav .outline-btn {
+    flex: 1;
+  }
+
+  .shift-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shift-working {
+    grid-column: 1 / -1;
+  }
+
+  .shift-row.past {
+    grid-template-columns: 1fr auto;
+  }
+
+  .shift-row input[type="time"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .shifts-panel form .primary-btn,
+  .template-card .primary-btn {
+    width: 100%;
+  }
+
+  .chat-heading {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .chat-panel > form {
+    padding: 4px 16px 16px;
+  }
+
+  .messages-list {
+    padding: 14px;
+  }
+
+  .message-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message-meta {
+    justify-content: flex-start;
+  }
+
+  .toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
