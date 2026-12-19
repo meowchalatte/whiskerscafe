@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3e9">
+  <title>Barista Corner | Whiskers' Cafe</title>
+  <link rel="stylesheet" href="barista.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">w.</span>
+        <span>
+          <strong>Whiskers' Cafe</strong>
+          <small>the barista corner</small>
+        </span>
+      </a>
+      <span class="staff-label">STAFF ONLY</span>
+    </header>
+
+    <!-- LOGIN -->
+    <main id="loginView" class="login-wrap">
+      <section class="login-card">
+        <div class="paw-icon">☕</div>
+        <p class="eyebrow">A LITTLE SPACE FOR THE TEAM</p>
+        <h1>Welcome back.</h1>
+        <p class="muted">Sign in to check on the cafe and catch up with our guests.</p>
+
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+            autocomplete="current-password" required>
+
+          <p id="loginError" class="error-message" aria-live="polite"></p>
+          <button class="primary-btn" id="loginButton" type="submit">Sign in</button>
+        </form>
+
+        <p class="login-note">This corner is reserved for cafe staff.</p>
+      </section>
+    </main>
+
+    <!-- DASHBOARD -->
+    <main id="dashboardView" class="dashboard hidden">
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR SHIFT STARTS HERE</p>
+          <h1>Hello, <span id="welcomeName">Barista</span>.</h1>
+          <p class="muted">Here's what's happening around the cafe.</p>
+        </div>
+        <button id="logoutButton" class="outline-btn">Sign out</button>
+      </section>
+
+      <section class="profile-summary">
+        <div class="profile-avatar" id="profileAvatar">W</div>
+        <div class="profile-info">
+          <strong id="profileName">Barista</strong>
+          <span id="profileRole">Barista</span>
+          <span id="profileAvailability">Available</span>
+        </div>
+        <button class="outline-btn" id="editProfileButton">Edit profile</button>
+      </section>
+
+      <!-- PROFILE EDITOR -->
+      <section id="profileEditor" class="panel hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR DETAILS</p>
+            <h2>Profile settings</h2>
+          </div>
+          <button class="icon-btn" id="closeProfileButton" aria-label="Close">×</button>
+        </div>
+
+        <form id="profileForm" class="form-grid">
+          <div>
+            <label for="displayName">Display name</label>
+            <input id="displayName" maxlength="40">
+          </div>
+
+          <div>
+            <label for="photoUrl">Profile photo URL</label>
+            <input id="photoUrl" type="url" placeholder="https://...">
+            <label for="photoFile">Or upload a photo</label>
+            <input id="photoFile" type="file" accept="image/*">
+          </div>
+
+          <div class="full">
+            <label for="bio">Short bio</label>
+            <textarea id="bio" maxlength="250" rows="2"></textarea>
+          </div>
+
+          <div class="full">
+            <label for="greeting">Guest greeting</label>
+            <textarea id="greeting" maxlength="250" rows="2"></textarea>
+          </div>
+
+          <div>
+            <label for="availability">Availability</label>
+            <select id="availability">
+              <option>Available</option>
+              <option>On break</option>
+              <option>Offline</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <button class="primary-btn" type="submit">Save profile</button>
+            <p id="profileMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- CHANGE PASSWORD -->
+      <section id="passwordEditor" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT SECURITY</p>
+            <h2>Change password</h2>
+          </div>
+        </div>
+
+        <form id="passwordForm" class="form-grid">
+          <div class="full">
+            <label for="currentPassword">Current password</label>
+            <input id="currentPassword" type="password"
+              autocomplete="current-password" required>
+          </div>
+
+          <div>
+            <label for="newStaffPassword">New password</label>
+            <input id="newStaffPassword" type="password"
+              autocomplete="new-password" minlength="12" required>
+          </div>
+
+          <div>
+            <label for="confirmStaffPassword">Confirm new password</label>
+            <input id="confirmStaffPassword" type="password"
+              autocomplete="new-password" minlength="12" required>
+          </div>
+
+          <div class="full">
+            <p class="muted">Use at least 12 characters. Your current password is required to make this change.</p>
+            <button class="primary-btn" id="changePasswordButton" type="submit">
+              Update password
+            </button>
+            <p id="passwordMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- SHIFTS -->
+      <section class="panel shifts-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHO'S ON</p>
+            <h2>Weekly schedule</h2>
+          </div>
+        </div>
+
+        <div class="week-nav">
+          <button id="prevWeek" class="outline-btn" type="button">← Previous</button>
+          <strong id="weekLabel">This week</strong>
+          <button id="nextWeek" class="outline-btn" type="button">Next →</button>
+        </div>
+
+        <form id="myShiftsForm">
+          <h3>My shifts</h3>
+          <p class="muted">Tick the days you're working and set your hours. Days left unticked are days off.</p>
+
+          <div id="myShiftDays" class="shift-days"></div>
+
+          <button class="primary-btn" type="submit">Save my week</button>
+          <p id="shiftMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <div class="repeat-row">
+          <label for="repeatWeeks">Same hours for the next</label>
+          <select id="repeatWeeks">
+            <option value="1">1 week</option>
+            <option value="2">2 weeks</option>
+            <option value="3">3 weeks</option>
+            <option value="4" selected>4 weeks</option>
+            <option value="6">6 weeks</option>
+            <option value="8">8 weeks</option>
+          </select>
+          <button id="repeatButton" class="outline-btn" type="button">Repeat</button>
+        </div>
+
+        <h3>The team this week</h3>
+        <div id="teamShifts" class="team-shifts"></div>
+      </section>
+
+      <!-- STAFF CORNER -->
+      <section class="staff-corner">
+        <article class="panel template-card">
+          <div>
+            <p class="eyebrow">ORDER TEMPLATE</p>
+            <h2>Sending out an order?</h2>
+            <p class="muted">Use our Canva template so every order looks the same.</p>
+          </div>
+          <a class="primary-btn" href="https://canva.link/rn1shrkz9kuifgk"
+            target="_blank" rel="noopener noreferrer">Open Canva template</a>
+        </article>
+
+        <details class="panel handbook">
+          <summary>
+            <strong>WHISKERS' CAFE</strong>
+            <span class="eyebrow">STAFF HANDBOOK · DECEMBER 2026</span>
+            <span class="handbook-hint">Tap to open or close</span>
+          </summary>
+
+          <div class="handbook-body">
+          <section class="handbook-section">
+            <h3>01 — Professionalism &amp; Conduct</h3>
+            <ol>
+              <li>Be respectful, friendly, and welcoming to all customers and fellow staff.</li>
+              <li>Avoid arguments, unnecessary drama, or inappropriate behavior while representing the café.</li>
+              <li>Keep conversations comfortable and inclusive.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>02 — Shifts &amp; Attendance</h3>
+            <ol>
+              <li>Follow your assigned shift schedule.</li>
+              <li>Arrive on time and be active throughout your shift.</li>
+              <li>If you're unavailable, inform the owner as early as possible.</li>
+              <li>Don't abandon an ongoing shift without notifying.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>03 — Customer Interaction</h3>
+            <ol>
+              <li>Be attentive when taking orders and responding to messages.</li>
+              <li>Never make customers feel pressured to order or interact.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>04 — Staff Login &amp; Accounts</h3>
+            <ol>
+              <li>Keep your login credentials private.</li>
+              <li>Do not share your account or allow unauthorized access.</li>
+              <li>Do not modify orders, reviews, or other staff information without permission.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>05 — Café Representation</h3>
+            <ol>
+              <li>Use the café's designated templates when representing Whiskers' Cafe.</li>
+              <li>Avoid posting announcements or making decisions on behalf of the café without approval.</li>
+              <li>Keep internal staff matters private.</li>
+            </ol>
+          </section>
+
+          <section class="handbook-section">
+            <h3>06 — Teamwork</h3>
+            <ol>
+              <li>Communicate with fellow team members.</li>
+              <li>Help one another during busy shifts.</li>
+              <li>Treat everyone's ideas and contributions with respect.</li>
+              <li>Questions and concerns can always be brought to the owner.</li>
+            </ol>
+          </section>
+
+            <p class="handbook-reminder">
+              <strong>A little reminder ♡</strong>
+              We're here to create a fun, welcoming space for everyone. Be responsible, be kind, and most importantly, enjoy your time at Whiskers' Cafe!
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- CHAT ROOMS -->
+      <section class="chat-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP IN TOUCH</p>
+            <h2>The cafe conversations</h2>
+          </div>
+          <button id="refreshButton" class="outline-btn">Refresh</button>
+        </div>
+
+        <div class="room-tabs">
+          <button class="room-tab active" data-room="catRoom">Cat Room</button>
+          <button class="room-tab" data-room="cafeLounge">Cafe Lounge</button>
+        </div>
+
+        <div class="panel chat-panel">
+          <div class="chat-heading">
+            <div>
+              <h3 id="roomTitle">Cat Room</h3>
+              <p id="roomDescription">Messages from dine-in guests.</p>
+            </div>
+            <span id="messageCount" class="count-label">0 messages</span>
+          </div>
+
+          <!-- STAFF MESSAGE COMPOSER -->
+          <form id="staffComposeForm" class="form-grid">
+            <div class="full">
+              <label for="staffChatMessage">Post a message as a barista</label>
+              <textarea
+                id="staffChatMessage"
+                name="message"
+                rows="3"
+                maxlength="500"
+                placeholder="Write a message to the cafe community..."
+                required
+              ></textarea>
+            </div>
+            <div class="full">
+              <p class="muted">Your message will appear in the selected room.</p>
+              <button class="primary-btn" id="staffComposeButton" type="submit">Send message</button>
+              <p id="staffComposeMessage" class="form-message" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div id="messagesList" class="messages-list">
+            <p class="empty-state">Loading conversations...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OWNER CONTROLS -->
+      <section id="ownerPanel" class="panel hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OWNER CORNER</p>
+            <h2>Staff accounts</h2>
+          </div>
+        </div>
+
+        <form id="createStaffForm" class="form-grid">
+          <div>
+            <label for="newUsername">New username</label>
+            <input id="newUsername" required minlength="3" maxlength="40">
+          </div>
+
+          <div>
+            <label for="newDisplayName">Display name</label>
+            <input id="newDisplayName" maxlength="40">
+          </div>
+
+          <div class="full">
+            <label for="newPassword">Temporary password</label>
+            <input id="newPassword" type="password" minlength="12" required>
+          </div>
+
+          <div class="full">
+            <button class="primary-btn" type="submit">Create barista account</button>
+            <p id="staffMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="staff-list-wrap">
+          <h3>Current team</h3>
+          <div id="staffList" class="staff-list">Loading accounts...</div>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        Made with care at Whiskers' Cafe.
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="barista.js"></script>
+</body>
+</html>
