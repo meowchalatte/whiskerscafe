@@ -184,7 +184,142 @@ const products = [
     description: "Japanese-style chicken marinated in savory seasonings and served with delicious dipping sauce.",
     tag: "SAVORY",
     image: "karaage.jpg"
-  }
+  },
+  {
+    id: 17,
+    name: "Matcha Gabi",
+    category: "Season Specials",
+    price: 210,
+    description: "Matcha with Creme Brulee on top.",
+    tag: "MATCHA",
+    image: "matchagabi.jpg"
+  },
+  {
+    id: 18,
+    name: "Chocolata Snow",
+    category: "Season Specials",
+    price: 190,
+    description: "Matcha latte with a chocolate base, finished with a snowman on top.",
+    tag: "MATCHA",
+    image: "chocolatasnow.jpg"
+  },
+  {
+    id: 19,
+    name: "Warm Mallows",
+    category: "Season Specials",
+    price: 185,
+    description: "Hot matcha latte with marshmallows.",
+    tag: "MATCHA",
+    image: "warmmallows.jpg"
+  },
+  {
+    id: 20,
+    name: "Merry Gato",
+    category: "Season Specials",
+    price: 180,
+    description: "Vanilla ice cream meets a warm pour of chocolate.",
+    tag: "NON-COFFEE",
+    image: "merrygato.jpg"
+  },
+  {
+    id: 21,
+    name: "Puto Brewmbong",
+    category: "Season Specials",
+    price: 190,
+    description: "Creamy latte inspired by Puto Bumbong.",
+    tag: "COFFEE",
+    image: "putobrewmbong.jpg"
+  },
+  {
+    id: 22,
+    name: "Gingerbread Crush",
+    category: "Season Specials",
+    price: 185,
+    description: "Rich espresso and milk infused with gingerbead spices.",
+    tag: "COFFEE",
+    image: "gingerbreadcrush.jpg"
+  },
+  {
+    id: 23,
+    name: "Whiskey Christmas",
+    category: "Season Specials",
+    price: 220,
+    description: "Blend of masala chai-infused rye whiskey and rich East India Solera sherry.",
+    tag: "ALCOHOL",
+    image: "whiskeychristmas.jpg"
+  },
+  {
+    id: 24,
+    name: "Snowman's Martini",
+    category: "Season Specials",
+    price: 220,
+    description: "A martini made with vodka, crème de cacao, and milk, blending into a dessert-like cocktail.",
+    tag: "ALCOHOL",
+    image: "snowmansmartini.jpg"
+  },
+  {
+    id: 25,
+    name: "Granada Spritz",
+    category: "Season Specials",
+    price: 220,
+    description: "A melon and lime cocktail topped with sparkling wine, finished with mint and pomegranate.",
+    tag: "ALCOHOL",
+    image: "granadaspritz.jpg"
+  },
+   {
+    id: 26,
+    name: "Deer Santa",
+    category: "Season Specials",
+    price: 200,
+    description: "A buttery croissant dipped in chocolate and decorated as a reindeer and Santa.",
+    tag: "TREATS",
+    image: "deersanta.jpg"
+  },
+  {
+    id: 27,
+    name: "North Pole Club",
+    category: "Season Specials",
+    price: 190,
+    description: "An assortment of chocolate and butter cookies, decorated for the Christmas season.",
+    tag: "TREATS",
+    image: "northpoleclub.jpg"
+  },
+  {
+    id: 28,
+    name: "Apple of My Pie",
+    category: "Season Specials",
+    price: 230
+    description: "A classic apple pie with cinnamon-spiced apples and wrapped with golden crust.",
+    tag: "TREATS",
+    image: "appleofmypie.jpg"
+  },
+  {
+    id: 29,
+    name: "Hi-Ho Eclairs",
+    category: "Season Specials",
+    price: 190,
+    description: "Choux pastry filled with cream and topped with festive decorations.",
+    tag: "TREATS",
+    image: "hi-hoeclairs.jpg"
+  },
+  {
+    id: 30,
+    name: "Little Treet",
+    category: "Season Specials",
+    price: 165,
+    description: "Cheesecake in a cup and topped with a Christmas Tree.",
+    tag: "TREATS",
+    image: "littletreet.jpg"
+  },
+  {
+    id: 31,
+    name: "Naughty Santa",
+    category: "Season Specials",
+    price: 280,
+    description: "A Christmas trompe-l’œil dessert that looks like a holiday ornament, but reveals a sweet surprise."
+    tag: "TREATS",
+    image: "naughtysanta.jpg"
+  },
 ];
 
 // "Meet the cats of the cafe"
