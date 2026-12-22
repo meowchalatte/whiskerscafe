@@ -235,7 +235,7 @@ const products = [
     name: "Gingerbread Crush",
     category: "Season Specials",
     price: 185,
-    description: "Rich espresso and milk infused with gingerbead spices.",
+    description: "Rich espresso and milk infused with gingerbread spices.",
     tag: "COFFEE",
     image: "gingerbreadcrush.jpg"
   },
@@ -288,7 +288,7 @@ const products = [
     id: 28,
     name: "Apple of My Pie",
     category: "Season Specials",
-    price: 230
+    price: 230,
     description: "A classic apple pie with cinnamon-spiced apples and wrapped with golden crust.",
     tag: "TREATS",
     image: "appleofmypie.jpg"
@@ -316,7 +316,7 @@ const products = [
     name: "Naughty Santa",
     category: "Season Specials",
     price: 280,
-    description: "A Christmas trompe-l’œil dessert that looks like a holiday ornament, but reveals a sweet surprise."
+    description: "A Christmas trompe-l’œil dessert that looks like a holiday ornament, but reveals a sweet surprise.",
     tag: "TREATS",
     image: "naughtysanta.jpg"
   },
