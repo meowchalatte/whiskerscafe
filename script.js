@@ -21,6 +21,26 @@ const BARISTA_DEFAULTS = { ...BARISTA };
 
 const TRACKS = [
   {
+    title: "Bibingka",
+    artist: "Ben & Ben",
+    src: "music/Bibingka - BEN & BEN (Lyric Video).mp3"
+  },
+  {
+    title: "Alas Dose",
+    artist: "Cup of Joe",
+    src: "music/ALAS DOSE - CUP OF JOE ( LYRIC VIDEO).mp3"
+  },
+  {
+    title: "Santa Tell Me",
+    artist: "Ariana Grande",
+    src: "music/Ariana Grande – Santa Tell Me.mp3"
+  },
+  {
+    title: "Santa Doesn't Know You Like I Do",
+    artist: "Sabrina Carpenter",
+    src: "music/Sabrina Carpenter - santa doesnt know you like i do (Lyrics).mp3"
+  },
+  {
     title: "Fallingforyou",
     artist: "The 1975",
     src: "music/fallingforyou __ the 1975 lyrics.mp3"
