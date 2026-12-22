@@ -58,7 +58,7 @@ const TRACKS = [
 ];
 
 // Menu items shown on the landing page (by product id)
-const FEATURED_IDS = [1, 2, 3, 8];
+const FEATURED_IDS = [17, 21, 25, 31, 20];
 
 const products = [
   {
